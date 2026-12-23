@@ -4,7 +4,7 @@
   <modelVersion>4.0.0</modelVersion>
   <groupId>com.avntsd</groupId>
   <artifactId>avntsd</artifactId>
-  <version>3.2.3</version>
+  <version>3.2.4</version>
   <packaging>jar</packaging>
   <licenses>
     <license>
@@ -29,6 +29,14 @@
       <scope>test</scope>
     </dependency>
   </dependencies>
+  <distributionManagement>
+    <repository>
+      <id>github</id>
+      <name>GitHub avntSD Maven Packages</name>
+      <url>https://maven.pkg.github.com/ayoubissa344-ship-it/avntsd</url>
+    </repository>
+  </distributionManagement>
+
   <build>
     <finalName>avntsd</finalName>
     <plugins>
