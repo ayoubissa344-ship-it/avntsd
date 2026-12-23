@@ -6,7 +6,8 @@
   "ownership": "avntSD-maintained",
   "inventory": {
     "files": [
-      "ci.yml"
+      "ci.yml",
+      "publish-maven.yml"
     ],
     "directories": []
   },
