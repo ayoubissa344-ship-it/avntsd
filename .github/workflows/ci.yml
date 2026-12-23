@@ -1,8 +1,14 @@
 name: avntSD CI
 
+concurrency:
+  group: avntsd-${{ github.workflow }}-${{ github.event.pull_request.number || github.ref }}
+  cancel-in-progress: true
+
 on:
   push:
+    branches: [main]
   pull_request:
+    branches: [main]
 
 jobs:
   test:

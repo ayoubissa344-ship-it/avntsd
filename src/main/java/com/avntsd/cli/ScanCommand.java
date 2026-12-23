@@ -77,7 +77,7 @@ final class ScanCommand implements Command {
                 report = textReport.toString();
             }
             ReportWriter.write(report, o.flags.get("--output"), out, err);
-            return 3;
+            return 2;
         }
         List<Path> rules;
         if (o.flags.containsKey("--rules")) {
