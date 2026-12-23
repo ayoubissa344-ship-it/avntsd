@@ -1,0 +1,28 @@
+RULE LocalPointerStoreIsVisible
+FUNCTION: pointer_store
+AT: return
+WHEN: input < 2147483647
+REQUIRE: result == input + 1
+VIOLATION: StoreNotVisible
+SEVERITY: HIGH
+CWE: CWE-682
+DESCRIPTION: A store through a local pointer is not reflected by a later read.
+RECOMMENDATION: Preserve the local alias relation and memory update.
+
+RULE ExternalPointerIsUnmodeled
+FUNCTION: pointer_unknown
+AT: return
+REQUIRE: result >= 0
+VIOLATION: UnknownExternalMemory
+SEVERITY: MEDIUM
+
+RULE DirectLocalWriteUpdatesAliasedMemory
+FUNCTION: direct_local_write_alias
+AT: return
+WHEN: input < 2147483645
+REQUIRE: result == input + 2
+VIOLATION: StaleAliasMemory
+SEVERITY: HIGH
+CWE: CWE-664
+DESCRIPTION: A direct assignment to a local remains visible through an existing pointer alias.
+RECOMMENDATION: Keep scalar state and the modeled memory cell coherent.

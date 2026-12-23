@@ -1,0 +1,123 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://avntsd.invalid/schemas/language-semantics.schema.json",
+  "title": "avntSD Language Semantics Registry",
+  "type": "object",
+  "required": [
+    "schema",
+    "description",
+    "frontend_profiles",
+    "features",
+    "policy"
+  ],
+  "properties": {
+    "schema": {
+      "const": "avntsd-language-semantics-registry/1"
+    },
+    "description": {
+      "type": "string",
+      "minLength": 1
+    },
+    "frontend_profiles": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": [
+          "id",
+          "language",
+          "standard",
+          "frontend",
+          "analysis"
+        ],
+        "properties": {
+          "id": {
+            "type": "string"
+          },
+          "language": {
+            "type": "string"
+          },
+          "standard": {
+            "type": "string"
+          },
+          "frontend": {
+            "enum": [
+              "ENABLED",
+              "NOT_ENABLED"
+            ]
+          },
+          "analysis": {
+            "enum": [
+              "PARTIAL",
+              "NOT_ENABLED"
+            ]
+          }
+        },
+        "additionalProperties": false
+      }
+    },
+    "features": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": [
+          "id",
+          "name",
+          "family",
+          "clang_ast_kinds",
+          "lowering_status",
+          "analysis_status",
+          "tests",
+          "notes"
+        ],
+        "properties": {
+          "id": {
+            "type": "string"
+          },
+          "name": {
+            "type": "string"
+          },
+          "family": {
+            "type": "string"
+          },
+          "clang_ast_kinds": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            },
+            "minItems": 1
+          },
+          "lowering_status": {
+            "enum": [
+              "PARTIAL",
+              "CLANG_PARSE",
+              "FRONTEND_GATED",
+              "NOT_LOWERED",
+              "NOT_ENABLED"
+            ]
+          },
+          "analysis_status": {
+            "enum": [
+              "PARTIAL",
+              "NOT_INTEGRATED",
+              "NOT_ENABLED"
+            ]
+          },
+          "tests": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "notes": {
+            "type": "string"
+          }
+        },
+        "additionalProperties": false
+      }
+    },
+    "policy": {
+      "type": "object"
+    }
+  },
+  "additionalProperties": false
+}

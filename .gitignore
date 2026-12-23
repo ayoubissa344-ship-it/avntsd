@@ -1,0 +1,27 @@
+# Build outputs
+/build/
+/target/
+/dist/
+*.class
+
+# Analysis caches and generated IR
+**/.avntsd/
+
+# Native build trees
+/native/build/
+/build-native/
+*.o
+*.obj
+*.so
+*.dylib
+*.dll
+
+# Editors and OS
+.idea/
+.vscode/
+*.swp
+.DS_Store
+Thumbs.db
+
+# Secrets
+cache-hmac.key

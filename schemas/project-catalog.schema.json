@@ -1,0 +1,70 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://avntsd.invalid/schemas/project-catalog.schema.json",
+  "title": "avntSD Runtime Project Catalog",
+  "type": "object",
+  "required": [
+    "schema",
+    "product",
+    "architecture",
+    "cliCommands",
+    "modules",
+    "contracts",
+    "corpora",
+    "benchmark",
+    "sbom",
+    "integrity",
+    "contractRegistry"
+  ],
+  "properties": {
+    "schema": {
+      "const": "avntsd-project-catalog/1"
+    },
+    "product": {
+      "type": "object"
+    },
+    "architecture": {
+      "type": "object"
+    },
+    "cliCommands": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "modules": {
+      "type": "array",
+      "items": {
+        "type": "object"
+      }
+    },
+    "contracts": {
+      "type": "array",
+      "items": {
+        "type": "object"
+      }
+    },
+    "corpora": {
+      "type": "object"
+    },
+    "benchmark": {
+      "type": "object"
+    },
+    "sbom": {
+      "type": "object"
+    },
+    "integrity": {
+      "type": "object",
+      "required": [
+        "status",
+        "manifestCount",
+        "contractCount",
+        "errors"
+      ]
+    },
+    "contractRegistry": {
+      "type": "string"
+    }
+  },
+  "additionalProperties": false
+}

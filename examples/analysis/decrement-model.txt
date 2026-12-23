@@ -1,0 +1,3 @@
+(model
+  (define-fun |value| () Int 4)
+)

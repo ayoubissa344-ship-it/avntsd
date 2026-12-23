@@ -1,0 +1,85 @@
+#!/usr/bin/env python3
+"""Small Z3 CLI-compatible adapter backed by an installed libz3 shared library.
+
+Supports the avntSD SMT-LIB2 stdin protocol: `z3-native -smt2 -in` and `-version`.
+It does not bundle Z3; set AVNTSD_Z3_LIBRARY to an explicit library path if needed.
+"""
+from __future__ import annotations
+import ctypes
+import ctypes.util
+import os
+import sys
+
+
+def load_z3():
+    candidates = [os.environ.get("AVNTSD_Z3_LIBRARY"), ctypes.util.find_library("z3"),
+                  "libz3.so.4", "libz3.so", "libz3.dylib", "libz3.dll"]
+    errors = []
+    for candidate in candidates:
+        if not candidate:
+            continue
+        try:
+            return ctypes.CDLL(candidate)
+        except OSError as exc:
+            errors.append(f"{candidate}: {exc}")
+    raise RuntimeError("could not load libz3; install Z3 or set AVNTSD_Z3_LIBRARY. " + "; ".join(errors))
+
+
+def configure(lib):
+    lib.Z3_mk_config.argtypes = []
+    lib.Z3_mk_config.restype = ctypes.c_void_p
+    lib.Z3_mk_context.argtypes = [ctypes.c_void_p]
+    lib.Z3_mk_context.restype = ctypes.c_void_p
+    lib.Z3_eval_smtlib2_string.argtypes = [ctypes.c_void_p, ctypes.c_char_p]
+    lib.Z3_eval_smtlib2_string.restype = ctypes.c_char_p
+    lib.Z3_del_context.argtypes = [ctypes.c_void_p]
+    lib.Z3_del_config.argtypes = [ctypes.c_void_p]
+    lib.Z3_get_full_version.argtypes = []
+    lib.Z3_get_full_version.restype = ctypes.c_char_p
+
+
+def main() -> int:
+    if "-version" in sys.argv[1:] or "--version" in sys.argv[1:]:
+        try:
+            lib = load_z3()
+            configure(lib)
+            print("Z3 version " + lib.Z3_get_full_version().decode("utf-8", "replace"))
+            return 0
+        except Exception as exc:
+            print(f"z3-native: {exc}", file=sys.stderr)
+            return 127
+
+    if "-in" not in sys.argv[1:]:
+        print("usage: z3-native -smt2 -in", file=sys.stderr)
+        return 2
+
+    try:
+        lib = load_z3()
+        configure(lib)
+        payload = sys.stdin.buffer.read()
+        config = lib.Z3_mk_config()
+        if not config:
+            raise RuntimeError("Z3_mk_config failed")
+        context = None
+        try:
+            context = lib.Z3_mk_context(config)
+            if not context:
+                raise RuntimeError("Z3_mk_context failed")
+            result = lib.Z3_eval_smtlib2_string(context, payload)
+            if result is None:
+                raise RuntimeError("Z3 returned no SMT-LIB2 response")
+            sys.stdout.write(result.decode("utf-8", "replace"))
+            if result and not result.endswith(b"\n"):
+                sys.stdout.write("\n")
+            return 0
+        finally:
+            if context:
+                lib.Z3_del_context(context)
+            lib.Z3_del_config(config)
+    except Exception as exc:
+        print(f"z3-native: {exc}", file=sys.stderr)
+        return 127
+
+
+if __name__ == "__main__":
+    raise SystemExit(main())

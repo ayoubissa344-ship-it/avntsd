@@ -1,0 +1,31 @@
+{
+  "schema": "avntsd-directory-manifest/1",
+  "id": "avntsd.native.src",
+  "directory": "native/src",
+  "kind": "managed-directory",
+  "ownership": "avntSD-maintained",
+  "contracts": [],
+  "documentation": [],
+  "cli_commands": [],
+  "dependencies": [],
+  "change_policy": {
+    "update_manifest_with_structure_changes": true,
+    "unlisted_files_allowed": false,
+    "unlisted_directories_allowed": false
+  },
+  "inventory": {
+    "files": [
+      "api.cpp",
+      "batch.cpp",
+      "cpu.cpp",
+      "internal.hpp",
+      "jni_shim.cpp",
+      "sha256_arm_sha2.cpp",
+      "sha256_portable.cpp",
+      "sha256_x86_avx2.cpp",
+      "sha256_x86_avx512.cpp",
+      "sha256_x86_shani.cpp"
+    ],
+    "directories": []
+  }
+}

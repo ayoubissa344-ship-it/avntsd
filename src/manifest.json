@@ -1,0 +1,23 @@
+{
+  "schema": "avntsd-directory-manifest/1",
+  "id": "avntsd.src",
+  "directory": "src",
+  "kind": "source-root",
+  "ownership": "avntSD-maintained",
+  "inventory": {
+    "files": [],
+    "directories": [
+      "main",
+      "test"
+    ]
+  },
+  "contracts": [],
+  "documentation": [],
+  "cli_commands": [],
+  "dependencies": [],
+  "change_policy": {
+    "update_manifest_with_structure_changes": true,
+    "unlisted_files_allowed": false,
+    "unlisted_directories_allowed": false
+  }
+}

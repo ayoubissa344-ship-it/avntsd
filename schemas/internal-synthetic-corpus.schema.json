@@ -1,0 +1,15 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://avntsd.invalid/schemas/internal-synthetic-corpus.schema.json",
+  "title": "avntSD Internal Synthetic Corpus",
+  "type": "object",
+  "required": ["schema", "provenance", "independent", "real_world_vulnerability_claim", "cases"],
+  "properties": {
+    "schema": {"const": "avntsd-internal-synthetic-corpus/1"},
+    "provenance": {"type": "string"},
+    "independent": {"const": false},
+    "real_world_vulnerability_claim": {"const": false},
+    "cases": {"type": "array", "items": {"type": "object", "required": ["id", "fixture", "function", "expected", "purpose"], "properties": {"id": {"type": "string"}, "fixture": {"type": "string"}, "function": {"type": "string"}, "expected": {"enum": ["VERIFIED", "VIOLATION", "POTENTIAL", "INCONCLUSIVE", "DIAGNOSTIC"]}, "purpose": {"type": "string"}}}}
+  },
+  "additionalProperties": true
+}

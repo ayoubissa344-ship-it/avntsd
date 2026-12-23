@@ -1,0 +1,25 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://avntsd.invalid/schemas/directory-manifest.schema.json",
+  "title": "avntSD Directory Manifest",
+  "type": "object",
+  "required": ["schema", "id", "directory", "kind", "inventory", "contracts", "documentation", "cli_commands", "dependencies", "change_policy"],
+  "properties": {
+    "schema": {"const": "avntsd-directory-manifest/1"},
+    "id": {"type": "string", "minLength": 1},
+    "directory": {"type": "string", "minLength": 1},
+    "kind": {"type": "string", "minLength": 1},
+    "ownership": {"type": "string"},
+    "inventory": {
+      "type": "object", "required": ["files", "directories"],
+      "properties": {"files": {"type": "array", "items": {"type": "string"}}, "directories": {"type": "array", "items": {"type": "string"}}},
+      "additionalProperties": false
+    },
+    "contracts": {"type": "array", "items": {"oneOf": [{"type": "string"}, {"type": "object", "required": ["id"]}]}},
+    "documentation": {"type": "array", "items": {"type": "string"}},
+    "cli_commands": {"type": "array", "items": {"type": "string"}},
+    "dependencies": {"type": "array", "items": {"type": "string"}},
+    "change_policy": {"type": "object"}
+  },
+  "additionalProperties": true
+}

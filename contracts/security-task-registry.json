@@ -1,0 +1,249 @@
+{
+  "schema": "avntsd-security-task-registry/1",
+  "description": "Targeted security-analysis missions with explicit success criteria, engine paths, evidence tests and unsupported boundaries.",
+  "task_statuses": [
+    "PARTIAL_VALIDATED",
+    "FAIL_CLOSED_VALIDATED",
+    "FRONTEND_GATED",
+    "INTAKE_VALIDATED_ANALYZER_SUBSET_BOUNDED"
+  ],
+  "tasks": [
+    {
+      "id": "TASK-INTEGER-OVERFLOW-01",
+      "name": "Fixed-width integer overflow and truncation",
+      "status": "PARTIAL_VALIDATED",
+      "classes": [
+        "INTEGER_OVERFLOW",
+        "SIGNEDNESS_ERROR",
+        "TRUNCATION"
+      ],
+      "engine_path": [
+        "ClangFrontend",
+        "TypedIR",
+        "CppIntegerModel",
+        "SymbolicVerifier"
+      ],
+      "acceptance": {
+        "required": "A source-derived counterexample or bounded proof must retain the declared LP64 type, conversion sequence and signedness.",
+        "success": "The targeted expression is checked under the documented bit-vector subset; unsupported widths or casts remain INCONCLUSIVE."
+      },
+      "tests": [
+        "scripts/smoke-cpp-integral-conversions.sh"
+      ],
+      "limitations": [
+        "Not all C/C++ integer literal rules, enum conversions, vector types or target ABIs are modeled."
+      ]
+    },
+    {
+      "id": "TASK-BOUNDS-CONSTANT-INDEX-01",
+      "name": "Local array and member bounds",
+      "status": "PARTIAL_VALIDATED",
+      "classes": [
+        "OUT_OF_BOUNDS_READ",
+        "OUT_OF_BOUNDS_WRITE"
+      ],
+      "engine_path": [
+        "ClangFrontend",
+        "TypedIR",
+        "AbstractHeap",
+        "Analyzer"
+      ],
+      "acceptance": {
+        "required": "Constant local array indices must preserve array identity and index in the abstract heap.",
+        "success": "A supported constant-index violation is reported or a proof is limited to the represented index range."
+      },
+      "tests": [
+        "scripts/smoke-cpp-memory.sh",
+        "scripts/smoke-abstract-memory-analysis.sh"
+      ],
+      "limitations": [
+        "Symbolic pointer arithmetic, flexible array members, complex container layouts and general C++ object bounds are not complete."
+      ]
+    },
+    {
+      "id": "TASK-LIFETIME-UAF-01",
+      "name": "Use-after-free and invalid deallocation",
+      "status": "PARTIAL_VALIDATED",
+      "classes": [
+        "USE_AFTER_FREE",
+        "INVALID_FREE",
+        "DOUBLE_FREE_CANDIDATE"
+      ],
+      "engine_path": [
+        "ClangFrontend",
+        "TypedIR",
+        "AbstractHeap.Lifetime",
+        "Analyzer"
+      ],
+      "acceptance": {
+        "required": "Free operations must update lifetime state for represented allocation roots and aliases.",
+        "success": "A use after a known free is not treated as VERIFIED-safe; uncertain lifetime remains INCONCLUSIVE."
+      },
+      "tests": [
+        "scripts/smoke-symbolic-heap.sh",
+        "scripts/smoke-abstract-memory-analysis.sh"
+      ],
+      "limitations": [
+        "Custom allocators, ownership transfer, placement new, destructor semantics and general container lifetime remain unsupported."
+      ]
+    },
+    {
+      "id": "TASK-CROSS-TU-WRITE-01",
+      "name": "Cross-translation-unit pointer write propagation",
+      "status": "PARTIAL_VALIDATED",
+      "classes": [
+        "CROSS_TU_MEMORY_CORRUPTION",
+        "STALE_LENGTH_OR_FLAG"
+      ],
+      "engine_path": [
+        "GitOrClangFrontend",
+        "CanonicalBuildIdentity",
+        "ProjectFunctionIndex",
+        "MemoryEffectSummary",
+        "ProjectMemorySsa",
+        "AbstractHeap",
+        "Analyzer"
+      ],
+      "acceptance": {
+        "required": "A constant write through a pointer parameter in a uniquely resolved external function in another build-compatible TU must affect caller abstract-heap state.",
+        "success": "A caller property such as result == 41 becomes VERIFIED only when every modeled path carries that write and the alias mapping is supported."
+      },
+      "tests": [
+        "scripts/smoke-cross-tu-memory-ssa.sh"
+      ],
+      "limitations": [
+        "Globals, arbitrary alias sets, function pointers, dynamic interposition, full ODR and complete C++ ABI semantics are outside the current model."
+      ]
+    },
+    {
+      "id": "TASK-ALIAS-COLLISION-01",
+      "name": "Aliasing of multiple mutating pointer arguments",
+      "status": "FAIL_CLOSED_VALIDATED",
+      "classes": [
+        "ALIASING_MEMORY_CORRUPTION",
+        "ORDER_DEPENDENT_WRITE"
+      ],
+      "engine_path": [
+        "InterproceduralMemoryEffects",
+        "Absint.applyCallEffects",
+        "AbstractHeap"
+      ],
+      "acceptance": {
+        "required": "If two mutating formal parameters map to the same actual pointer variable and order-sensitive effects cannot be justified, abstract memory must be invalidated.",
+        "success": "The analysis must not emit VERIFIED for a property that depends on choosing one aliased write order."
+      },
+      "tests": [
+        "scripts/smoke-cross-tu-memory-ssa.sh"
+      ],
+      "limitations": [
+        "This is a conservative rejection, not a complete alias solver."
+      ]
+    },
+    {
+      "id": "TASK-UNKNOWN-CALL-01",
+      "name": "Unknown external call memory invalidation",
+      "status": "FAIL_CLOSED_VALIDATED",
+      "classes": [
+        "UNKNOWN_CALL_SIDE_EFFECT",
+        "MEMORY_STATE_CORRUPTION"
+      ],
+      "engine_path": [
+        "Analyzer",
+        "Absint.applyCallEffects",
+        "AbstractHeap.havocAll"
+      ],
+      "acceptance": {
+        "required": "An unresolved external call must not be assumed pure when pointer or global memory may be affected.",
+        "success": "Affected memory facts become unknown and downstream proofs cannot rely on the pre-call value."
+      },
+      "tests": [
+        "scripts/smoke-interprocedural-memory-transfer.sh",
+        "scripts/smoke-cross-tu-memory-ssa.sh"
+      ],
+      "limitations": [
+        "No system-library model database or user-authored trusted-purity contract is implied by this task."
+      ]
+    },
+    {
+      "id": "TASK-CPP-EXCEPTION-FLOW-01",
+      "name": "C++ exception and unwind safety",
+      "status": "FRONTEND_GATED",
+      "classes": [
+        "EXCEPTION_UNWIND_STATE",
+        "CLEANUP_ORDER"
+      ],
+      "engine_path": [
+        "ClangFrontend.SourceFeatureGate"
+      ],
+      "acceptance": {
+        "required": "Recognized try/catch/throw code must not be lowered as if normal control flow were complete.",
+        "success": "Affected functions are gated from analysis with an explicit diagnostic."
+      },
+      "tests": [
+        "scripts/smoke-source-feature-gate.sh"
+      ],
+      "limitations": [
+        "Source-derived exceptional CFG and destructor unwinding are not implemented."
+      ]
+    },
+    {
+      "id": "TASK-CONCURRENCY-HB-01",
+      "name": "Concurrency and happens-before safety",
+      "status": "FRONTEND_GATED",
+      "classes": [
+        "DATA_RACE",
+        "ATOMIC_ORDERING",
+        "LOCK_PROTOCOL"
+      ],
+      "engine_path": [
+        "ClangFrontend.SourceFeatureGate"
+      ],
+      "acceptance": {
+        "required": "Recognized thread/atomic/synchronization constructs must not be treated as fully modeled by the single-thread engine.",
+        "success": "Affected functions are gated and marked NOT_ANALYZED for concurrency semantics."
+      },
+      "tests": [
+        "scripts/smoke-source-feature-gate.sh",
+        "scripts/smoke-concurrency-model.sh"
+      ],
+      "limitations": [
+        "The explicit concurrency kernel is not a source-derived C/C++ memory model or race detector."
+      ]
+    },
+    {
+      "id": "TASK-V8-REPOSITORY-TRIAGE-01",
+      "name": "Large C++ repository triage through partial Git intake",
+      "status": "INTAKE_VALIDATED_ANALYZER_SUBSET_BOUNDED",
+      "classes": [
+        "MEMORY_SAFETY_TRIAGE",
+        "INTEGER_SEMANTICS_TRIAGE",
+        "CROSS_TU_POINTER_EFFECT_TRIAGE"
+      ],
+      "engine_path": [
+        "GitPartialClone",
+        "SelectedBlobMaterialization",
+        "ClangFrontend",
+        "ProjectMemorySsa",
+        "Analyzer"
+      ],
+      "acceptance": {
+        "required": "Fetch only selected source blobs and reachable in-repository headers using a blob:none partial clone, then invoke the same analysis core.",
+        "success": "The intake report identifies commit, selected and unscanned paths, fetched blobs, frontend diagnostics and analyzer findings; unavailable build metadata remains explicit."
+      },
+      "tests": [
+        "scripts/smoke-git-partial-scan.sh"
+      ],
+      "limitations": [
+        "This is not V8-specific semantic coverage. Generated GN/Ninja compile databases, complex toolchain defines, templates, inline header definitions, modules, and dependency build artifacts need additional frontend/build-system support before a meaningful V8-wide scan."
+      ]
+    }
+  ],
+  "policy": {
+    "one_shared_analysis_core": true,
+    "no_finding_without_evidence": true,
+    "verified_is_property_scoped": true,
+    "unknown_calls_are_not_assumed_pure": true,
+    "unsupported_language_features_must_be_inconclusive_or_gated": true,
+    "independent_vulnerability_detection_rate_not_yet_established": true
+  }
+}

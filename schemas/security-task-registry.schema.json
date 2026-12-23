@@ -1,0 +1,101 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://avntsd.invalid/schemas/security-task-registry.schema.json",
+  "title": "avntSD Security Task Registry",
+  "type": "object",
+  "required": [
+    "schema",
+    "description",
+    "task_statuses",
+    "tasks",
+    "policy"
+  ],
+  "properties": {
+    "schema": {
+      "const": "avntsd-security-task-registry/1"
+    },
+    "description": {
+      "type": "string"
+    },
+    "task_statuses": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      },
+      "uniqueItems": true
+    },
+    "tasks": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": [
+          "id",
+          "name",
+          "status",
+          "classes",
+          "engine_path",
+          "acceptance",
+          "tests",
+          "limitations"
+        ],
+        "properties": {
+          "id": {
+            "type": "string"
+          },
+          "name": {
+            "type": "string"
+          },
+          "status": {
+            "type": "string"
+          },
+          "classes": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            },
+            "minItems": 1
+          },
+          "engine_path": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            },
+            "minItems": 1
+          },
+          "acceptance": {
+            "type": "object",
+            "required": [
+              "required",
+              "success"
+            ],
+            "properties": {
+              "required": {
+                "type": "string"
+              },
+              "success": {
+                "type": "string"
+              }
+            }
+          },
+          "tests": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "limitations": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          }
+        },
+        "additionalProperties": false
+      }
+    },
+    "policy": {
+      "type": "object"
+    }
+  },
+  "additionalProperties": false
+}

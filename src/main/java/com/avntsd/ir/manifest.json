@@ -1,0 +1,39 @@
+{
+  "schema": "avntsd-directory-manifest/1",
+  "id": "avntsd.src.main.java.com.avntsd.ir",
+  "directory": "src/main/java/com/avntsd/ir",
+  "kind": "intermediate-representation",
+  "ownership": "avntSD-maintained",
+  "inventory": {
+    "files": [
+      "AstCacheIntegrity.java",
+      "ClangFrontend.java",
+      "ClangSourceFrontend.java",
+      "CompileCommandDatabase.java",
+      "DependencyDigests.java",
+      "Frontend.java",
+      "FrontendRegistry.java",
+      "FrontendRequest.java",
+      "FrontendResult.java",
+      "Ir.java",
+      "IrLoader.java"
+    ],
+    "directories": []
+  },
+  "contracts": [
+    "ir.schema-contract",
+    "frontend.source-location-contract",
+    "project.compilation-database"
+  ],
+  "documentation": [
+    "docs/reference/IR_FORMAT.md",
+    "docs/architecture/CLANG_FRONTEND.md"
+  ],
+  "cli_commands": [],
+  "dependencies": [],
+  "change_policy": {
+    "update_manifest_with_structure_changes": true,
+    "unlisted_files_allowed": false,
+    "unlisted_directories_allowed": false
+  }
+}

@@ -1,0 +1,1843 @@
+{
+  "schema": "avntsd-real-world-candidate-corpus/3",
+  "corpus_kind": "50-entry-CVE-intake-and-provenance-tracking-corpus",
+  "independent": false,
+  "benchmark_eligible": false,
+  "source_code_copied": false,
+  "independent_review_status": "pending-external-review",
+  "source_revision_policy": "Pin an immutable upstream commit before creating any source-derived fixture.",
+  "license_policy": "Do not copy upstream source or tests until the exact repository revision and license obligations have been reviewed. Public advisories may be linked without copying their text.",
+  "cases": [
+    {
+      "id": "CVE-2021-3156",
+      "component": "sudo",
+      "language": "C",
+      "weakness": [
+        "CWE-122"
+      ],
+      "ground_truth": "Heap-based buffer overflow in command-line argument parsing.",
+      "affected_versions": "Sudo legacy 1.8.2 through 1.8.31p2 and stable 1.9.0 through 1.9.5p1, per CISA advisory.",
+      "fixed_version": "1.9.5p2",
+      "authoritative_sources": [
+        "https://access.redhat.com/security/cve/cve-2021-3156",
+        "https://cert.europa.eu/publications/security-advisories/2021-007/",
+        "https://content.govdelivery.com/accounts/USDHSCISA/bulletins/2be53aa"
+      ],
+      "upstream_repository": "https://github.com/sudo-project/sudo",
+      "source_fixture": null,
+      "avntsd_expected": "NOT_EVALUATED",
+      "analysis_focus": [
+        "heap extent",
+        "string/argument parsing",
+        "allocation-size reasoning",
+        "interprocedural data flow"
+      ],
+      "review_status": "fix revision pinned; vulnerable revision, fixture, analyzer run and independent review pending",
+      "fixed_revision": {
+        "repository": "sudo-project/sudo",
+        "commit": "1f8638577d0c80a4ff864a2aad80a0d95488e9a8",
+        "url": "https://github.com/sudo-project/sudo/commit/1f8638577d0c80a4ff864a2aad80a0d95488e9a8",
+        "verified_commit_metadata": true
+      },
+      "vulnerable_baseline_version": "Sudo legacy 1.8.2 through 1.8.31p2 and stable 1.9.0 through 1.9.5p1, per CISA advisory.",
+      "vulnerable_revision": null,
+      "fixture_status": "NOT_CREATED",
+      "analysis_artifact": null,
+      "independent_review": {
+        "status": "PENDING",
+        "reviewer": "",
+        "reviewed_at": null,
+        "fixture_author": ""
+      },
+      "benchmark_eligible": false,
+      "intake_status": "FIXED_COMMIT_PINNED",
+      "analysis_status": "NOT_EVALUATED",
+      "evidence_level": "ADVISORY_AND_FIX_COMMIT"
+    },
+    {
+      "id": "CVE-2021-3711",
+      "component": "OpenSSL SM2 decryption",
+      "language": "C",
+      "weakness": [
+        "CWE-122",
+        "CWE-131"
+      ],
+      "ground_truth": "The output-buffer size reported by the sizing call can be smaller than the plaintext size produced by the subsequent decryption call, leading to a heap buffer overflow.",
+      "affected_versions": "OpenSSL 1.1.1 before 1.1.1l, per the OpenSSL advisory.",
+      "fixed_version": "1.1.1l",
+      "authoritative_sources": [
+        "https://www.cve.org/CVERecord?id=CVE-2021-3711",
+        "https://www.openssl-library.org/news/vulnerabilities-1.1.1/"
+      ],
+      "upstream_repository": "https://github.com/openssl/openssl",
+      "source_fixture": null,
+      "avntsd_expected": "NOT_EVALUATED",
+      "analysis_focus": [
+        "interprocedural size summaries",
+        "buffer extent",
+        "two-phase API contracts",
+        "heap write bounds"
+      ],
+      "review_status": "fix revision pinned; vulnerable revision, fixture, analyzer run and independent review pending",
+      "fixed_revision": {
+        "repository": "openssl/openssl",
+        "commit": "59f5e75f3bced8fc0e130d72a3f582cf7b480b46",
+        "url": "https://github.com/openssl/openssl/commit/59f5e75f3bced8fc0e130d72a3f582cf7b480b46",
+        "verified_commit_metadata": true
+      },
+      "vulnerable_baseline_version": "OpenSSL 1.1.1 before 1.1.1l, per the OpenSSL advisory.",
+      "vulnerable_revision": null,
+      "fixture_status": "NOT_CREATED",
+      "analysis_artifact": null,
+      "independent_review": {
+        "status": "PENDING",
+        "reviewer": "",
+        "reviewed_at": null,
+        "fixture_author": ""
+      },
+      "benchmark_eligible": false,
+      "intake_status": "FIXED_COMMIT_PINNED",
+      "analysis_status": "NOT_EVALUATED",
+      "evidence_level": "ADVISORY_AND_FIX_COMMIT"
+    },
+    {
+      "id": "CVE-2022-3602",
+      "component": "OpenSSL X.509 name constraint checking",
+      "language": "C",
+      "weakness": [
+        "CWE-787"
+      ],
+      "ground_truth": "A buffer overrun can occur during X.509 name-constraint checking while processing a malicious email address.",
+      "affected_versions": "OpenSSL 3.0.0 before 3.0.7, per the OpenSSL advisory.",
+      "fixed_version": "3.0.7",
+      "authoritative_sources": [
+        "https://www.openssl-library.org/news/vulnerabilities-3.0/index.html",
+        "https://nvd.nist.gov/vuln/detail/cve-2022-3602"
+      ],
+      "upstream_repository": "https://github.com/openssl/openssl",
+      "source_fixture": null,
+      "avntsd_expected": "NOT_EVALUATED",
+      "analysis_focus": [
+        "stack object extent",
+        "string length propagation",
+        "nested helper calls",
+        "source-level bounds proof"
+      ],
+      "review_status": "fix revision pinned; vulnerable revision, fixture, analyzer run and independent review pending",
+      "fixed_revision": {
+        "repository": "openssl/openssl",
+        "commit": "fe3b639dc19b325846f4f6801f2f4604f56e3de3",
+        "url": "https://github.com/openssl/openssl/commit/fe3b639dc19b325846f4f6801f2f4604f56e3de3",
+        "verified_commit_metadata": true
+      },
+      "vulnerable_baseline_version": "OpenSSL 3.0.0 before 3.0.7, per the OpenSSL advisory.",
+      "vulnerable_revision": null,
+      "fixture_status": "NOT_CREATED",
+      "analysis_artifact": null,
+      "independent_review": {
+        "status": "PENDING",
+        "reviewer": "",
+        "reviewed_at": null,
+        "fixture_author": ""
+      },
+      "benchmark_eligible": false,
+      "intake_status": "FIXED_COMMIT_PINNED",
+      "analysis_status": "NOT_EVALUATED",
+      "evidence_level": "ADVISORY_AND_FIX_COMMIT"
+    },
+    {
+      "id": "CVE-2023-4863",
+      "component": "libwebp lossless decoder",
+      "language": "C",
+      "weakness": [
+        "CWE-122",
+        "CWE-787"
+      ],
+      "ground_truth": "A heap buffer overflow in libwebp can be triggered by specially formatted WebP image data.",
+      "affected_versions": "libwebp before 1.3.2, per NVD and Red Hat advisory.",
+      "fixed_version": "1.3.2",
+      "authoritative_sources": [
+        "https://nvd.nist.gov/vuln/detail/cve-2023-4863",
+        "https://access.redhat.com/security/cve/cve-2023-4863",
+        "https://cert.europa.eu/static/security-advisories/CERT-EU-SA2023-066.pdf"
+      ],
+      "upstream_repository": "https://chromium.googlesource.com/webm/libwebp",
+      "source_fixture": null,
+      "avntsd_expected": "NOT_EVALUATED",
+      "analysis_focus": [
+        "heap table allocation",
+        "integer size calculation",
+        "indexed writes",
+        "complex decoder control flow"
+      ],
+      "review_status": "fix revision pinned; vulnerable revision, fixture, analyzer run and independent review pending",
+      "fixed_revision": {
+        "repository": "webmproject/libwebp",
+        "commit": "5fac76cf8d5bac94b79054a804d259d5e4d0056a",
+        "url": "https://github.com/webmproject/libwebp/commit/5fac76cf8d5bac94b79054a804d259d5e4d0056a",
+        "verified_commit_metadata": true
+      },
+      "vulnerable_baseline_version": "libwebp before 1.3.2, per NVD and Red Hat advisory.",
+      "vulnerable_revision": null,
+      "fixture_status": "NOT_CREATED",
+      "analysis_artifact": null,
+      "independent_review": {
+        "status": "PENDING",
+        "reviewer": "",
+        "reviewed_at": null,
+        "fixture_author": ""
+      },
+      "benchmark_eligible": false,
+      "intake_status": "FIXED_COMMIT_PINNED",
+      "analysis_status": "NOT_EVALUATED",
+      "evidence_level": "ADVISORY_AND_FIX_COMMIT"
+    },
+    {
+      "id": "CVE-2021-3449",
+      "component": "OpenSSL",
+      "language": "C",
+      "weakness": [
+        "UNCLASSIFIED_PENDING_ADVISORY_NORMALIZATION"
+      ],
+      "ground_truth": "CVE record indexed; technical weakness, affected-version range, and source-level root cause require structured verification before analyzer evaluation.",
+      "affected_versions": null,
+      "fixed_version": null,
+      "authoritative_sources": [
+        "https://www.cve.org/CVERecord?id=CVE-2021-3449",
+        "https://www.openssl-library.org/news/vulnerabilities/"
+      ],
+      "upstream_repository": "https://github.com/openssl/openssl",
+      "source_fixture": null,
+      "avntsd_expected": "NOT_EVALUATED",
+      "analysis_focus": [],
+      "review_status": "advisory indexed; fixed/vulnerable revisions, source fixture, analyzer run, and independent review pending",
+      "fixed_revision": null,
+      "vulnerable_baseline_version": null,
+      "vulnerable_revision": null,
+      "fixture_status": "NOT_CREATED",
+      "analysis_artifact": null,
+      "independent_review": {
+        "status": "PENDING",
+        "reviewer": "",
+        "reviewed_at": null,
+        "fixture_author": ""
+      },
+      "benchmark_eligible": false,
+      "intake_status": "ADVISORY_INDEXED",
+      "analysis_status": "NOT_EVALUATED",
+      "evidence_level": "CVE_RECORD_AND_UPSTREAM_ADVISORY_INDEX"
+    },
+    {
+      "id": "CVE-2021-3450",
+      "component": "OpenSSL",
+      "language": "C",
+      "weakness": [
+        "UNCLASSIFIED_PENDING_ADVISORY_NORMALIZATION"
+      ],
+      "ground_truth": "CVE record indexed; technical weakness, affected-version range, and source-level root cause require structured verification before analyzer evaluation.",
+      "affected_versions": null,
+      "fixed_version": null,
+      "authoritative_sources": [
+        "https://www.cve.org/CVERecord?id=CVE-2021-3450",
+        "https://www.openssl-library.org/news/vulnerabilities/"
+      ],
+      "upstream_repository": "https://github.com/openssl/openssl",
+      "source_fixture": null,
+      "avntsd_expected": "NOT_EVALUATED",
+      "analysis_focus": [],
+      "review_status": "advisory indexed; fixed/vulnerable revisions, source fixture, analyzer run, and independent review pending",
+      "fixed_revision": null,
+      "vulnerable_baseline_version": null,
+      "vulnerable_revision": null,
+      "fixture_status": "NOT_CREATED",
+      "analysis_artifact": null,
+      "independent_review": {
+        "status": "PENDING",
+        "reviewer": "",
+        "reviewed_at": null,
+        "fixture_author": ""
+      },
+      "benchmark_eligible": false,
+      "intake_status": "ADVISORY_INDEXED",
+      "analysis_status": "NOT_EVALUATED",
+      "evidence_level": "CVE_RECORD_AND_UPSTREAM_ADVISORY_INDEX"
+    },
+    {
+      "id": "CVE-2021-3712",
+      "component": "OpenSSL",
+      "language": "C",
+      "weakness": [
+        "UNCLASSIFIED_PENDING_ADVISORY_NORMALIZATION"
+      ],
+      "ground_truth": "CVE record indexed; technical weakness, affected-version range, and source-level root cause require structured verification before analyzer evaluation.",
+      "affected_versions": null,
+      "fixed_version": null,
+      "authoritative_sources": [
+        "https://www.cve.org/CVERecord?id=CVE-2021-3712",
+        "https://www.openssl-library.org/news/vulnerabilities/"
+      ],
+      "upstream_repository": "https://github.com/openssl/openssl",
+      "source_fixture": null,
+      "avntsd_expected": "NOT_EVALUATED",
+      "analysis_focus": [],
+      "review_status": "advisory indexed; fixed/vulnerable revisions, source fixture, analyzer run, and independent review pending",
+      "fixed_revision": null,
+      "vulnerable_baseline_version": null,
+      "vulnerable_revision": null,
+      "fixture_status": "NOT_CREATED",
+      "analysis_artifact": null,
+      "independent_review": {
+        "status": "PENDING",
+        "reviewer": "",
+        "reviewed_at": null,
+        "fixture_author": ""
+      },
+      "benchmark_eligible": false,
+      "intake_status": "ADVISORY_INDEXED",
+      "analysis_status": "NOT_EVALUATED",
+      "evidence_level": "CVE_RECORD_AND_UPSTREAM_ADVISORY_INDEX"
+    },
+    {
+      "id": "CVE-2021-4044",
+      "component": "OpenSSL",
+      "language": "C",
+      "weakness": [
+        "UNCLASSIFIED_PENDING_ADVISORY_NORMALIZATION"
+      ],
+      "ground_truth": "CVE record indexed; technical weakness, affected-version range, and source-level root cause require structured verification before analyzer evaluation.",
+      "affected_versions": null,
+      "fixed_version": null,
+      "authoritative_sources": [
+        "https://www.cve.org/CVERecord?id=CVE-2021-4044",
+        "https://www.openssl-library.org/news/vulnerabilities/"
+      ],
+      "upstream_repository": "https://github.com/openssl/openssl",
+      "source_fixture": null,
+      "avntsd_expected": "NOT_EVALUATED",
+      "analysis_focus": [],
+      "review_status": "advisory indexed; fixed/vulnerable revisions, source fixture, analyzer run, and independent review pending",
+      "fixed_revision": null,
+      "vulnerable_baseline_version": null,
+      "vulnerable_revision": null,
+      "fixture_status": "NOT_CREATED",
+      "analysis_artifact": null,
+      "independent_review": {
+        "status": "PENDING",
+        "reviewer": "",
+        "reviewed_at": null,
+        "fixture_author": ""
+      },
+      "benchmark_eligible": false,
+      "intake_status": "ADVISORY_INDEXED",
+      "analysis_status": "NOT_EVALUATED",
+      "evidence_level": "CVE_RECORD_AND_UPSTREAM_ADVISORY_INDEX"
+    },
+    {
+      "id": "CVE-2021-4160",
+      "component": "OpenSSL",
+      "language": "C",
+      "weakness": [
+        "UNCLASSIFIED_PENDING_ADVISORY_NORMALIZATION"
+      ],
+      "ground_truth": "CVE record indexed; technical weakness, affected-version range, and source-level root cause require structured verification before analyzer evaluation.",
+      "affected_versions": null,
+      "fixed_version": null,
+      "authoritative_sources": [
+        "https://www.cve.org/CVERecord?id=CVE-2021-4160",
+        "https://www.openssl-library.org/news/vulnerabilities/"
+      ],
+      "upstream_repository": "https://github.com/openssl/openssl",
+      "source_fixture": null,
+      "avntsd_expected": "NOT_EVALUATED",
+      "analysis_focus": [],
+      "review_status": "advisory indexed; fixed/vulnerable revisions, source fixture, analyzer run, and independent review pending",
+      "fixed_revision": null,
+      "vulnerable_baseline_version": null,
+      "vulnerable_revision": null,
+      "fixture_status": "NOT_CREATED",
+      "analysis_artifact": null,
+      "independent_review": {
+        "status": "PENDING",
+        "reviewer": "",
+        "reviewed_at": null,
+        "fixture_author": ""
+      },
+      "benchmark_eligible": false,
+      "intake_status": "ADVISORY_INDEXED",
+      "analysis_status": "NOT_EVALUATED",
+      "evidence_level": "CVE_RECORD_AND_UPSTREAM_ADVISORY_INDEX"
+    },
+    {
+      "id": "CVE-2022-0778",
+      "component": "OpenSSL",
+      "language": "C",
+      "weakness": [
+        "UNCLASSIFIED_PENDING_ADVISORY_NORMALIZATION"
+      ],
+      "ground_truth": "CVE record indexed; technical weakness, affected-version range, and source-level root cause require structured verification before analyzer evaluation.",
+      "affected_versions": null,
+      "fixed_version": null,
+      "authoritative_sources": [
+        "https://www.cve.org/CVERecord?id=CVE-2022-0778",
+        "https://www.openssl-library.org/news/vulnerabilities/"
+      ],
+      "upstream_repository": "https://github.com/openssl/openssl",
+      "source_fixture": null,
+      "avntsd_expected": "NOT_EVALUATED",
+      "analysis_focus": [],
+      "review_status": "advisory indexed; fixed/vulnerable revisions, source fixture, analyzer run, and independent review pending",
+      "fixed_revision": null,
+      "vulnerable_baseline_version": null,
+      "vulnerable_revision": null,
+      "fixture_status": "NOT_CREATED",
+      "analysis_artifact": null,
+      "independent_review": {
+        "status": "PENDING",
+        "reviewer": "",
+        "reviewed_at": null,
+        "fixture_author": ""
+      },
+      "benchmark_eligible": false,
+      "intake_status": "ADVISORY_INDEXED",
+      "analysis_status": "NOT_EVALUATED",
+      "evidence_level": "CVE_RECORD_AND_UPSTREAM_ADVISORY_INDEX"
+    },
+    {
+      "id": "CVE-2022-1292",
+      "component": "OpenSSL",
+      "language": "C",
+      "weakness": [
+        "UNCLASSIFIED_PENDING_ADVISORY_NORMALIZATION"
+      ],
+      "ground_truth": "CVE record indexed; technical weakness, affected-version range, and source-level root cause require structured verification before analyzer evaluation.",
+      "affected_versions": null,
+      "fixed_version": null,
+      "authoritative_sources": [
+        "https://www.cve.org/CVERecord?id=CVE-2022-1292",
+        "https://www.openssl-library.org/news/vulnerabilities/"
+      ],
+      "upstream_repository": "https://github.com/openssl/openssl",
+      "source_fixture": null,
+      "avntsd_expected": "NOT_EVALUATED",
+      "analysis_focus": [],
+      "review_status": "advisory indexed; fixed/vulnerable revisions, source fixture, analyzer run, and independent review pending",
+      "fixed_revision": null,
+      "vulnerable_baseline_version": null,
+      "vulnerable_revision": null,
+      "fixture_status": "NOT_CREATED",
+      "analysis_artifact": null,
+      "independent_review": {
+        "status": "PENDING",
+        "reviewer": "",
+        "reviewed_at": null,
+        "fixture_author": ""
+      },
+      "benchmark_eligible": false,
+      "intake_status": "ADVISORY_INDEXED",
+      "analysis_status": "NOT_EVALUATED",
+      "evidence_level": "CVE_RECORD_AND_UPSTREAM_ADVISORY_INDEX"
+    },
+    {
+      "id": "CVE-2022-1343",
+      "component": "OpenSSL",
+      "language": "C",
+      "weakness": [
+        "UNCLASSIFIED_PENDING_ADVISORY_NORMALIZATION"
+      ],
+      "ground_truth": "CVE record indexed; technical weakness, affected-version range, and source-level root cause require structured verification before analyzer evaluation.",
+      "affected_versions": null,
+      "fixed_version": null,
+      "authoritative_sources": [
+        "https://www.cve.org/CVERecord?id=CVE-2022-1343",
+        "https://www.openssl-library.org/news/vulnerabilities/"
+      ],
+      "upstream_repository": "https://github.com/openssl/openssl",
+      "source_fixture": null,
+      "avntsd_expected": "NOT_EVALUATED",
+      "analysis_focus": [],
+      "review_status": "advisory indexed; fixed/vulnerable revisions, source fixture, analyzer run, and independent review pending",
+      "fixed_revision": null,
+      "vulnerable_baseline_version": null,
+      "vulnerable_revision": null,
+      "fixture_status": "NOT_CREATED",
+      "analysis_artifact": null,
+      "independent_review": {
+        "status": "PENDING",
+        "reviewer": "",
+        "reviewed_at": null,
+        "fixture_author": ""
+      },
+      "benchmark_eligible": false,
+      "intake_status": "ADVISORY_INDEXED",
+      "analysis_status": "NOT_EVALUATED",
+      "evidence_level": "CVE_RECORD_AND_UPSTREAM_ADVISORY_INDEX"
+    },
+    {
+      "id": "CVE-2022-1434",
+      "component": "OpenSSL",
+      "language": "C",
+      "weakness": [
+        "UNCLASSIFIED_PENDING_ADVISORY_NORMALIZATION"
+      ],
+      "ground_truth": "CVE record indexed; technical weakness, affected-version range, and source-level root cause require structured verification before analyzer evaluation.",
+      "affected_versions": null,
+      "fixed_version": null,
+      "authoritative_sources": [
+        "https://www.cve.org/CVERecord?id=CVE-2022-1434",
+        "https://www.openssl-library.org/news/vulnerabilities/"
+      ],
+      "upstream_repository": "https://github.com/openssl/openssl",
+      "source_fixture": null,
+      "avntsd_expected": "NOT_EVALUATED",
+      "analysis_focus": [],
+      "review_status": "advisory indexed; fixed/vulnerable revisions, source fixture, analyzer run, and independent review pending",
+      "fixed_revision": null,
+      "vulnerable_baseline_version": null,
+      "vulnerable_revision": null,
+      "fixture_status": "NOT_CREATED",
+      "analysis_artifact": null,
+      "independent_review": {
+        "status": "PENDING",
+        "reviewer": "",
+        "reviewed_at": null,
+        "fixture_author": ""
+      },
+      "benchmark_eligible": false,
+      "intake_status": "ADVISORY_INDEXED",
+      "analysis_status": "NOT_EVALUATED",
+      "evidence_level": "CVE_RECORD_AND_UPSTREAM_ADVISORY_INDEX"
+    },
+    {
+      "id": "CVE-2022-1473",
+      "component": "OpenSSL",
+      "language": "C",
+      "weakness": [
+        "UNCLASSIFIED_PENDING_ADVISORY_NORMALIZATION"
+      ],
+      "ground_truth": "CVE record indexed; technical weakness, affected-version range, and source-level root cause require structured verification before analyzer evaluation.",
+      "affected_versions": null,
+      "fixed_version": null,
+      "authoritative_sources": [
+        "https://www.cve.org/CVERecord?id=CVE-2022-1473",
+        "https://www.openssl-library.org/news/vulnerabilities/"
+      ],
+      "upstream_repository": "https://github.com/openssl/openssl",
+      "source_fixture": null,
+      "avntsd_expected": "NOT_EVALUATED",
+      "analysis_focus": [],
+      "review_status": "advisory indexed; fixed/vulnerable revisions, source fixture, analyzer run, and independent review pending",
+      "fixed_revision": null,
+      "vulnerable_baseline_version": null,
+      "vulnerable_revision": null,
+      "fixture_status": "NOT_CREATED",
+      "analysis_artifact": null,
+      "independent_review": {
+        "status": "PENDING",
+        "reviewer": "",
+        "reviewed_at": null,
+        "fixture_author": ""
+      },
+      "benchmark_eligible": false,
+      "intake_status": "ADVISORY_INDEXED",
+      "analysis_status": "NOT_EVALUATED",
+      "evidence_level": "CVE_RECORD_AND_UPSTREAM_ADVISORY_INDEX"
+    },
+    {
+      "id": "CVE-2022-2068",
+      "component": "OpenSSL",
+      "language": "C",
+      "weakness": [
+        "UNCLASSIFIED_PENDING_ADVISORY_NORMALIZATION"
+      ],
+      "ground_truth": "CVE record indexed; technical weakness, affected-version range, and source-level root cause require structured verification before analyzer evaluation.",
+      "affected_versions": null,
+      "fixed_version": null,
+      "authoritative_sources": [
+        "https://www.cve.org/CVERecord?id=CVE-2022-2068",
+        "https://www.openssl-library.org/news/vulnerabilities/"
+      ],
+      "upstream_repository": "https://github.com/openssl/openssl",
+      "source_fixture": null,
+      "avntsd_expected": "NOT_EVALUATED",
+      "analysis_focus": [],
+      "review_status": "advisory indexed; fixed/vulnerable revisions, source fixture, analyzer run, and independent review pending",
+      "fixed_revision": null,
+      "vulnerable_baseline_version": null,
+      "vulnerable_revision": null,
+      "fixture_status": "NOT_CREATED",
+      "analysis_artifact": null,
+      "independent_review": {
+        "status": "PENDING",
+        "reviewer": "",
+        "reviewed_at": null,
+        "fixture_author": ""
+      },
+      "benchmark_eligible": false,
+      "intake_status": "ADVISORY_INDEXED",
+      "analysis_status": "NOT_EVALUATED",
+      "evidence_level": "CVE_RECORD_AND_UPSTREAM_ADVISORY_INDEX"
+    },
+    {
+      "id": "CVE-2022-2274",
+      "component": "OpenSSL",
+      "language": "C",
+      "weakness": [
+        "UNCLASSIFIED_PENDING_ADVISORY_NORMALIZATION"
+      ],
+      "ground_truth": "CVE record indexed; technical weakness, affected-version range, and source-level root cause require structured verification before analyzer evaluation.",
+      "affected_versions": null,
+      "fixed_version": null,
+      "authoritative_sources": [
+        "https://www.cve.org/CVERecord?id=CVE-2022-2274",
+        "https://www.openssl-library.org/news/vulnerabilities/"
+      ],
+      "upstream_repository": "https://github.com/openssl/openssl",
+      "source_fixture": null,
+      "avntsd_expected": "NOT_EVALUATED",
+      "analysis_focus": [],
+      "review_status": "advisory indexed; fixed/vulnerable revisions, source fixture, analyzer run, and independent review pending",
+      "fixed_revision": null,
+      "vulnerable_baseline_version": null,
+      "vulnerable_revision": null,
+      "fixture_status": "NOT_CREATED",
+      "analysis_artifact": null,
+      "independent_review": {
+        "status": "PENDING",
+        "reviewer": "",
+        "reviewed_at": null,
+        "fixture_author": ""
+      },
+      "benchmark_eligible": false,
+      "intake_status": "ADVISORY_INDEXED",
+      "analysis_status": "NOT_EVALUATED",
+      "evidence_level": "CVE_RECORD_AND_UPSTREAM_ADVISORY_INDEX"
+    },
+    {
+      "id": "CVE-2022-4203",
+      "component": "OpenSSL",
+      "language": "C",
+      "weakness": [
+        "UNCLASSIFIED_PENDING_ADVISORY_NORMALIZATION"
+      ],
+      "ground_truth": "CVE record indexed; technical weakness, affected-version range, and source-level root cause require structured verification before analyzer evaluation.",
+      "affected_versions": null,
+      "fixed_version": null,
+      "authoritative_sources": [
+        "https://www.cve.org/CVERecord?id=CVE-2022-4203",
+        "https://www.openssl-library.org/news/vulnerabilities/"
+      ],
+      "upstream_repository": "https://github.com/openssl/openssl",
+      "source_fixture": null,
+      "avntsd_expected": "NOT_EVALUATED",
+      "analysis_focus": [],
+      "review_status": "advisory indexed; fixed/vulnerable revisions, source fixture, analyzer run, and independent review pending",
+      "fixed_revision": null,
+      "vulnerable_baseline_version": null,
+      "vulnerable_revision": null,
+      "fixture_status": "NOT_CREATED",
+      "analysis_artifact": null,
+      "independent_review": {
+        "status": "PENDING",
+        "reviewer": "",
+        "reviewed_at": null,
+        "fixture_author": ""
+      },
+      "benchmark_eligible": false,
+      "intake_status": "ADVISORY_INDEXED",
+      "analysis_status": "NOT_EVALUATED",
+      "evidence_level": "CVE_RECORD_AND_UPSTREAM_ADVISORY_INDEX"
+    },
+    {
+      "id": "CVE-2022-4304",
+      "component": "OpenSSL",
+      "language": "C",
+      "weakness": [
+        "UNCLASSIFIED_PENDING_ADVISORY_NORMALIZATION"
+      ],
+      "ground_truth": "CVE record indexed; technical weakness, affected-version range, and source-level root cause require structured verification before analyzer evaluation.",
+      "affected_versions": null,
+      "fixed_version": null,
+      "authoritative_sources": [
+        "https://www.cve.org/CVERecord?id=CVE-2022-4304",
+        "https://www.openssl-library.org/news/vulnerabilities/"
+      ],
+      "upstream_repository": "https://github.com/openssl/openssl",
+      "source_fixture": null,
+      "avntsd_expected": "NOT_EVALUATED",
+      "analysis_focus": [],
+      "review_status": "advisory indexed; fixed/vulnerable revisions, source fixture, analyzer run, and independent review pending",
+      "fixed_revision": null,
+      "vulnerable_baseline_version": null,
+      "vulnerable_revision": null,
+      "fixture_status": "NOT_CREATED",
+      "analysis_artifact": null,
+      "independent_review": {
+        "status": "PENDING",
+        "reviewer": "",
+        "reviewed_at": null,
+        "fixture_author": ""
+      },
+      "benchmark_eligible": false,
+      "intake_status": "ADVISORY_INDEXED",
+      "analysis_status": "NOT_EVALUATED",
+      "evidence_level": "CVE_RECORD_AND_UPSTREAM_ADVISORY_INDEX"
+    },
+    {
+      "id": "CVE-2022-4450",
+      "component": "OpenSSL",
+      "language": "C",
+      "weakness": [
+        "UNCLASSIFIED_PENDING_ADVISORY_NORMALIZATION"
+      ],
+      "ground_truth": "CVE record indexed; technical weakness, affected-version range, and source-level root cause require structured verification before analyzer evaluation.",
+      "affected_versions": null,
+      "fixed_version": null,
+      "authoritative_sources": [
+        "https://www.cve.org/CVERecord?id=CVE-2022-4450",
+        "https://www.openssl-library.org/news/vulnerabilities/"
+      ],
+      "upstream_repository": "https://github.com/openssl/openssl",
+      "source_fixture": null,
+      "avntsd_expected": "NOT_EVALUATED",
+      "analysis_focus": [],
+      "review_status": "advisory indexed; fixed/vulnerable revisions, source fixture, analyzer run, and independent review pending",
+      "fixed_revision": null,
+      "vulnerable_baseline_version": null,
+      "vulnerable_revision": null,
+      "fixture_status": "NOT_CREATED",
+      "analysis_artifact": null,
+      "independent_review": {
+        "status": "PENDING",
+        "reviewer": "",
+        "reviewed_at": null,
+        "fixture_author": ""
+      },
+      "benchmark_eligible": false,
+      "intake_status": "ADVISORY_INDEXED",
+      "analysis_status": "NOT_EVALUATED",
+      "evidence_level": "CVE_RECORD_AND_UPSTREAM_ADVISORY_INDEX"
+    },
+    {
+      "id": "CVE-2023-0215",
+      "component": "OpenSSL",
+      "language": "C",
+      "weakness": [
+        "UNCLASSIFIED_PENDING_ADVISORY_NORMALIZATION"
+      ],
+      "ground_truth": "CVE record indexed; technical weakness, affected-version range, and source-level root cause require structured verification before analyzer evaluation.",
+      "affected_versions": null,
+      "fixed_version": null,
+      "authoritative_sources": [
+        "https://www.cve.org/CVERecord?id=CVE-2023-0215",
+        "https://www.openssl-library.org/news/vulnerabilities/"
+      ],
+      "upstream_repository": "https://github.com/openssl/openssl",
+      "source_fixture": null,
+      "avntsd_expected": "NOT_EVALUATED",
+      "analysis_focus": [],
+      "review_status": "advisory indexed; fixed/vulnerable revisions, source fixture, analyzer run, and independent review pending",
+      "fixed_revision": null,
+      "vulnerable_baseline_version": null,
+      "vulnerable_revision": null,
+      "fixture_status": "NOT_CREATED",
+      "analysis_artifact": null,
+      "independent_review": {
+        "status": "PENDING",
+        "reviewer": "",
+        "reviewed_at": null,
+        "fixture_author": ""
+      },
+      "benchmark_eligible": false,
+      "intake_status": "ADVISORY_INDEXED",
+      "analysis_status": "NOT_EVALUATED",
+      "evidence_level": "CVE_RECORD_AND_UPSTREAM_ADVISORY_INDEX"
+    },
+    {
+      "id": "CVE-2023-0216",
+      "component": "OpenSSL",
+      "language": "C",
+      "weakness": [
+        "UNCLASSIFIED_PENDING_ADVISORY_NORMALIZATION"
+      ],
+      "ground_truth": "CVE record indexed; technical weakness, affected-version range, and source-level root cause require structured verification before analyzer evaluation.",
+      "affected_versions": null,
+      "fixed_version": null,
+      "authoritative_sources": [
+        "https://www.cve.org/CVERecord?id=CVE-2023-0216",
+        "https://www.openssl-library.org/news/vulnerabilities/"
+      ],
+      "upstream_repository": "https://github.com/openssl/openssl",
+      "source_fixture": null,
+      "avntsd_expected": "NOT_EVALUATED",
+      "analysis_focus": [],
+      "review_status": "advisory indexed; fixed/vulnerable revisions, source fixture, analyzer run, and independent review pending",
+      "fixed_revision": null,
+      "vulnerable_baseline_version": null,
+      "vulnerable_revision": null,
+      "fixture_status": "NOT_CREATED",
+      "analysis_artifact": null,
+      "independent_review": {
+        "status": "PENDING",
+        "reviewer": "",
+        "reviewed_at": null,
+        "fixture_author": ""
+      },
+      "benchmark_eligible": false,
+      "intake_status": "ADVISORY_INDEXED",
+      "analysis_status": "NOT_EVALUATED",
+      "evidence_level": "CVE_RECORD_AND_UPSTREAM_ADVISORY_INDEX"
+    },
+    {
+      "id": "CVE-2023-0217",
+      "component": "OpenSSL",
+      "language": "C",
+      "weakness": [
+        "UNCLASSIFIED_PENDING_ADVISORY_NORMALIZATION"
+      ],
+      "ground_truth": "CVE record indexed; technical weakness, affected-version range, and source-level root cause require structured verification before analyzer evaluation.",
+      "affected_versions": null,
+      "fixed_version": null,
+      "authoritative_sources": [
+        "https://www.cve.org/CVERecord?id=CVE-2023-0217",
+        "https://www.openssl-library.org/news/vulnerabilities/"
+      ],
+      "upstream_repository": "https://github.com/openssl/openssl",
+      "source_fixture": null,
+      "avntsd_expected": "NOT_EVALUATED",
+      "analysis_focus": [],
+      "review_status": "advisory indexed; fixed/vulnerable revisions, source fixture, analyzer run, and independent review pending",
+      "fixed_revision": null,
+      "vulnerable_baseline_version": null,
+      "vulnerable_revision": null,
+      "fixture_status": "NOT_CREATED",
+      "analysis_artifact": null,
+      "independent_review": {
+        "status": "PENDING",
+        "reviewer": "",
+        "reviewed_at": null,
+        "fixture_author": ""
+      },
+      "benchmark_eligible": false,
+      "intake_status": "ADVISORY_INDEXED",
+      "analysis_status": "NOT_EVALUATED",
+      "evidence_level": "CVE_RECORD_AND_UPSTREAM_ADVISORY_INDEX"
+    },
+    {
+      "id": "CVE-2023-0286",
+      "component": "OpenSSL",
+      "language": "C",
+      "weakness": [
+        "UNCLASSIFIED_PENDING_ADVISORY_NORMALIZATION"
+      ],
+      "ground_truth": "CVE record indexed; technical weakness, affected-version range, and source-level root cause require structured verification before analyzer evaluation.",
+      "affected_versions": null,
+      "fixed_version": null,
+      "authoritative_sources": [
+        "https://www.cve.org/CVERecord?id=CVE-2023-0286",
+        "https://www.openssl-library.org/news/vulnerabilities/"
+      ],
+      "upstream_repository": "https://github.com/openssl/openssl",
+      "source_fixture": null,
+      "avntsd_expected": "NOT_EVALUATED",
+      "analysis_focus": [],
+      "review_status": "advisory indexed; fixed/vulnerable revisions, source fixture, analyzer run, and independent review pending",
+      "fixed_revision": null,
+      "vulnerable_baseline_version": null,
+      "vulnerable_revision": null,
+      "fixture_status": "NOT_CREATED",
+      "analysis_artifact": null,
+      "independent_review": {
+        "status": "PENDING",
+        "reviewer": "",
+        "reviewed_at": null,
+        "fixture_author": ""
+      },
+      "benchmark_eligible": false,
+      "intake_status": "ADVISORY_INDEXED",
+      "analysis_status": "NOT_EVALUATED",
+      "evidence_level": "CVE_RECORD_AND_UPSTREAM_ADVISORY_INDEX"
+    },
+    {
+      "id": "CVE-2023-0401",
+      "component": "OpenSSL",
+      "language": "C",
+      "weakness": [
+        "UNCLASSIFIED_PENDING_ADVISORY_NORMALIZATION"
+      ],
+      "ground_truth": "CVE record indexed; technical weakness, affected-version range, and source-level root cause require structured verification before analyzer evaluation.",
+      "affected_versions": null,
+      "fixed_version": null,
+      "authoritative_sources": [
+        "https://www.cve.org/CVERecord?id=CVE-2023-0401",
+        "https://www.openssl-library.org/news/vulnerabilities/"
+      ],
+      "upstream_repository": "https://github.com/openssl/openssl",
+      "source_fixture": null,
+      "avntsd_expected": "NOT_EVALUATED",
+      "analysis_focus": [],
+      "review_status": "advisory indexed; fixed/vulnerable revisions, source fixture, analyzer run, and independent review pending",
+      "fixed_revision": null,
+      "vulnerable_baseline_version": null,
+      "vulnerable_revision": null,
+      "fixture_status": "NOT_CREATED",
+      "analysis_artifact": null,
+      "independent_review": {
+        "status": "PENDING",
+        "reviewer": "",
+        "reviewed_at": null,
+        "fixture_author": ""
+      },
+      "benchmark_eligible": false,
+      "intake_status": "ADVISORY_INDEXED",
+      "analysis_status": "NOT_EVALUATED",
+      "evidence_level": "CVE_RECORD_AND_UPSTREAM_ADVISORY_INDEX"
+    },
+    {
+      "id": "CVE-2023-0464",
+      "component": "OpenSSL",
+      "language": "C",
+      "weakness": [
+        "UNCLASSIFIED_PENDING_ADVISORY_NORMALIZATION"
+      ],
+      "ground_truth": "CVE record indexed; technical weakness, affected-version range, and source-level root cause require structured verification before analyzer evaluation.",
+      "affected_versions": null,
+      "fixed_version": null,
+      "authoritative_sources": [
+        "https://www.cve.org/CVERecord?id=CVE-2023-0464",
+        "https://www.openssl-library.org/news/vulnerabilities/"
+      ],
+      "upstream_repository": "https://github.com/openssl/openssl",
+      "source_fixture": null,
+      "avntsd_expected": "NOT_EVALUATED",
+      "analysis_focus": [],
+      "review_status": "advisory indexed; fixed/vulnerable revisions, source fixture, analyzer run, and independent review pending",
+      "fixed_revision": null,
+      "vulnerable_baseline_version": null,
+      "vulnerable_revision": null,
+      "fixture_status": "NOT_CREATED",
+      "analysis_artifact": null,
+      "independent_review": {
+        "status": "PENDING",
+        "reviewer": "",
+        "reviewed_at": null,
+        "fixture_author": ""
+      },
+      "benchmark_eligible": false,
+      "intake_status": "ADVISORY_INDEXED",
+      "analysis_status": "NOT_EVALUATED",
+      "evidence_level": "CVE_RECORD_AND_UPSTREAM_ADVISORY_INDEX"
+    },
+    {
+      "id": "CVE-2023-0465",
+      "component": "OpenSSL",
+      "language": "C",
+      "weakness": [
+        "UNCLASSIFIED_PENDING_ADVISORY_NORMALIZATION"
+      ],
+      "ground_truth": "CVE record indexed; technical weakness, affected-version range, and source-level root cause require structured verification before analyzer evaluation.",
+      "affected_versions": null,
+      "fixed_version": null,
+      "authoritative_sources": [
+        "https://www.cve.org/CVERecord?id=CVE-2023-0465",
+        "https://www.openssl-library.org/news/vulnerabilities/"
+      ],
+      "upstream_repository": "https://github.com/openssl/openssl",
+      "source_fixture": null,
+      "avntsd_expected": "NOT_EVALUATED",
+      "analysis_focus": [],
+      "review_status": "advisory indexed; fixed/vulnerable revisions, source fixture, analyzer run, and independent review pending",
+      "fixed_revision": null,
+      "vulnerable_baseline_version": null,
+      "vulnerable_revision": null,
+      "fixture_status": "NOT_CREATED",
+      "analysis_artifact": null,
+      "independent_review": {
+        "status": "PENDING",
+        "reviewer": "",
+        "reviewed_at": null,
+        "fixture_author": ""
+      },
+      "benchmark_eligible": false,
+      "intake_status": "ADVISORY_INDEXED",
+      "analysis_status": "NOT_EVALUATED",
+      "evidence_level": "CVE_RECORD_AND_UPSTREAM_ADVISORY_INDEX"
+    },
+    {
+      "id": "CVE-2023-0466",
+      "component": "OpenSSL",
+      "language": "C",
+      "weakness": [
+        "UNCLASSIFIED_PENDING_ADVISORY_NORMALIZATION"
+      ],
+      "ground_truth": "CVE record indexed; technical weakness, affected-version range, and source-level root cause require structured verification before analyzer evaluation.",
+      "affected_versions": null,
+      "fixed_version": null,
+      "authoritative_sources": [
+        "https://www.cve.org/CVERecord?id=CVE-2023-0466",
+        "https://www.openssl-library.org/news/vulnerabilities/"
+      ],
+      "upstream_repository": "https://github.com/openssl/openssl",
+      "source_fixture": null,
+      "avntsd_expected": "NOT_EVALUATED",
+      "analysis_focus": [],
+      "review_status": "advisory indexed; fixed/vulnerable revisions, source fixture, analyzer run, and independent review pending",
+      "fixed_revision": null,
+      "vulnerable_baseline_version": null,
+      "vulnerable_revision": null,
+      "fixture_status": "NOT_CREATED",
+      "analysis_artifact": null,
+      "independent_review": {
+        "status": "PENDING",
+        "reviewer": "",
+        "reviewed_at": null,
+        "fixture_author": ""
+      },
+      "benchmark_eligible": false,
+      "intake_status": "ADVISORY_INDEXED",
+      "analysis_status": "NOT_EVALUATED",
+      "evidence_level": "CVE_RECORD_AND_UPSTREAM_ADVISORY_INDEX"
+    },
+    {
+      "id": "CVE-2023-1255",
+      "component": "OpenSSL",
+      "language": "C",
+      "weakness": [
+        "UNCLASSIFIED_PENDING_ADVISORY_NORMALIZATION"
+      ],
+      "ground_truth": "CVE record indexed; technical weakness, affected-version range, and source-level root cause require structured verification before analyzer evaluation.",
+      "affected_versions": null,
+      "fixed_version": null,
+      "authoritative_sources": [
+        "https://www.cve.org/CVERecord?id=CVE-2023-1255",
+        "https://www.openssl-library.org/news/vulnerabilities/"
+      ],
+      "upstream_repository": "https://github.com/openssl/openssl",
+      "source_fixture": null,
+      "avntsd_expected": "NOT_EVALUATED",
+      "analysis_focus": [],
+      "review_status": "advisory indexed; fixed/vulnerable revisions, source fixture, analyzer run, and independent review pending",
+      "fixed_revision": null,
+      "vulnerable_baseline_version": null,
+      "vulnerable_revision": null,
+      "fixture_status": "NOT_CREATED",
+      "analysis_artifact": null,
+      "independent_review": {
+        "status": "PENDING",
+        "reviewer": "",
+        "reviewed_at": null,
+        "fixture_author": ""
+      },
+      "benchmark_eligible": false,
+      "intake_status": "ADVISORY_INDEXED",
+      "analysis_status": "NOT_EVALUATED",
+      "evidence_level": "CVE_RECORD_AND_UPSTREAM_ADVISORY_INDEX"
+    },
+    {
+      "id": "CVE-2023-2650",
+      "component": "OpenSSL",
+      "language": "C",
+      "weakness": [
+        "UNCLASSIFIED_PENDING_ADVISORY_NORMALIZATION"
+      ],
+      "ground_truth": "CVE record indexed; technical weakness, affected-version range, and source-level root cause require structured verification before analyzer evaluation.",
+      "affected_versions": null,
+      "fixed_version": null,
+      "authoritative_sources": [
+        "https://www.cve.org/CVERecord?id=CVE-2023-2650",
+        "https://www.openssl-library.org/news/vulnerabilities/"
+      ],
+      "upstream_repository": "https://github.com/openssl/openssl",
+      "source_fixture": null,
+      "avntsd_expected": "NOT_EVALUATED",
+      "analysis_focus": [],
+      "review_status": "advisory indexed; fixed/vulnerable revisions, source fixture, analyzer run, and independent review pending",
+      "fixed_revision": null,
+      "vulnerable_baseline_version": null,
+      "vulnerable_revision": null,
+      "fixture_status": "NOT_CREATED",
+      "analysis_artifact": null,
+      "independent_review": {
+        "status": "PENDING",
+        "reviewer": "",
+        "reviewed_at": null,
+        "fixture_author": ""
+      },
+      "benchmark_eligible": false,
+      "intake_status": "ADVISORY_INDEXED",
+      "analysis_status": "NOT_EVALUATED",
+      "evidence_level": "CVE_RECORD_AND_UPSTREAM_ADVISORY_INDEX"
+    },
+    {
+      "id": "CVE-2023-2975",
+      "component": "OpenSSL",
+      "language": "C",
+      "weakness": [
+        "UNCLASSIFIED_PENDING_ADVISORY_NORMALIZATION"
+      ],
+      "ground_truth": "CVE record indexed; technical weakness, affected-version range, and source-level root cause require structured verification before analyzer evaluation.",
+      "affected_versions": null,
+      "fixed_version": null,
+      "authoritative_sources": [
+        "https://www.cve.org/CVERecord?id=CVE-2023-2975",
+        "https://www.openssl-library.org/news/vulnerabilities/"
+      ],
+      "upstream_repository": "https://github.com/openssl/openssl",
+      "source_fixture": null,
+      "avntsd_expected": "NOT_EVALUATED",
+      "analysis_focus": [],
+      "review_status": "advisory indexed; fixed/vulnerable revisions, source fixture, analyzer run, and independent review pending",
+      "fixed_revision": null,
+      "vulnerable_baseline_version": null,
+      "vulnerable_revision": null,
+      "fixture_status": "NOT_CREATED",
+      "analysis_artifact": null,
+      "independent_review": {
+        "status": "PENDING",
+        "reviewer": "",
+        "reviewed_at": null,
+        "fixture_author": ""
+      },
+      "benchmark_eligible": false,
+      "intake_status": "ADVISORY_INDEXED",
+      "analysis_status": "NOT_EVALUATED",
+      "evidence_level": "CVE_RECORD_AND_UPSTREAM_ADVISORY_INDEX"
+    },
+    {
+      "id": "CVE-2021-22922",
+      "component": "curl/libcurl",
+      "language": "C",
+      "weakness": [
+        "UNCLASSIFIED_PENDING_ADVISORY_NORMALIZATION"
+      ],
+      "ground_truth": "CVE record indexed; technical weakness, affected-version range, and source-level root cause require structured verification before analyzer evaluation.",
+      "affected_versions": null,
+      "fixed_version": null,
+      "authoritative_sources": [
+        "https://www.cve.org/CVERecord?id=CVE-2021-22922",
+        "https://curl.se/docs/security.html"
+      ],
+      "upstream_repository": "https://github.com/curl/curl",
+      "source_fixture": null,
+      "avntsd_expected": "NOT_EVALUATED",
+      "analysis_focus": [],
+      "review_status": "advisory indexed; fixed/vulnerable revisions, source fixture, analyzer run, and independent review pending",
+      "fixed_revision": null,
+      "vulnerable_baseline_version": null,
+      "vulnerable_revision": null,
+      "fixture_status": "NOT_CREATED",
+      "analysis_artifact": null,
+      "independent_review": {
+        "status": "PENDING",
+        "reviewer": "",
+        "reviewed_at": null,
+        "fixture_author": ""
+      },
+      "benchmark_eligible": false,
+      "intake_status": "ADVISORY_INDEXED",
+      "analysis_status": "NOT_EVALUATED",
+      "evidence_level": "CVE_RECORD_AND_UPSTREAM_ADVISORY_INDEX"
+    },
+    {
+      "id": "CVE-2021-22923",
+      "component": "curl/libcurl",
+      "language": "C",
+      "weakness": [
+        "UNCLASSIFIED_PENDING_ADVISORY_NORMALIZATION"
+      ],
+      "ground_truth": "CVE record indexed; technical weakness, affected-version range, and source-level root cause require structured verification before analyzer evaluation.",
+      "affected_versions": null,
+      "fixed_version": null,
+      "authoritative_sources": [
+        "https://www.cve.org/CVERecord?id=CVE-2021-22923",
+        "https://curl.se/docs/security.html"
+      ],
+      "upstream_repository": "https://github.com/curl/curl",
+      "source_fixture": null,
+      "avntsd_expected": "NOT_EVALUATED",
+      "analysis_focus": [],
+      "review_status": "advisory indexed; fixed/vulnerable revisions, source fixture, analyzer run, and independent review pending",
+      "fixed_revision": null,
+      "vulnerable_baseline_version": null,
+      "vulnerable_revision": null,
+      "fixture_status": "NOT_CREATED",
+      "analysis_artifact": null,
+      "independent_review": {
+        "status": "PENDING",
+        "reviewer": "",
+        "reviewed_at": null,
+        "fixture_author": ""
+      },
+      "benchmark_eligible": false,
+      "intake_status": "ADVISORY_INDEXED",
+      "analysis_status": "NOT_EVALUATED",
+      "evidence_level": "CVE_RECORD_AND_UPSTREAM_ADVISORY_INDEX"
+    },
+    {
+      "id": "CVE-2021-22924",
+      "component": "curl/libcurl",
+      "language": "C",
+      "weakness": [
+        "UNCLASSIFIED_PENDING_ADVISORY_NORMALIZATION"
+      ],
+      "ground_truth": "CVE record indexed; technical weakness, affected-version range, and source-level root cause require structured verification before analyzer evaluation.",
+      "affected_versions": null,
+      "fixed_version": null,
+      "authoritative_sources": [
+        "https://www.cve.org/CVERecord?id=CVE-2021-22924",
+        "https://curl.se/docs/security.html"
+      ],
+      "upstream_repository": "https://github.com/curl/curl",
+      "source_fixture": null,
+      "avntsd_expected": "NOT_EVALUATED",
+      "analysis_focus": [],
+      "review_status": "advisory indexed; fixed/vulnerable revisions, source fixture, analyzer run, and independent review pending",
+      "fixed_revision": null,
+      "vulnerable_baseline_version": null,
+      "vulnerable_revision": null,
+      "fixture_status": "NOT_CREATED",
+      "analysis_artifact": null,
+      "independent_review": {
+        "status": "PENDING",
+        "reviewer": "",
+        "reviewed_at": null,
+        "fixture_author": ""
+      },
+      "benchmark_eligible": false,
+      "intake_status": "ADVISORY_INDEXED",
+      "analysis_status": "NOT_EVALUATED",
+      "evidence_level": "CVE_RECORD_AND_UPSTREAM_ADVISORY_INDEX"
+    },
+    {
+      "id": "CVE-2021-22925",
+      "component": "curl/libcurl",
+      "language": "C",
+      "weakness": [
+        "UNCLASSIFIED_PENDING_ADVISORY_NORMALIZATION"
+      ],
+      "ground_truth": "CVE record indexed; technical weakness, affected-version range, and source-level root cause require structured verification before analyzer evaluation.",
+      "affected_versions": null,
+      "fixed_version": null,
+      "authoritative_sources": [
+        "https://www.cve.org/CVERecord?id=CVE-2021-22925",
+        "https://curl.se/docs/security.html"
+      ],
+      "upstream_repository": "https://github.com/curl/curl",
+      "source_fixture": null,
+      "avntsd_expected": "NOT_EVALUATED",
+      "analysis_focus": [],
+      "review_status": "advisory indexed; fixed/vulnerable revisions, source fixture, analyzer run, and independent review pending",
+      "fixed_revision": null,
+      "vulnerable_baseline_version": null,
+      "vulnerable_revision": null,
+      "fixture_status": "NOT_CREATED",
+      "analysis_artifact": null,
+      "independent_review": {
+        "status": "PENDING",
+        "reviewer": "",
+        "reviewed_at": null,
+        "fixture_author": ""
+      },
+      "benchmark_eligible": false,
+      "intake_status": "ADVISORY_INDEXED",
+      "analysis_status": "NOT_EVALUATED",
+      "evidence_level": "CVE_RECORD_AND_UPSTREAM_ADVISORY_INDEX"
+    },
+    {
+      "id": "CVE-2021-22926",
+      "component": "curl/libcurl",
+      "language": "C",
+      "weakness": [
+        "UNCLASSIFIED_PENDING_ADVISORY_NORMALIZATION"
+      ],
+      "ground_truth": "CVE record indexed; technical weakness, affected-version range, and source-level root cause require structured verification before analyzer evaluation.",
+      "affected_versions": null,
+      "fixed_version": null,
+      "authoritative_sources": [
+        "https://www.cve.org/CVERecord?id=CVE-2021-22926",
+        "https://curl.se/docs/security.html"
+      ],
+      "upstream_repository": "https://github.com/curl/curl",
+      "source_fixture": null,
+      "avntsd_expected": "NOT_EVALUATED",
+      "analysis_focus": [],
+      "review_status": "advisory indexed; fixed/vulnerable revisions, source fixture, analyzer run, and independent review pending",
+      "fixed_revision": null,
+      "vulnerable_baseline_version": null,
+      "vulnerable_revision": null,
+      "fixture_status": "NOT_CREATED",
+      "analysis_artifact": null,
+      "independent_review": {
+        "status": "PENDING",
+        "reviewer": "",
+        "reviewed_at": null,
+        "fixture_author": ""
+      },
+      "benchmark_eligible": false,
+      "intake_status": "ADVISORY_INDEXED",
+      "analysis_status": "NOT_EVALUATED",
+      "evidence_level": "CVE_RECORD_AND_UPSTREAM_ADVISORY_INDEX"
+    },
+    {
+      "id": "CVE-2021-22945",
+      "component": "curl/libcurl",
+      "language": "C",
+      "weakness": [
+        "UNCLASSIFIED_PENDING_ADVISORY_NORMALIZATION"
+      ],
+      "ground_truth": "CVE record indexed; technical weakness, affected-version range, and source-level root cause require structured verification before analyzer evaluation.",
+      "affected_versions": null,
+      "fixed_version": null,
+      "authoritative_sources": [
+        "https://www.cve.org/CVERecord?id=CVE-2021-22945",
+        "https://curl.se/docs/security.html"
+      ],
+      "upstream_repository": "https://github.com/curl/curl",
+      "source_fixture": null,
+      "avntsd_expected": "NOT_EVALUATED",
+      "analysis_focus": [],
+      "review_status": "advisory indexed; fixed/vulnerable revisions, source fixture, analyzer run, and independent review pending",
+      "fixed_revision": null,
+      "vulnerable_baseline_version": null,
+      "vulnerable_revision": null,
+      "fixture_status": "NOT_CREATED",
+      "analysis_artifact": null,
+      "independent_review": {
+        "status": "PENDING",
+        "reviewer": "",
+        "reviewed_at": null,
+        "fixture_author": ""
+      },
+      "benchmark_eligible": false,
+      "intake_status": "ADVISORY_INDEXED",
+      "analysis_status": "NOT_EVALUATED",
+      "evidence_level": "CVE_RECORD_AND_UPSTREAM_ADVISORY_INDEX"
+    },
+    {
+      "id": "CVE-2021-22947",
+      "component": "curl/libcurl",
+      "language": "C",
+      "weakness": [
+        "UNCLASSIFIED_PENDING_ADVISORY_NORMALIZATION"
+      ],
+      "ground_truth": "CVE record indexed; technical weakness, affected-version range, and source-level root cause require structured verification before analyzer evaluation.",
+      "affected_versions": null,
+      "fixed_version": null,
+      "authoritative_sources": [
+        "https://www.cve.org/CVERecord?id=CVE-2021-22947",
+        "https://curl.se/docs/security.html"
+      ],
+      "upstream_repository": "https://github.com/curl/curl",
+      "source_fixture": null,
+      "avntsd_expected": "NOT_EVALUATED",
+      "analysis_focus": [],
+      "review_status": "advisory indexed; fixed/vulnerable revisions, source fixture, analyzer run, and independent review pending",
+      "fixed_revision": null,
+      "vulnerable_baseline_version": null,
+      "vulnerable_revision": null,
+      "fixture_status": "NOT_CREATED",
+      "analysis_artifact": null,
+      "independent_review": {
+        "status": "PENDING",
+        "reviewer": "",
+        "reviewed_at": null,
+        "fixture_author": ""
+      },
+      "benchmark_eligible": false,
+      "intake_status": "ADVISORY_INDEXED",
+      "analysis_status": "NOT_EVALUATED",
+      "evidence_level": "CVE_RECORD_AND_UPSTREAM_ADVISORY_INDEX"
+    },
+    {
+      "id": "CVE-2021-22901",
+      "component": "curl/libcurl",
+      "language": "C",
+      "weakness": [
+        "UNCLASSIFIED_PENDING_ADVISORY_NORMALIZATION"
+      ],
+      "ground_truth": "CVE record indexed; technical weakness, affected-version range, and source-level root cause require structured verification before analyzer evaluation.",
+      "affected_versions": null,
+      "fixed_version": null,
+      "authoritative_sources": [
+        "https://www.cve.org/CVERecord?id=CVE-2021-22901",
+        "https://curl.se/docs/security.html"
+      ],
+      "upstream_repository": "https://github.com/curl/curl",
+      "source_fixture": null,
+      "avntsd_expected": "NOT_EVALUATED",
+      "analysis_focus": [],
+      "review_status": "advisory indexed; fixed/vulnerable revisions, source fixture, analyzer run, and independent review pending",
+      "fixed_revision": null,
+      "vulnerable_baseline_version": null,
+      "vulnerable_revision": null,
+      "fixture_status": "NOT_CREATED",
+      "analysis_artifact": null,
+      "independent_review": {
+        "status": "PENDING",
+        "reviewer": "",
+        "reviewed_at": null,
+        "fixture_author": ""
+      },
+      "benchmark_eligible": false,
+      "intake_status": "ADVISORY_INDEXED",
+      "analysis_status": "NOT_EVALUATED",
+      "evidence_level": "CVE_RECORD_AND_UPSTREAM_ADVISORY_INDEX"
+    },
+    {
+      "id": "CVE-2021-22898",
+      "component": "curl/libcurl",
+      "language": "C",
+      "weakness": [
+        "UNCLASSIFIED_PENDING_ADVISORY_NORMALIZATION"
+      ],
+      "ground_truth": "CVE record indexed; technical weakness, affected-version range, and source-level root cause require structured verification before analyzer evaluation.",
+      "affected_versions": null,
+      "fixed_version": null,
+      "authoritative_sources": [
+        "https://www.cve.org/CVERecord?id=CVE-2021-22898",
+        "https://curl.se/docs/security.html"
+      ],
+      "upstream_repository": "https://github.com/curl/curl",
+      "source_fixture": null,
+      "avntsd_expected": "NOT_EVALUATED",
+      "analysis_focus": [],
+      "review_status": "advisory indexed; fixed/vulnerable revisions, source fixture, analyzer run, and independent review pending",
+      "fixed_revision": null,
+      "vulnerable_baseline_version": null,
+      "vulnerable_revision": null,
+      "fixture_status": "NOT_CREATED",
+      "analysis_artifact": null,
+      "independent_review": {
+        "status": "PENDING",
+        "reviewer": "",
+        "reviewed_at": null,
+        "fixture_author": ""
+      },
+      "benchmark_eligible": false,
+      "intake_status": "ADVISORY_INDEXED",
+      "analysis_status": "NOT_EVALUATED",
+      "evidence_level": "CVE_RECORD_AND_UPSTREAM_ADVISORY_INDEX"
+    },
+    {
+      "id": "CVE-2022-32221",
+      "component": "curl/libcurl",
+      "language": "C",
+      "weakness": [
+        "UNCLASSIFIED_PENDING_ADVISORY_NORMALIZATION"
+      ],
+      "ground_truth": "CVE record indexed; technical weakness, affected-version range, and source-level root cause require structured verification before analyzer evaluation.",
+      "affected_versions": null,
+      "fixed_version": null,
+      "authoritative_sources": [
+        "https://www.cve.org/CVERecord?id=CVE-2022-32221",
+        "https://curl.se/docs/security.html"
+      ],
+      "upstream_repository": "https://github.com/curl/curl",
+      "source_fixture": null,
+      "avntsd_expected": "NOT_EVALUATED",
+      "analysis_focus": [],
+      "review_status": "advisory indexed; fixed/vulnerable revisions, source fixture, analyzer run, and independent review pending",
+      "fixed_revision": null,
+      "vulnerable_baseline_version": null,
+      "vulnerable_revision": null,
+      "fixture_status": "NOT_CREATED",
+      "analysis_artifact": null,
+      "independent_review": {
+        "status": "PENDING",
+        "reviewer": "",
+        "reviewed_at": null,
+        "fixture_author": ""
+      },
+      "benchmark_eligible": false,
+      "intake_status": "ADVISORY_INDEXED",
+      "analysis_status": "NOT_EVALUATED",
+      "evidence_level": "CVE_RECORD_AND_UPSTREAM_ADVISORY_INDEX"
+    },
+    {
+      "id": "CVE-2022-35252",
+      "component": "curl/libcurl",
+      "language": "C",
+      "weakness": [
+        "UNCLASSIFIED_PENDING_ADVISORY_NORMALIZATION"
+      ],
+      "ground_truth": "CVE record indexed; technical weakness, affected-version range, and source-level root cause require structured verification before analyzer evaluation.",
+      "affected_versions": null,
+      "fixed_version": null,
+      "authoritative_sources": [
+        "https://www.cve.org/CVERecord?id=CVE-2022-35252",
+        "https://curl.se/docs/security.html"
+      ],
+      "upstream_repository": "https://github.com/curl/curl",
+      "source_fixture": null,
+      "avntsd_expected": "NOT_EVALUATED",
+      "analysis_focus": [],
+      "review_status": "advisory indexed; fixed/vulnerable revisions, source fixture, analyzer run, and independent review pending",
+      "fixed_revision": null,
+      "vulnerable_baseline_version": null,
+      "vulnerable_revision": null,
+      "fixture_status": "NOT_CREATED",
+      "analysis_artifact": null,
+      "independent_review": {
+        "status": "PENDING",
+        "reviewer": "",
+        "reviewed_at": null,
+        "fixture_author": ""
+      },
+      "benchmark_eligible": false,
+      "intake_status": "ADVISORY_INDEXED",
+      "analysis_status": "NOT_EVALUATED",
+      "evidence_level": "CVE_RECORD_AND_UPSTREAM_ADVISORY_INDEX"
+    },
+    {
+      "id": "CVE-2022-36051",
+      "component": "curl/libcurl",
+      "language": "C",
+      "weakness": [
+        "UNCLASSIFIED_PENDING_ADVISORY_NORMALIZATION"
+      ],
+      "ground_truth": "CVE record indexed; technical weakness, affected-version range, and source-level root cause require structured verification before analyzer evaluation.",
+      "affected_versions": null,
+      "fixed_version": null,
+      "authoritative_sources": [
+        "https://www.cve.org/CVERecord?id=CVE-2022-36051",
+        "https://curl.se/docs/security.html"
+      ],
+      "upstream_repository": "https://github.com/curl/curl",
+      "source_fixture": null,
+      "avntsd_expected": "NOT_EVALUATED",
+      "analysis_focus": [],
+      "review_status": "advisory indexed; fixed/vulnerable revisions, source fixture, analyzer run, and independent review pending",
+      "fixed_revision": null,
+      "vulnerable_baseline_version": null,
+      "vulnerable_revision": null,
+      "fixture_status": "NOT_CREATED",
+      "analysis_artifact": null,
+      "independent_review": {
+        "status": "PENDING",
+        "reviewer": "",
+        "reviewed_at": null,
+        "fixture_author": ""
+      },
+      "benchmark_eligible": false,
+      "intake_status": "ADVISORY_INDEXED",
+      "analysis_status": "NOT_EVALUATED",
+      "evidence_level": "CVE_RECORD_AND_UPSTREAM_ADVISORY_INDEX"
+    },
+    {
+      "id": "CVE-2022-43551",
+      "component": "curl/libcurl",
+      "language": "C",
+      "weakness": [
+        "UNCLASSIFIED_PENDING_ADVISORY_NORMALIZATION"
+      ],
+      "ground_truth": "CVE record indexed; technical weakness, affected-version range, and source-level root cause require structured verification before analyzer evaluation.",
+      "affected_versions": null,
+      "fixed_version": null,
+      "authoritative_sources": [
+        "https://www.cve.org/CVERecord?id=CVE-2022-43551",
+        "https://curl.se/docs/security.html"
+      ],
+      "upstream_repository": "https://github.com/curl/curl",
+      "source_fixture": null,
+      "avntsd_expected": "NOT_EVALUATED",
+      "analysis_focus": [],
+      "review_status": "advisory indexed; fixed/vulnerable revisions, source fixture, analyzer run, and independent review pending",
+      "fixed_revision": null,
+      "vulnerable_baseline_version": null,
+      "vulnerable_revision": null,
+      "fixture_status": "NOT_CREATED",
+      "analysis_artifact": null,
+      "independent_review": {
+        "status": "PENDING",
+        "reviewer": "",
+        "reviewed_at": null,
+        "fixture_author": ""
+      },
+      "benchmark_eligible": false,
+      "intake_status": "ADVISORY_INDEXED",
+      "analysis_status": "NOT_EVALUATED",
+      "evidence_level": "CVE_RECORD_AND_UPSTREAM_ADVISORY_INDEX"
+    },
+    {
+      "id": "CVE-2022-42915",
+      "component": "curl/libcurl",
+      "language": "C",
+      "weakness": [
+        "UNCLASSIFIED_PENDING_ADVISORY_NORMALIZATION"
+      ],
+      "ground_truth": "CVE record indexed; technical weakness, affected-version range, and source-level root cause require structured verification before analyzer evaluation.",
+      "affected_versions": null,
+      "fixed_version": null,
+      "authoritative_sources": [
+        "https://www.cve.org/CVERecord?id=CVE-2022-42915",
+        "https://curl.se/docs/security.html"
+      ],
+      "upstream_repository": "https://github.com/curl/curl",
+      "source_fixture": null,
+      "avntsd_expected": "NOT_EVALUATED",
+      "analysis_focus": [],
+      "review_status": "advisory indexed; fixed/vulnerable revisions, source fixture, analyzer run, and independent review pending",
+      "fixed_revision": null,
+      "vulnerable_baseline_version": null,
+      "vulnerable_revision": null,
+      "fixture_status": "NOT_CREATED",
+      "analysis_artifact": null,
+      "independent_review": {
+        "status": "PENDING",
+        "reviewer": "",
+        "reviewed_at": null,
+        "fixture_author": ""
+      },
+      "benchmark_eligible": false,
+      "intake_status": "ADVISORY_INDEXED",
+      "analysis_status": "NOT_EVALUATED",
+      "evidence_level": "CVE_RECORD_AND_UPSTREAM_ADVISORY_INDEX"
+    },
+    {
+      "id": "CVE-2023-27535",
+      "component": "curl/libcurl",
+      "language": "C",
+      "weakness": [
+        "UNCLASSIFIED_PENDING_ADVISORY_NORMALIZATION"
+      ],
+      "ground_truth": "CVE record indexed; technical weakness, affected-version range, and source-level root cause require structured verification before analyzer evaluation.",
+      "affected_versions": null,
+      "fixed_version": null,
+      "authoritative_sources": [
+        "https://www.cve.org/CVERecord?id=CVE-2023-27535",
+        "https://curl.se/docs/security.html"
+      ],
+      "upstream_repository": "https://github.com/curl/curl",
+      "source_fixture": null,
+      "avntsd_expected": "NOT_EVALUATED",
+      "analysis_focus": [],
+      "review_status": "advisory indexed; fixed/vulnerable revisions, source fixture, analyzer run, and independent review pending",
+      "fixed_revision": null,
+      "vulnerable_baseline_version": null,
+      "vulnerable_revision": null,
+      "fixture_status": "NOT_CREATED",
+      "analysis_artifact": null,
+      "independent_review": {
+        "status": "PENDING",
+        "reviewer": "",
+        "reviewed_at": null,
+        "fixture_author": ""
+      },
+      "benchmark_eligible": false,
+      "intake_status": "ADVISORY_INDEXED",
+      "analysis_status": "NOT_EVALUATED",
+      "evidence_level": "CVE_RECORD_AND_UPSTREAM_ADVISORY_INDEX"
+    },
+    {
+      "id": "CVE-2023-28321",
+      "component": "curl/libcurl",
+      "language": "C",
+      "weakness": [
+        "UNCLASSIFIED_PENDING_ADVISORY_NORMALIZATION"
+      ],
+      "ground_truth": "CVE record indexed; technical weakness, affected-version range, and source-level root cause require structured verification before analyzer evaluation.",
+      "affected_versions": null,
+      "fixed_version": null,
+      "authoritative_sources": [
+        "https://www.cve.org/CVERecord?id=CVE-2023-28321",
+        "https://curl.se/docs/security.html"
+      ],
+      "upstream_repository": "https://github.com/curl/curl",
+      "source_fixture": null,
+      "avntsd_expected": "NOT_EVALUATED",
+      "analysis_focus": [],
+      "review_status": "advisory indexed; fixed/vulnerable revisions, source fixture, analyzer run, and independent review pending",
+      "fixed_revision": null,
+      "vulnerable_baseline_version": null,
+      "vulnerable_revision": null,
+      "fixture_status": "NOT_CREATED",
+      "analysis_artifact": null,
+      "independent_review": {
+        "status": "PENDING",
+        "reviewer": "",
+        "reviewed_at": null,
+        "fixture_author": ""
+      },
+      "benchmark_eligible": false,
+      "intake_status": "ADVISORY_INDEXED",
+      "analysis_status": "NOT_EVALUATED",
+      "evidence_level": "CVE_RECORD_AND_UPSTREAM_ADVISORY_INDEX"
+    },
+    {
+      "id": "CVE-2023-38545",
+      "component": "curl/libcurl",
+      "language": "C",
+      "weakness": [
+        "UNCLASSIFIED_PENDING_ADVISORY_NORMALIZATION"
+      ],
+      "ground_truth": "CVE record indexed; technical weakness, affected-version range, and source-level root cause require structured verification before analyzer evaluation.",
+      "affected_versions": null,
+      "fixed_version": null,
+      "authoritative_sources": [
+        "https://www.cve.org/CVERecord?id=CVE-2023-38545",
+        "https://curl.se/docs/security.html"
+      ],
+      "upstream_repository": "https://github.com/curl/curl",
+      "source_fixture": null,
+      "avntsd_expected": "NOT_EVALUATED",
+      "analysis_focus": [],
+      "review_status": "advisory indexed; fixed/vulnerable revisions, source fixture, analyzer run, and independent review pending",
+      "fixed_revision": null,
+      "vulnerable_baseline_version": null,
+      "vulnerable_revision": null,
+      "fixture_status": "NOT_CREATED",
+      "analysis_artifact": null,
+      "independent_review": {
+        "status": "PENDING",
+        "reviewer": "",
+        "reviewed_at": null,
+        "fixture_author": ""
+      },
+      "benchmark_eligible": false,
+      "intake_status": "ADVISORY_INDEXED",
+      "analysis_status": "NOT_EVALUATED",
+      "evidence_level": "CVE_RECORD_AND_UPSTREAM_ADVISORY_INDEX"
+    },
+    {
+      "id": "CVE-2023-38039",
+      "component": "curl/libcurl",
+      "language": "C",
+      "weakness": [
+        "UNCLASSIFIED_PENDING_ADVISORY_NORMALIZATION"
+      ],
+      "ground_truth": "CVE record indexed; technical weakness, affected-version range, and source-level root cause require structured verification before analyzer evaluation.",
+      "affected_versions": null,
+      "fixed_version": null,
+      "authoritative_sources": [
+        "https://www.cve.org/CVERecord?id=CVE-2023-38039",
+        "https://curl.se/docs/security.html"
+      ],
+      "upstream_repository": "https://github.com/curl/curl",
+      "source_fixture": null,
+      "avntsd_expected": "NOT_EVALUATED",
+      "analysis_focus": [],
+      "review_status": "advisory indexed; fixed/vulnerable revisions, source fixture, analyzer run, and independent review pending",
+      "fixed_revision": null,
+      "vulnerable_baseline_version": null,
+      "vulnerable_revision": null,
+      "fixture_status": "NOT_CREATED",
+      "analysis_artifact": null,
+      "independent_review": {
+        "status": "PENDING",
+        "reviewer": "",
+        "reviewed_at": null,
+        "fixture_author": ""
+      },
+      "benchmark_eligible": false,
+      "intake_status": "ADVISORY_INDEXED",
+      "analysis_status": "NOT_EVALUATED",
+      "evidence_level": "CVE_RECORD_AND_UPSTREAM_ADVISORY_INDEX"
+    },
+    {
+      "id": "CVE-2024-2398",
+      "component": "curl/libcurl",
+      "language": "C",
+      "weakness": [
+        "UNCLASSIFIED_PENDING_ADVISORY_NORMALIZATION"
+      ],
+      "ground_truth": "CVE record indexed; technical weakness, affected-version range, and source-level root cause require structured verification before analyzer evaluation.",
+      "affected_versions": null,
+      "fixed_version": null,
+      "authoritative_sources": [
+        "https://www.cve.org/CVERecord?id=CVE-2024-2398",
+        "https://curl.se/docs/security.html"
+      ],
+      "upstream_repository": "https://github.com/curl/curl",
+      "source_fixture": null,
+      "avntsd_expected": "NOT_EVALUATED",
+      "analysis_focus": [],
+      "review_status": "advisory indexed; fixed/vulnerable revisions, source fixture, analyzer run, and independent review pending",
+      "fixed_revision": null,
+      "vulnerable_baseline_version": null,
+      "vulnerable_revision": null,
+      "fixture_status": "NOT_CREATED",
+      "analysis_artifact": null,
+      "independent_review": {
+        "status": "PENDING",
+        "reviewer": "",
+        "reviewed_at": null,
+        "fixture_author": ""
+      },
+      "benchmark_eligible": false,
+      "intake_status": "ADVISORY_INDEXED",
+      "analysis_status": "NOT_EVALUATED",
+      "evidence_level": "CVE_RECORD_AND_UPSTREAM_ADVISORY_INDEX"
+    },
+    {
+      "id": "CVE-2024-7264",
+      "component": "curl/libcurl",
+      "language": "C",
+      "weakness": [
+        "UNCLASSIFIED_PENDING_ADVISORY_NORMALIZATION"
+      ],
+      "ground_truth": "CVE record indexed; technical weakness, affected-version range, and source-level root cause require structured verification before analyzer evaluation.",
+      "affected_versions": null,
+      "fixed_version": null,
+      "authoritative_sources": [
+        "https://www.cve.org/CVERecord?id=CVE-2024-7264",
+        "https://curl.se/docs/security.html"
+      ],
+      "upstream_repository": "https://github.com/curl/curl",
+      "source_fixture": null,
+      "avntsd_expected": "NOT_EVALUATED",
+      "analysis_focus": [],
+      "review_status": "advisory indexed; fixed/vulnerable revisions, source fixture, analyzer run, and independent review pending",
+      "fixed_revision": null,
+      "vulnerable_baseline_version": null,
+      "vulnerable_revision": null,
+      "fixture_status": "NOT_CREATED",
+      "analysis_artifact": null,
+      "independent_review": {
+        "status": "PENDING",
+        "reviewer": "",
+        "reviewed_at": null,
+        "fixture_author": ""
+      },
+      "benchmark_eligible": false,
+      "intake_status": "ADVISORY_INDEXED",
+      "analysis_status": "NOT_EVALUATED",
+      "evidence_level": "CVE_RECORD_AND_UPSTREAM_ADVISORY_INDEX"
+    }
+  ],
+  "corpus_policy": {
+    "ground_truth": "Advisory/CVE records establish the vulnerability description; they do not establish analyzer detection.",
+    "source_integrity": "Pin both vulnerable and fixed upstream revisions before extracting any source-derived fixture.",
+    "license": "Do not redistribute upstream source, tests, or patches unless the exact revision license and redistribution terms are reviewed. Prefer original abstract fixtures when source redistribution is unclear.",
+    "review": "A reviewer other than the fixture author must approve provenance, minimization, expected result, and analysis interpretation.",
+    "scoring": "Count TP/FP/FN only after a case has a pinned vulnerable revision, reproducible fixture, expected result, analyzer run artifact, and independent review.",
+    "admission_stages": {
+      "ADVISORY_INDEXED": "CVE identifier and upstream advisory index are recorded; not yet a verified analyzer test.",
+      "FIXED_COMMIT_PINNED": "An immutable upstream fixing commit is pinned; vulnerable revision and fixture may still be absent.",
+      "ANALYZER_EVALUATED": "A reproducible fixture has an analyzer result and stored artifact.",
+      "INDEPENDENTLY_REVIEWED": "A reviewer other than the fixture author approved provenance and expected result.",
+      "BENCHMARK_ELIGIBLE": "All source, fixture, result, and independent-review gates have passed."
+    },
+    "no_false_support_claims": "A CVE is not counted as detected or analyzer-supported solely because it appears in this index. Report indexed, pinned, evaluated, reviewed, and benchmark-eligible counts separately."
+  },
+  "directory_manifest": {
+    "schema": "avntsd-directory-manifest/1",
+    "id": "avntsd.tests.corpus.real_world_candidates",
+    "directory": "tests/corpus/real-world-candidates",
+    "kind": "managed-directory",
+    "ownership": "avntSD-maintained",
+    "contracts": [],
+    "documentation": [],
+    "cli_commands": [],
+    "dependencies": [],
+    "change_policy": {
+      "update_manifest_with_structure_changes": true,
+      "unlisted_files_allowed": false,
+      "unlisted_directories_allowed": false
+    },
+    "inventory": {
+      "files": [
+        "README.md"
+      ],
+      "directories": []
+    }
+  }
+}

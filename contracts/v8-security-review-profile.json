@@ -1,0 +1,91 @@
+{
+  "schema": "avntsd-v8-security-review-profile/1",
+  "profileId": "v8-security-review",
+  "target": {
+    "project": "V8",
+    "repository": "https://chromium.googlesource.com/v8/v8",
+    "status": "PROFILE_DEFINED_NOT_V8_VALIDATED"
+  },
+  "requiredBuildProvenance": [
+    "v8GitCommit",
+    "repositoryRemote",
+    "gnArguments",
+    "gnOutputDirectory",
+    "compilerExecutable",
+    "compilerVersion",
+    "targetTriple",
+    "targetAbi",
+    "sysroot",
+    "compileCommandsSha256",
+    "compileCommandsEntryCount",
+    "selectedTranslationUnits",
+    "excludedTranslationUnitsAndReasons",
+    "generatedHeaderInventory",
+    "avntsdVersion",
+    "rulesetSha256",
+    "solverVersion",
+    "analysisLimits",
+    "reportSha256"
+  ],
+  "focusAreas": [
+    {
+      "sourcePath": "src/sandbox/",
+      "properties": ["sandbox-offset-validation", "pointer-table-integrity", "integer-conversion", "validate-before-use"]
+    },
+    {
+      "sourcePath": "src/objects/",
+      "properties": ["object-layout", "bounds", "size-arithmetic", "object-lifetime"]
+    },
+    {
+      "sourcePath": "src/heap/",
+      "properties": ["allocation-size", "gc-lifetime", "write-barrier-effects", "reference-validity"]
+    },
+    {
+      "sourcePath": "src/handles/",
+      "properties": ["handle-scope-lifetime", "reference-escape", "ownership-boundary"]
+    },
+    {
+      "sourcePath": "src/api/ and include/",
+      "properties": ["embedder-boundary", "argument-validation", "lifetime-contract"]
+    },
+    {
+      "sourcePath": "src/compiler/ and src/codegen/ and src/builtins/",
+      "properties": ["bounds-preservation", "representation-conversion", "speculation-and-deoptimization-consistency"]
+    },
+    {
+      "sourcePath": "src/wasm/",
+      "properties": ["memory-index-bounds", "size-arithmetic", "integer-conversion", "validation-execution-consistency"]
+    }
+  ],
+  "analysisPolicy": {
+    "requireBuildDerivedCompileDatabase": true,
+    "requirePinnedRevision": true,
+    "requireExplicitExclusionAccounting": true,
+    "requireDiagnosticsPreserved": true,
+    "unsupportedSemanticsMustRemainInconclusive": true,
+    "verifiedMeansSelectedPropertyUnderDeclaredModelOnly": true,
+    "demoRulesAreNotTargetRules": true,
+    "independentReproductionRequiredForConfirmedVulnerability": true
+  },
+  "semanticGates": [
+    "C17_AND_CPP17_FRONTENDS_ARE_PARTIAL",
+    "OTHER_STANDARD_FLAGS_REJECTED",
+    "TEMPLATES_AND_INLINE_HEADER_DEFINITIONS_PARTIAL",
+    "INDIRECT_CALLS_AND_FUNCTION_POINTERS_PARTIAL",
+    "VIRTUAL_DISPATCH_PARTIAL",
+    "NONTRIVIAL_OBJECT_LIFETIME_PARTIAL",
+    "EXCEPTIONS_AND_DESTRUCTOR_UNWINDING_GATED",
+    "C_AND_CPP_ATOMICS_AND_MEMORY_ORDERS_GATED",
+    "GLOBAL_ALIAS_AWARE_CROSS_TU_MEMORY_SSA_PARTIAL",
+    "GENERAL_POINTER_ARITHMETIC_AND_HEAP_ALIASING_PARTIAL",
+    "GENERATED_HEADERS_AND_FULL_GN_BUILD_GRAPH_NOT_RECONSTRUCTED"
+  ],
+  "currentValidation": {
+    "status": "BLOCKED_NO_V8_CHECKOUT_OR_COMPILE_DATABASE",
+    "v8TranslationUnitsAnalyzed": 0,
+    "v8FindingsProduced": 0,
+    "compatibilityEstablished": false,
+    "interpretation": "Blocked before source intake; not a clean scan and not evidence of no vulnerabilities."
+  },
+  "documentation": "docs/reference/V8_REVIEW_PROFILE.md"
+}

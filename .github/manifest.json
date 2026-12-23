@@ -1,0 +1,26 @@
+{
+  "schema": "avntsd-directory-manifest/1",
+  "id": "avntsd..github",
+  "directory": ".github",
+  "kind": "repository-automation",
+  "ownership": "avntSD-maintained",
+  "inventory": {
+    "files": [
+      "PULL_REQUEST_TEMPLATE.md",
+      "dependabot.yml"
+    ],
+    "directories": [
+      "ISSUE_TEMPLATE",
+      "workflows"
+    ]
+  },
+  "contracts": [],
+  "documentation": [],
+  "cli_commands": [],
+  "dependencies": [],
+  "change_policy": {
+    "update_manifest_with_structure_changes": true,
+    "unlisted_files_allowed": false,
+    "unlisted_directories_allowed": false
+  }
+}

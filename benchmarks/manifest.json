@@ -1,0 +1,22 @@
+{
+  "schema": "avntsd-directory-manifest/1",
+  "id": "avntsd.benchmarks",
+  "directory": "benchmarks",
+  "kind": "benchmark-data",
+  "ownership": "avntSD-maintained",
+  "inventory": {
+    "files": [
+      "baseline.json"
+    ],
+    "directories": []
+  },
+  "contracts": [],
+  "documentation": [],
+  "cli_commands": [],
+  "dependencies": [],
+  "change_policy": {
+    "update_manifest_with_structure_changes": true,
+    "unlisted_files_allowed": false,
+    "unlisted_directories_allowed": false
+  }
+}

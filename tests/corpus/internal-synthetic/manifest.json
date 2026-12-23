@@ -1,0 +1,119 @@
+{
+  "schema": "avntsd-internal-synthetic-corpus/1",
+  "provenance": "Self-authored regression scenarios maintained with avntSD.",
+  "independent": false,
+  "real_world_vulnerability_claim": false,
+  "cases": [
+    {
+      "id": "MEM-FIELD-001",
+      "fixture": "src/test/resources/cpp/memory/memory-cases.cpp",
+      "function": "field_round_trip",
+      "expected": "VERIFIED",
+      "purpose": "Exact local record field store/load."
+    },
+    {
+      "id": "MEM-NESTED-002",
+      "fixture": "src/test/resources/cpp/memory/memory-cases.cpp",
+      "function": "nested_member_round_trip",
+      "expected": "VERIFIED",
+      "purpose": "Nested member path propagation."
+    },
+    {
+      "id": "MEM-ARRAY-003",
+      "fixture": "src/test/resources/cpp/memory/memory-cases.cpp",
+      "function": "array_round_trip",
+      "expected": "VERIFIED",
+      "purpose": "Constant array index store/load."
+    },
+    {
+      "id": "MEM-ARRAY-004",
+      "fixture": "src/test/resources/cpp/memory/memory-cases.cpp",
+      "function": "wildcard_index",
+      "expected": "INCONCLUSIVE",
+      "purpose": "Wildcard index must not become a precise read."
+    },
+    {
+      "id": "MEM-ALLOC-005",
+      "fixture": "src/test/resources/cpp/memory/memory-cases.cpp",
+      "function": "allocation_round_trip",
+      "expected": "VERIFIED",
+      "purpose": "Acyclic path-local trivial record allocation."
+    },
+    {
+      "id": "MEM-UAF-006",
+      "fixture": "src/test/resources/cpp/memory/memory-cases.cpp",
+      "function": "use_after_free",
+      "expected": "INCONCLUSIVE",
+      "purpose": "Direct use after deallocation."
+    },
+    {
+      "id": "MEM-UAF-007",
+      "fixture": "src/test/resources/cpp/memory/memory-cases.cpp",
+      "function": "alias_use_after_free",
+      "expected": "INCONCLUSIVE",
+      "purpose": "Use after deallocation through a copied alias."
+    },
+    {
+      "id": "MEM-DF-008",
+      "fixture": "src/test/resources/cpp/memory/memory-cases.cpp",
+      "function": "double_free",
+      "expected": "INCONCLUSIVE",
+      "purpose": "Second deallocation of a freed object."
+    },
+    {
+      "id": "MEM-UNION-009",
+      "fixture": "src/test/resources/cpp/memory/memory-cases.cpp",
+      "function": "union_member",
+      "expected": "INCONCLUSIVE",
+      "purpose": "Union active-member semantics are not modeled."
+    },
+    {
+      "id": "MEM-DELETE-010",
+      "fixture": "src/test/resources/cpp/memory/memory-cases.cpp",
+      "function": "delete_stack_pointer_unsupported",
+      "expected": "INCONCLUSIVE",
+      "purpose": "Delete of automatic storage is rejected."
+    },
+    {
+      "id": "MEM-DELETE-011",
+      "fixture": "src/test/resources/cpp/memory/memory-cases.cpp",
+      "function": "nonfinal_record_delete_unsupported",
+      "expected": "DIAGNOSTIC",
+      "purpose": "Non-final record deletion requires dynamic-type and virtual-destructor reasoning."
+    },
+    {
+      "id": "MEM-BOUNDS-012",
+      "fixture": "src/test/resources/cpp/memory/memory-cases.cpp",
+      "function": "constant_out_of_bounds_unsupported",
+      "expected": "DIAGNOSTIC",
+      "purpose": "Constant out-of-range local-array index is rejected."
+    },
+    {
+      "id": "FRONTEND-UNSUPPORTED-013",
+      "fixture": "src/test/resources/cpp/memory/memory-cases.cpp",
+      "function": "exception_flow_unsupported",
+      "expected": "DIAGNOSTIC",
+      "purpose": "Exception control flow is not lowered to the source CFG."
+    }
+  ],
+  "directory_manifest": {
+    "schema": "avntsd-directory-manifest/1",
+    "id": "avntsd.tests.corpus.internal_synthetic",
+    "directory": "tests/corpus/internal-synthetic",
+    "kind": "managed-directory",
+    "ownership": "avntSD-maintained",
+    "contracts": [],
+    "documentation": [],
+    "cli_commands": [],
+    "dependencies": [],
+    "change_policy": {
+      "update_manifest_with_structure_changes": true,
+      "unlisted_files_allowed": false,
+      "unlisted_directories_allowed": false
+    },
+    "inventory": {
+      "files": [],
+      "directories": []
+    }
+  }
+}

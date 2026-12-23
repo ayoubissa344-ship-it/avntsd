@@ -1,0 +1,27 @@
+{
+  "schema": "avntsd-directory-manifest/1",
+  "id": "avntsd.examples.semantic",
+  "directory": "examples/semantic",
+  "kind": "managed-directory",
+  "ownership": "avntSD-maintained",
+  "inventory": {
+    "files": [
+      "integer-semantics.cpp",
+      "integer-semantics.rule",
+      "local-memory.cpp",
+      "pointer.rule",
+      "typed-calls.cpp",
+      "typed-calls.rule"
+    ],
+    "directories": []
+  },
+  "contracts": [],
+  "documentation": [],
+  "cli_commands": [],
+  "dependencies": [],
+  "change_policy": {
+    "update_manifest_with_structure_changes": true,
+    "unlisted_files_allowed": false,
+    "unlisted_directories_allowed": false
+  }
+}

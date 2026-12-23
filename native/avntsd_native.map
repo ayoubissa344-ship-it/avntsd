@@ -1,0 +1,8 @@
+/* Linker version script: export only the documented C ABI and the JNI entry points. */
+{
+  global:
+    avntsd_*;
+    Java_com_avntsd_util_NativeSha256_*;
+  local:
+    *;
+};

@@ -1,0 +1,28 @@
+{
+  "schema": "avntsd-directory-manifest/1",
+  "id": "avntsd.examples.analysis",
+  "directory": "examples/analysis",
+  "kind": "managed-directory",
+  "ownership": "avntSD-maintained",
+  "inventory": {
+    "files": [
+      "decrement-model.txt",
+      "interprocedural-replay.cpp",
+      "interprocedural.avir.json",
+      "loop-invariant.txt",
+      "replay-demo.cpp"
+    ],
+    "directories": [
+      "rules"
+    ]
+  },
+  "contracts": [],
+  "documentation": [],
+  "cli_commands": [],
+  "dependencies": [],
+  "change_policy": {
+    "update_manifest_with_structure_changes": true,
+    "unlisted_files_allowed": false,
+    "unlisted_directories_allowed": false
+  }
+}

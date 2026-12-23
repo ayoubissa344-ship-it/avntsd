@@ -1,0 +1,22 @@
+{
+  "schema": "avntsd-directory-manifest/1",
+  "id": "avntsd.native.include.avntsd",
+  "directory": "native/include/avntsd",
+  "kind": "managed-directory",
+  "ownership": "avntSD-maintained",
+  "contracts": [],
+  "documentation": [],
+  "cli_commands": [],
+  "dependencies": [],
+  "change_policy": {
+    "update_manifest_with_structure_changes": true,
+    "unlisted_files_allowed": false,
+    "unlisted_directories_allowed": false
+  },
+  "inventory": {
+    "files": [
+      "hash.h"
+    ],
+    "directories": []
+  }
+}

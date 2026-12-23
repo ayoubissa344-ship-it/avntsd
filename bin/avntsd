@@ -1,0 +1,15 @@
+#!/bin/sh
+# Canonical avntSD launcher. Product command and artifact names remain stable across releases.
+set -eu
+D="$(CDPATH= cd -- "$(dirname -- "$0")/.." && pwd)"
+JAR="$D/target/avntsd.jar"
+# Optional native hashing accelerator: used only when built inside this installation (scripts/build-native.sh).
+NATIVE_OPT=""
+if [ -z "${AVNTSD_NATIVE_LIB:-}" ]; then
+  for lib in "$D/build/native/libavntsd_native.so" "$D/build/native/libavntsd_native.dylib"; do
+    if [ -f "$lib" ]; then NATIVE_OPT="-Davntsd.native.lib=$lib"; break; fi
+  done
+fi
+if [ -f "$JAR" ]; then exec java $NATIVE_OPT -jar "$JAR" "$@"; fi
+if [ ! -d "$D/build/classes" ]; then "$D/scripts/build.sh" >&2; fi
+exec java $NATIVE_OPT -cp "$D/build/classes" com.avntsd.cli.Main "$@"

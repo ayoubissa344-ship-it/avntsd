@@ -1,0 +1,426 @@
+{
+ "module": "demo",
+ "source": "src/demo.cpp",
+ "functions": [
+  {
+   "name": "abs_valid",
+   "params": [
+    "x"
+   ],
+   "entry": "b0",
+   "line": 4,
+   "blocks": [
+    {
+     "id": "b0",
+     "stmts": [],
+     "term": {
+      "kind": "branch",
+      "cond": "x < 0",
+      "then": "b1",
+      "else": "b2",
+      "line": 6
+     }
+    },
+    {
+     "id": "b1",
+     "stmts": [
+      {
+       "op": "assign",
+       "var": "r",
+       "expr": "-x",
+       "line": 6
+      }
+     ],
+     "term": {
+      "kind": "goto",
+      "target": "b3",
+      "line": 6
+     }
+    },
+    {
+     "id": "b2",
+     "stmts": [
+      {
+       "op": "assign",
+       "var": "r",
+       "expr": "x",
+       "line": 6
+      }
+     ],
+     "term": {
+      "kind": "goto",
+      "target": "b3",
+      "line": 6
+     }
+    },
+    {
+     "id": "b3",
+     "stmts": [],
+     "term": {
+      "kind": "return",
+      "expr": "r",
+      "line": 7
+     }
+    }
+   ]
+  },
+  {
+   "name": "buggy_abs",
+   "params": [
+    "x"
+   ],
+   "entry": "b0",
+   "line": 10,
+   "blocks": [
+    {
+     "id": "b0",
+     "stmts": [],
+     "term": {
+      "kind": "branch",
+      "cond": "x < -5",
+      "then": "b1",
+      "else": "b2",
+      "line": 12
+     }
+    },
+    {
+     "id": "b1",
+     "stmts": [
+      {
+       "op": "assign",
+       "var": "r",
+       "expr": "-x",
+       "line": 12
+      }
+     ],
+     "term": {
+      "kind": "goto",
+      "target": "b3",
+      "line": 12
+     }
+    },
+    {
+     "id": "b2",
+     "stmts": [
+      {
+       "op": "assign",
+       "var": "r",
+       "expr": "x",
+       "line": 12
+      }
+     ],
+     "term": {
+      "kind": "goto",
+      "target": "b3",
+      "line": 12
+     }
+    },
+    {
+     "id": "b3",
+     "stmts": [],
+     "term": {
+      "kind": "return",
+      "expr": "r",
+      "line": 13
+     }
+    }
+   ]
+  },
+  {
+   "name": "branchy",
+   "params": [
+    "x"
+   ],
+   "entry": "b0",
+   "line": 16,
+   "blocks": [
+    {
+     "id": "b0",
+     "stmts": [],
+     "term": {
+      "kind": "branch",
+      "cond": "x >= 0",
+      "then": "b1",
+      "else": "b2",
+      "line": 18
+     }
+    },
+    {
+     "id": "b1",
+     "stmts": [
+      {
+       "op": "assign",
+       "var": "r",
+       "expr": "x + 1",
+       "line": 18
+      }
+     ],
+     "term": {
+      "kind": "goto",
+      "target": "b3",
+      "line": 18
+     }
+    },
+    {
+     "id": "b2",
+     "stmts": [
+      {
+       "op": "assign",
+       "var": "r",
+       "expr": "x - 1",
+       "line": 18
+      }
+     ],
+     "term": {
+      "kind": "goto",
+      "target": "b3",
+      "line": 18
+     }
+    },
+    {
+     "id": "b3",
+     "stmts": [],
+     "term": {
+      "kind": "return",
+      "expr": "r",
+      "line": 19
+     }
+    }
+   ]
+  },
+  {
+   "name": "node_update",
+   "params": [
+    "v"
+   ],
+   "entry": "b0",
+   "line": 23,
+   "blocks": [
+    {
+     "id": "b0",
+     "stmts": [
+      {
+       "op": "assign",
+       "var": "node.cached",
+       "expr": "v",
+       "line": 25
+      },
+      {
+       "op": "assign",
+       "var": "node.current",
+       "expr": "v + 1",
+       "line": 26
+      }
+     ],
+     "term": {
+      "kind": "return",
+      "expr": "0",
+      "line": 27
+     }
+    }
+   ]
+  },
+  {
+   "name": "grade",
+   "params": [
+    "x"
+   ],
+   "entry": "b0",
+   "line": 30,
+   "blocks": [
+    {
+     "id": "b0",
+     "stmts": [],
+     "term": {
+      "kind": "branch",
+      "cond": "x < 0",
+      "then": "b1",
+      "else": "b2",
+      "line": 32
+     }
+    },
+    {
+     "id": "b1",
+     "stmts": [
+      {
+       "op": "assign",
+       "var": "r",
+       "expr": "0",
+       "line": 32
+      }
+     ],
+     "term": {
+      "kind": "goto",
+      "target": "b4",
+      "line": 32
+     }
+    },
+    {
+     "id": "b2",
+     "stmts": [],
+     "term": {
+      "kind": "branch",
+      "cond": "x <= 100",
+      "then": "b3",
+      "else": "b5",
+      "line": 33
+     }
+    },
+    {
+     "id": "b3",
+     "stmts": [
+      {
+       "op": "assign",
+       "var": "r",
+       "expr": "x",
+       "line": 33
+      }
+     ],
+     "term": {
+      "kind": "goto",
+      "target": "b4",
+      "line": 33
+     }
+    },
+    {
+     "id": "b5",
+     "stmts": [
+      {
+       "op": "assign",
+       "var": "r",
+       "expr": "100",
+       "line": 34
+      }
+     ],
+     "term": {
+      "kind": "goto",
+      "target": "b4",
+      "line": 34
+     }
+    },
+    {
+     "id": "b4",
+     "stmts": [],
+     "term": {
+      "kind": "return",
+      "expr": "r",
+      "line": 35
+     }
+    }
+   ]
+  },
+  {
+   "name": "sensor_double",
+   "params": [],
+   "entry": "b0",
+   "line": 39,
+   "blocks": [
+    {
+     "id": "b0",
+     "stmts": [
+      {
+       "op": "call",
+       "var": "v",
+       "callee": "read_sensor",
+       "args": [],
+       "line": 40
+      }
+     ],
+     "term": {
+      "kind": "return",
+      "expr": "v * 2",
+      "line": 41
+     }
+    }
+   ]
+  },
+  {
+   "name": "square",
+   "params": [
+    "x"
+   ],
+   "entry": "b0",
+   "line": 44,
+   "blocks": [
+    {
+     "id": "b0",
+     "stmts": [
+      {
+       "op": "assign",
+       "var": "r",
+       "expr": "x * x",
+       "line": 45
+      }
+     ],
+     "term": {
+      "kind": "return",
+      "expr": "r",
+      "line": 46
+     }
+    }
+   ]
+  },
+  {
+   "name": "count_up",
+   "params": [
+    "n"
+   ],
+   "entry": "b0",
+   "line": 49,
+   "blocks": [
+    {
+     "id": "b0",
+     "stmts": [
+      {
+       "op": "assign",
+       "var": "i",
+       "expr": "0",
+       "line": 50
+      }
+     ],
+     "term": {
+      "kind": "goto",
+      "target": "b1",
+      "line": 51
+     }
+    },
+    {
+     "id": "b1",
+     "stmts": [],
+     "term": {
+      "kind": "branch",
+      "cond": "i < n",
+      "then": "b2",
+      "else": "b3",
+      "line": 51
+     }
+    },
+    {
+     "id": "b2",
+     "stmts": [
+      {
+       "op": "assign",
+       "var": "i",
+       "expr": "i + 1",
+       "line": 51
+      }
+     ],
+     "term": {
+      "kind": "goto",
+      "target": "b1",
+      "line": 51
+     }
+    },
+    {
+     "id": "b3",
+     "stmts": [],
+     "term": {
+      "kind": "return",
+      "expr": "i",
+      "line": 52
+     }
+    }
+   ]
+  }
+ ]
+}

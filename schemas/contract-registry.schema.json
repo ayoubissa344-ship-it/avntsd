@@ -1,0 +1,13 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://avntsd.invalid/schemas/contract-registry.schema.json",
+  "title": "avntSD Canonical Contract Registry",
+  "type": "object",
+  "required": ["schema", "description", "contracts"],
+  "properties": {
+    "schema": {"const": "avntsd-contract-registry/1"},
+    "description": {"type": "string"},
+    "contracts": {"type": "array", "items": {"type": "object", "required": ["id", "owner", "consumers", "status"], "properties": {"id": {"type": "string"}, "owner": {"type": "string"}, "consumers": {"type": "array", "items": {"type": "string"}}, "status": {"enum": ["DECLARED", "TEST_LINKED"]}, "test": {"type": "string"}, "tests": {"type": "array", "items": {"type": "string"}}, "validator": {"type": "string"}}}}
+  },
+  "additionalProperties": true
+}

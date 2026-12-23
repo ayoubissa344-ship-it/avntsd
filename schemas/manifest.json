@@ -1,0 +1,35 @@
+{
+  "schema": "avntsd-directory-manifest/1",
+  "id": "avntsd.schemas",
+  "directory": "schemas",
+  "kind": "managed-directory",
+  "ownership": "avntSD-maintained",
+  "contracts": [
+    "report.git-scan-contract",
+    "report.language-support-contract"
+  ],
+  "documentation": [],
+  "cli_commands": [],
+  "dependencies": [],
+  "change_policy": {
+    "update_manifest_with_structure_changes": true,
+    "unlisted_files_allowed": false,
+    "unlisted_directories_allowed": false
+  },
+  "inventory": {
+    "files": [
+      "benchmark.schema.json",
+      "contract-registry.schema.json",
+      "cve-candidate-corpus.schema.json",
+      "directory-manifest.schema.json",
+      "git-scan.schema.json",
+      "internal-synthetic-corpus.schema.json",
+      "language-semantics.schema.json",
+      "language-support-report.schema.json",
+      "project-catalog.schema.json",
+      "project-pipeline.schema.json",
+      "security-task-registry.schema.json"
+    ],
+    "directories": []
+  }
+}

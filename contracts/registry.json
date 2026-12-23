@@ -1,0 +1,545 @@
+{
+  "schema": "avntsd-contract-registry/1",
+  "description": "Canonical registry of engineering contracts referenced by directory manifests. TEST_LINKED means a test or validator path is declared, not that it passed in the current run.",
+  "contracts": [
+    {
+      "id": "analysis.abstract-heap-contract",
+      "owner": "src/main/java/com/avntsd/semantic",
+      "source_manifests": [
+        "src/main/java/com/avntsd/semantic"
+      ],
+      "tests": [
+        "scripts/smoke-heap-domain.sh",
+        "scripts/smoke-abstract-memory-analysis.sh"
+      ],
+      "status": "TEST_LINKED",
+      "consumers": [
+        "src/main/java/com/avntsd/semantic"
+      ],
+      "description": "analysis abstract heap contract"
+    },
+    {
+      "id": "analysis.counterexample-contract",
+      "owner": "src/main/java/com/avntsd/symbolic",
+      "source_manifests": [
+        "src/main/java/com/avntsd/symbolic"
+      ],
+      "test": "scripts/smoke-semantic-core.sh",
+      "status": "TEST_LINKED",
+      "consumers": [
+        "src/main/java/com/avntsd/symbolic"
+      ],
+      "description": "analysis counterexample contract"
+    },
+    {
+      "id": "analysis.cross-tu-memory-ssa",
+      "owner": "src/main/java/com/avntsd/analysis",
+      "source_manifests": [
+        "src/main/java/com/avntsd/analysis"
+      ],
+      "tests": [
+        "scripts/smoke-cross-tu-memory-ssa.sh"
+      ],
+      "status": "TEST_LINKED",
+      "consumers": [
+        "src/main/java/com/avntsd/analysis",
+        "src/main/java/com/avntsd/engine"
+      ],
+      "description": "build-compatible cross-translation-unit pointer effects, abstract-heap transfer and CFG memory phi evidence"
+    },
+    {
+      "id": "analysis.interprocedural-contract",
+      "owner": "src/main/java/com/avntsd/analysis",
+      "source_manifests": [
+        "src/main/java/com/avntsd/analysis"
+      ],
+      "tests": [
+        "scripts/smoke-project-summaries.sh",
+        "scripts/smoke-symbol-keyed-summaries.sh"
+      ],
+      "status": "TEST_LINKED",
+      "consumers": [
+        "src/main/java/com/avntsd/analysis"
+      ],
+      "description": "analysis interprocedural contract"
+    },
+    {
+      "id": "analysis.memory-path-contract",
+      "owner": "src/main/java/com/avntsd/semantic",
+      "source_manifests": [
+        "src/main/java/com/avntsd/semantic"
+      ],
+      "test": "scripts/smoke-cpp-memory.sh",
+      "status": "TEST_LINKED",
+      "consumers": [
+        "src/main/java/com/avntsd/semantic"
+      ],
+      "description": "analysis memory path contract"
+    },
+    {
+      "id": "analysis.project-call-graph",
+      "owner": "src/main/java/com/avntsd/analysis",
+      "source_manifests": [
+        "src/main/java/com/avntsd/analysis"
+      ],
+      "test": "scripts/smoke-project-call-graph.sh",
+      "status": "TEST_LINKED",
+      "consumers": [
+        "src/main/java/com/avntsd/analysis"
+      ],
+      "description": "analysis project call graph"
+    },
+    {
+      "id": "analysis.semantic-memory",
+      "owner": "src/main/java/com/avntsd/semantic",
+      "tests": [
+        "scripts/smoke-heap-domain.sh",
+        "scripts/smoke-abstract-memory-analysis.sh"
+      ],
+      "source_manifests": [
+        "."
+      ],
+      "status": "TEST_LINKED",
+      "consumers": [
+        "."
+      ],
+      "description": "analysis semantic memory"
+    },
+    {
+      "id": "analysis.smt-encoding-contract",
+      "owner": "src/main/java/com/avntsd/symbolic",
+      "source_manifests": [
+        "src/main/java/com/avntsd/symbolic"
+      ],
+      "test": "scripts/smoke-cpp-integral-conversions.sh",
+      "status": "TEST_LINKED",
+      "consumers": [
+        "src/main/java/com/avntsd/symbolic"
+      ],
+      "description": "analysis smt encoding contract"
+    },
+    {
+      "id": "analysis.symbolic-verification",
+      "owner": "src/main/java/com/avntsd/symbolic",
+      "tests": [
+        "scripts/smoke-symbolic-heap.sh",
+        "scripts/smoke-loop-proofs.sh"
+      ],
+      "source_manifests": [
+        "."
+      ],
+      "status": "TEST_LINKED",
+      "consumers": [
+        "."
+      ],
+      "description": "analysis symbolic verification"
+    },
+    {
+      "id": "cli.argument-contract",
+      "owner": "src/main/java/com/avntsd/cli",
+      "source_manifests": [
+        "src/main/java/com/avntsd/cli"
+      ],
+      "test": "scripts/smoke-product-cli.sh",
+      "status": "TEST_LINKED",
+      "consumers": [
+        "src/main/java/com/avntsd/cli"
+      ],
+      "description": "cli argument contract"
+    },
+    {
+      "id": "cli.exit-policy",
+      "owner": "src/main/java/com/avntsd/cli",
+      "source_manifests": [
+        "src/main/java/com/avntsd/cli"
+      ],
+      "tests": [
+        "scripts/smoke-product-cli.sh",
+        "scripts/smoke-legacy.sh"
+      ],
+      "status": "TEST_LINKED",
+      "consumers": [
+        "src/main/java/com/avntsd/cli"
+      ],
+      "description": "cli exit policy"
+    },
+    {
+      "id": "cli.output-contract",
+      "owner": "src/main/java/com/avntsd/cli",
+      "source_manifests": [
+        "src/main/java/com/avntsd/cli"
+      ],
+      "test": "scripts/smoke-product-cli.sh",
+      "status": "TEST_LINKED",
+      "consumers": [
+        "src/main/java/com/avntsd/cli"
+      ],
+      "description": "cli output contract"
+    },
+    {
+      "id": "frontend.language-semantics-registry",
+      "owner": "contracts",
+      "source_manifests": [
+        "contracts"
+      ],
+      "tests": [
+        "scripts/validate-language-semantics.py"
+      ],
+      "status": "TEST_LINKED",
+      "consumers": [
+        "contracts",
+        "src/main/java/com/avntsd/ir",
+        "src/main/java/com/avntsd/cli"
+      ],
+      "description": "canonical C17/C++17 Clang AST feature and semantic coverage registry"
+    },
+    {
+      "id": "frontend.source-location-contract",
+      "owner": "src/main/java/com/avntsd/ir",
+      "source_manifests": [
+        "src/main/java/com/avntsd/ir"
+      ],
+      "status": "DECLARED",
+      "consumers": [
+        "src/main/java/com/avntsd/ir"
+      ],
+      "description": "frontend source location contract"
+    },
+    {
+      "id": "ir.schema-contract",
+      "owner": "src/main/java/com/avntsd/ir",
+      "source_manifests": [
+        "src/main/java/com/avntsd/ir"
+      ],
+      "status": "DECLARED",
+      "consumers": [
+        "src/main/java/com/avntsd/ir"
+      ],
+      "description": "ir schema contract"
+    },
+    {
+      "id": "project.call-graph",
+      "owner": "src/main/java/com/avntsd/analysis",
+      "test": "scripts/smoke-project-call-graph.sh",
+      "source_manifests": [
+        "."
+      ],
+      "status": "TEST_LINKED",
+      "consumers": [
+        "."
+      ],
+      "description": "project call graph"
+    },
+    {
+      "id": "project.canonical-symbol-summaries",
+      "owner": "src/main/java/com/avntsd/analysis",
+      "tests": [
+        "scripts/smoke-project-call-graph.sh",
+        "scripts/smoke-project-summaries.sh",
+        "scripts/smoke-symbol-keyed-summaries.sh"
+      ],
+      "source_manifests": [
+        "."
+      ],
+      "status": "TEST_LINKED",
+      "consumers": [
+        "."
+      ],
+      "description": "project canonical symbol summaries"
+    },
+    {
+      "id": "project.compilation-database",
+      "owner": "src/main/java/com/avntsd/ir",
+      "test": "scripts/smoke-compilation-database.sh",
+      "source_manifests": [
+        ".",
+        "src/main/java/com/avntsd/ir"
+      ],
+      "status": "TEST_LINKED",
+      "consumers": [
+        ".",
+        "src/main/java/com/avntsd/ir"
+      ],
+      "description": "project compilation database"
+    },
+    {
+      "id": "project.cross-tu-memory-summaries",
+      "owner": "src/main/java/com/avntsd/analysis",
+      "source_manifests": [
+        "src/main/java/com/avntsd/engine",
+        "src/main/java/com/avntsd/analysis",
+        "src/main/java/com/avntsd/ir"
+      ],
+      "tests": [
+        "scripts/smoke-cross-tu-memory-ssa.sh",
+        "scripts/smoke-project-pipeline.sh"
+      ],
+      "status": "TEST_LINKED",
+      "consumers": [
+        "src/main/java/com/avntsd/engine"
+      ],
+      "description": "Build-compatible project-wide pointer-parameter memory effects applied to abstract-heap transfer with conservative provenance and alias gates."
+    },
+    {
+      "id": "project.unified-pipeline",
+      "owner": "src/main/java/com/avntsd/engine",
+      "source_manifests": [
+        "src/main/java/com/avntsd/engine",
+        "src/main/java/com/avntsd/cli"
+      ],
+      "tests": [
+        "scripts/smoke-project-pipeline.sh"
+      ],
+      "status": "TEST_LINKED",
+      "consumers": [
+        "src/main/java/com/avntsd/engine",
+        "src/main/java/com/avntsd/cli"
+      ],
+      "description": "Manifest-driven scheduling, unified project inventory, evidence graph and explicit coverage accounting."
+    },
+    {
+      "id": "release.regression-orchestration",
+      "owner": "scripts",
+      "source_manifests": [
+        "scripts"
+      ],
+      "test": "scripts/run-regression.py",
+      "status": "TEST_LINKED",
+      "consumers": [
+        "scripts"
+      ],
+      "description": "release regression orchestration"
+    },
+    {
+      "id": "report.git-scan-contract",
+      "owner": "schemas",
+      "source_manifests": [
+        "schemas",
+        "src/main/java/com/avntsd/engine",
+        "src/main/java/com/avntsd/cli"
+      ],
+      "tests": [
+        "scripts/smoke-git-partial-scan.sh"
+      ],
+      "status": "TEST_LINKED",
+      "consumers": [
+        "src/main/java/com/avntsd/cli"
+      ],
+      "description": "Versioned JSON contract for partial Git source-intake provenance, selection bounds, materialized blobs and omitted-source accounting."
+    },
+    {
+      "id": "report.json-contract",
+      "owner": "src/main/java/com/avntsd/report",
+      "source_manifests": [
+        "src/main/java/com/avntsd/report"
+      ],
+      "test": "scripts/smoke-product-cli.sh",
+      "status": "TEST_LINKED",
+      "consumers": [
+        "src/main/java/com/avntsd/report"
+      ],
+      "description": "report json contract"
+    },
+    {
+      "id": "report.language-support-contract",
+      "owner": "schemas",
+      "source_manifests": [
+        "schemas",
+        "src/main/java/com/avntsd/cli",
+        "contracts"
+      ],
+      "tests": [
+        "scripts/validate-language-semantics.py"
+      ],
+      "status": "TEST_LINKED",
+      "consumers": [
+        "src/main/java/com/avntsd/cli"
+      ],
+      "description": "Versioned JSON contract for language profile and AST-to-IR semantic coverage output."
+    },
+    {
+      "id": "report.sarif",
+      "owner": "src/main/java/com/avntsd/report",
+      "test": "scripts/smoke-product-cli.sh",
+      "source_manifests": [
+        "."
+      ],
+      "status": "TEST_LINKED",
+      "consumers": [
+        "."
+      ],
+      "description": "report sarif"
+    },
+    {
+      "id": "report.sarif-contract",
+      "owner": "src/main/java/com/avntsd/report",
+      "source_manifests": [
+        "src/main/java/com/avntsd/report"
+      ],
+      "test": "scripts/smoke-product-cli.sh",
+      "status": "TEST_LINKED",
+      "consumers": [
+        "src/main/java/com/avntsd/report"
+      ],
+      "description": "report sarif contract"
+    },
+    {
+      "id": "repository.git-partial-scan",
+      "owner": "src/main/java/com/avntsd/engine",
+      "source_manifests": [
+        "src/main/java/com/avntsd/engine"
+      ],
+      "tests": [
+        "scripts/smoke-git-partial-scan.sh"
+      ],
+      "status": "TEST_LINKED",
+      "consumers": [
+        "src/main/java/com/avntsd/engine",
+        "src/main/java/com/avntsd/cli"
+      ],
+      "description": "blobless Git partial-clone source intake, direct header materialization and shared analyzer dispatch"
+    },
+    {
+      "id": "repository.json-artifact-integrity",
+      "owner": "scripts",
+      "validator": "scripts/validate-json-artifacts.py",
+      "source_manifests": [
+        ".",
+        "scripts"
+      ],
+      "status": "TEST_LINKED",
+      "consumers": [
+        ".",
+        "scripts"
+      ],
+      "description": "repository json artifact integrity"
+    },
+    {
+      "id": "repository.json-project-catalog",
+      "owner": "src/main/java/com/avntsd/registry",
+      "test": "scripts/smoke-project-catalog.sh",
+      "source_manifests": [
+        ".",
+        "scripts"
+      ],
+      "status": "TEST_LINKED",
+      "consumers": [
+        ".",
+        "scripts"
+      ],
+      "description": "repository json project catalog"
+    },
+    {
+      "id": "repository.manifest-integrity",
+      "owner": "scripts",
+      "validator": "scripts/validate-manifests.py",
+      "source_manifests": [
+        ".",
+        "scripts"
+      ],
+      "status": "TEST_LINKED",
+      "consumers": [
+        ".",
+        "scripts"
+      ],
+      "description": "repository manifest integrity"
+    },
+    {
+      "id": "repository.source-comment-integrity",
+      "owner": "scripts",
+      "validator": "scripts/validate-source-comments.py",
+      "source_manifests": [
+        ".",
+        "scripts"
+      ],
+      "status": "TEST_LINKED",
+      "consumers": [
+        ".",
+        "scripts"
+      ],
+      "description": "repository source comment integrity"
+    },
+    {
+      "id": "security.targeted-task-registry",
+      "owner": "contracts",
+      "source_manifests": [
+        "contracts"
+      ],
+      "tests": [
+        "scripts/validate-security-tasks.py"
+      ],
+      "status": "TEST_LINKED",
+      "consumers": [
+        "contracts",
+        "scripts"
+      ],
+      "description": "targeted security task acceptance criteria, evidence tests and fail-closed boundaries"
+    },
+    {
+      "id": "test.corpus-provenance",
+      "owner": "tests/corpus",
+      "source_manifests": [
+        "tests/corpus"
+      ],
+      "validator": "scripts/validate-real-world-corpus.py",
+      "status": "TEST_LINKED",
+      "consumers": [
+        "tests/corpus"
+      ],
+      "description": "test corpus provenance"
+    },
+    {
+      "id": "test.domain-contracts",
+      "owner": "src/test/java/com/avntsd/contracts",
+      "source_manifests": [
+        "src/test/java/com/avntsd/contracts"
+      ],
+      "status": "DECLARED",
+      "consumers": [
+        "src/test/java/com/avntsd/contracts"
+      ],
+      "description": "test domain contracts"
+    },
+    {
+      "id": "test.fixture-provenance",
+      "owner": "src/test/resources",
+      "source_manifests": [
+        "src/test/resources"
+      ],
+      "status": "DECLARED",
+      "consumers": [
+        "src/test/resources"
+      ],
+      "description": "test fixture provenance"
+    },
+    {
+      "id": "web.local-control-room",
+      "owner": "src/main/java/com/avntsd/web",
+      "test": "scripts/smoke-local-control-room.sh",
+      "source_manifests": [
+        "."
+      ],
+      "status": "TEST_LINKED",
+      "consumers": [
+        "."
+      ],
+      "description": "web local control room"
+    },
+    {
+      "id": "project.gn-ninja-build-database-export",
+      "owner": "scripts",
+      "source_manifests": [
+        "scripts"
+      ],
+      "tests": [
+        "scripts/smoke-build-database-export.sh"
+      ],
+      "status": "TEST_LINKED",
+      "consumers": [
+        "src/main/java/com/avntsd/engine",
+        "src/main/java/com/avntsd/ir"
+      ],
+      "description": "validated export and ingestion preparation for existing GN/Ninja compilation databases"
+    }
+  ]
+}

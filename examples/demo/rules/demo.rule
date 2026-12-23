@@ -1,0 +1,79 @@
+# avntSD demo rules. One rule per scenario required by the spec.
+
+# 1. valid invariant
+RULE AbsNonNegative
+FUNCTION: abs_valid
+AT: return
+REQUIRE: result >= 0
+VIOLATION: NegativeAbsoluteValue
+EVIDENCE: source_location conflicting_values path
+
+# 2. deliberately violated invariant
+RULE BuggyAbsNonNegative
+FUNCTION: buggy_abs
+AT: return
+REQUIRE: result >= 0
+VIOLATION: NegativeAbsoluteValue
+SEVERITY: HIGH
+CWE: CWE-682
+DESCRIPTION: The absolute-value routine can return a negative result for negative inputs.
+RECOMMENDATION: Correct the negative-input branch and add boundary-focused tests.
+EVIDENCE: source_location conflicting_values path
+
+# 3a. branch-dependent invariant: holds only under a precondition
+RULE BranchyPositiveUnderPrecondition
+FUNCTION: branchy
+AT: return
+WHEN: x >= 0
+REQUIRE: result >= 1
+VIOLATION: ResultNotPositive
+EVIDENCE: source_location conflicting_values path abstract_state
+
+# 3b. same function, no precondition -> violated on the other branch
+RULE BranchyPositiveNoPrecondition
+FUNCTION: branchy
+AT: return
+REQUIRE: result >= 1
+VIOLATION: ResultNotPositive
+EVIDENCE: source_location conflicting_values path
+
+# 4. conflicting representation state
+RULE NodeRepresentationConsistency
+FUNCTION: node_update
+AT: return
+REQUIRE: node.cached == node.current
+VIOLATION: RepresentationMismatch
+EVIDENCE: source_location conflicting_values path
+
+# 5. multiple control-flow paths
+RULE GradeInRange
+FUNCTION: grade
+AT: return
+REQUIRE: result >= 0 && result <= 100
+VIOLATION: GradeOutOfRange
+EVIDENCE: source_location abstract_state
+
+# 6. must be INCONCLUSIVE: value comes from an unresolved external call
+RULE SensorNonNegative
+FUNCTION: sensor_double
+AT: return
+REQUIRE: result >= 0
+VIOLATION: NegativeSensorValue
+EVIDENCE: source_location abstract_state path
+
+# 7. POTENTIAL: true in reality, but non-relational intervals cannot prove x*x >= 0
+RULE SquareNonNegative
+FUNCTION: square
+AT: return
+REQUIRE: result >= 0
+VIOLATION: NegativeSquare
+EVIDENCE: source_location abstract_state path
+
+# 8. loop with widening
+RULE CountUpNonNegative
+FUNCTION: count_up
+AT: return
+WHEN: n >= 0
+REQUIRE: result >= 0
+VIOLATION: NegativeCounter
+EVIDENCE: source_location abstract_state

@@ -1,0 +1,31 @@
+{
+  "schema": "avntsd-directory-manifest/1",
+  "id": "avntsd.docs.project",
+  "directory": "docs/project",
+  "kind": "managed-directory",
+  "ownership": "avntSD-maintained",
+  "contracts": [],
+  "documentation": [],
+  "cli_commands": [],
+  "dependencies": [],
+  "change_policy": {
+    "update_manifest_with_structure_changes": true,
+    "unlisted_files_allowed": false,
+    "unlisted_directories_allowed": false
+  },
+  "inventory": {
+    "files": [
+      "BRAND_ASSETS.md",
+      "CAPABILITY_GATES.md",
+      "DESIGN_HISTORY.md",
+      "DOCUMENTATION_STANDARD.md",
+      "ENGINEERING_STANDARDS.md",
+      "ISSUE_REGISTER.md",
+      "LICENSING.md",
+      "RELEASE_NOTES.md",
+      "TEST_STRATEGY.md",
+      "THIRD_PARTY_NOTICES.md"
+    ],
+    "directories": []
+  }
+}

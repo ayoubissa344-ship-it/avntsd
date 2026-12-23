@@ -1,0 +1,25 @@
+{
+  "schema": "avntsd-directory-manifest/1",
+  "id": "avntsd.src.test.java.com.avntsd",
+  "directory": "src/test/java/com/avntsd",
+  "kind": "test-suite",
+  "ownership": "avntSD-maintained",
+  "inventory": {
+    "files": [],
+    "directories": [
+      "architecture",
+      "contracts",
+      "integration",
+      "unit"
+    ]
+  },
+  "contracts": [],
+  "documentation": [],
+  "cli_commands": [],
+  "dependencies": [],
+  "change_policy": {
+    "update_manifest_with_structure_changes": true,
+    "unlisted_files_allowed": false,
+    "unlisted_directories_allowed": false
+  }
+}

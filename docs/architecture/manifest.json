@@ -1,0 +1,31 @@
+{
+  "schema": "avntsd-directory-manifest/1",
+  "id": "avntsd.docs.architecture",
+  "directory": "docs/architecture",
+  "kind": "managed-directory",
+  "ownership": "avntSD-maintained",
+  "contracts": [],
+  "documentation": [],
+  "cli_commands": [],
+  "dependencies": [],
+  "change_policy": {
+    "update_manifest_with_structure_changes": true,
+    "unlisted_files_allowed": false,
+    "unlisted_directories_allowed": false
+  },
+  "inventory": {
+    "files": [
+      "AST_CACHE.md",
+      "CLANG_FRONTEND.md",
+      "COMPONENT_GUIDE.md",
+      "CONTROL_ROOM.md",
+      "EXTENSION_POINTS.md",
+      "LAYERING.md",
+      "NATIVE_ACCELERATION.md",
+      "OVERVIEW.md",
+      "PROJECT_PIPELINE.md",
+      "SECURITY_MODEL.md"
+    ],
+    "directories": []
+  }
+}

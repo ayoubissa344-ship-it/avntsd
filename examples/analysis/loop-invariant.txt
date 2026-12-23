@@ -1,0 +1,7 @@
+avntsd loop-check \
+  --pre 'x >= 0' \
+  --condition 'x < 10' \
+  --invariant 'x >= 0 && x <= 10' \
+  --transition 'x=x+1' \
+  --exit 'x >= 10' \
+  --straight-line --solver z3

@@ -1,0 +1,29 @@
+{
+  "schema": "avntsd-directory-manifest/1",
+  "id": "avntsd.src.main.java.com.avntsd.engine",
+  "directory": "src/main/java/com/avntsd/engine",
+  "kind": "analysis-orchestration",
+  "ownership": "avntSD-maintained",
+  "inventory": {
+    "files": [
+      "Analyzer.java",
+      "Engine.java",
+      "Finding.java",
+      "GitRepositoryScanner.java",
+      "ProjectPipeline.java"
+    ],
+    "directories": []
+  },
+  "contracts": [
+    "project.cross-tu-memory-summaries",
+    "project.unified-pipeline"
+  ],
+  "documentation": [],
+  "cli_commands": [],
+  "dependencies": [],
+  "change_policy": {
+    "update_manifest_with_structure_changes": true,
+    "unlisted_files_allowed": false,
+    "unlisted_directories_allowed": false
+  }
+}

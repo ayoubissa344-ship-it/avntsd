@@ -1,0 +1,69 @@
+{
+  "schema": "avntsd-directory-manifest/1",
+  "id": "avntsd.src.main.java.com.avntsd.cli",
+  "directory": "src/main/java/com/avntsd/cli",
+  "kind": "product-interface",
+  "ownership": "avntSD-maintained",
+  "inventory": {
+    "files": [
+      "ArgumentParser.java",
+      "CapabilitiesCommand.java",
+      "CatalogCommand.java",
+      "Command.java",
+      "CommandContext.java",
+      "CommandDispatcher.java",
+      "CommandRegistry.java",
+      "CompletionCommand.java",
+      "DataflowCommand.java",
+      "DoctorCommand.java",
+      "EnginesCommand.java",
+      "HelpText.java",
+      "InspectCommand.java",
+      "IntegerCheckCommand.java",
+      "InterproceduralCommand.java",
+      "JsonViews.java",
+      "LanguageSupportCommand.java",
+      "LoopCheckCommand.java",
+      "Main.java",
+      "OptionValues.java",
+      "PipelineCommand.java",
+      "ProcessProbe.java",
+      "ProjectInputs.java",
+      "ReplayCommand.java",
+      "ReportWriter.java",
+      "ScanCommand.java",
+      "ScanGitCommand.java",
+      "SemanticCommand.java",
+      "UiCommand.java",
+      "UsageException.java",
+      "ValidateRuleCommand.java",
+      "VerifyCbmcCommand.java",
+      "VerifyCommand.java",
+      "VersionCommand.java"
+    ],
+    "directories": []
+  },
+  "contracts": [
+    "cli.argument-contract",
+    "cli.exit-policy",
+    "cli.output-contract",
+    "project.unified-pipeline"
+  ],
+  "documentation": [
+    "docs/reference/CLI.md"
+  ],
+  "cli_commands": [
+    "analyze",
+    "doctor",
+    "interprocedural",
+    "pipeline",
+    "ui",
+    "validate-rule"
+  ],
+  "dependencies": [],
+  "change_policy": {
+    "update_manifest_with_structure_changes": true,
+    "unlisted_files_allowed": false,
+    "unlisted_directories_allowed": false
+  }
+}

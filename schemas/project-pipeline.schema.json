@@ -1,0 +1,362 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://avntsd.invalid/schemas/project-pipeline.schema.json",
+  "title": "avntSD Unified Project Pipeline Plan",
+  "type": "object",
+  "required": [
+    "schema",
+    "mode",
+    "catalogIntegrity",
+    "scheduler",
+    "projectModel",
+    "evidenceGraph",
+    "crossTuMemorySsa",
+    "crossTuMemorySummaries",
+    "engineExecution",
+    "coverage",
+    "cveEvaluation"
+  ],
+  "properties": {
+    "schema": {
+      "const": "avntsd-project-pipeline/1"
+    },
+    "mode": {
+      "enum": [
+        "PLAN_ONLY",
+        "EXECUTE"
+      ]
+    },
+    "catalogIntegrity": {
+      "const": "VALID"
+    },
+    "scheduler": {
+      "type": "object",
+      "required": [
+        "algorithm",
+        "componentCount",
+        "contractCount",
+        "tasks"
+      ],
+      "properties": {
+        "algorithm": {
+          "const": "DETERMINISTIC_TOPOLOGICAL_ORDER"
+        },
+        "componentCount": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "contractCount": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "tasks": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "required": [
+              "sequence",
+              "component",
+              "contracts",
+              "state",
+              "execution"
+            ]
+          }
+        }
+      }
+    },
+    "projectModel": {
+      "type": "object",
+      "required": [
+        "schema",
+        "translationUnits",
+        "compileDatabase"
+      ],
+      "properties": {
+        "schema": {
+          "const": "avntsd-unified-project-model/1"
+        },
+        "translationUnits": {
+          "type": "array"
+        },
+        "compileDatabase": {
+          "type": "object"
+        }
+      }
+    },
+    "evidenceGraph": {
+      "type": "object",
+      "required": [
+        "schema",
+        "nodes",
+        "edges"
+      ],
+      "properties": {
+        "schema": {
+          "const": "avntsd-evidence-graph/1"
+        },
+        "nodes": {
+          "type": "array"
+        },
+        "edges": {
+          "type": "array"
+        }
+      }
+    },
+    "crossTuMemorySsa": {
+      "type": "object",
+      "required": [
+        "state",
+        "scanStateApplied",
+        "crossTuEffectsPropagated"
+      ],
+      "properties": {
+        "state": {
+          "enum": [
+            "NOT_RUN_PLAN_ONLY",
+            "NOT_RUN_NO_ANALYZABLE_IR",
+            "COMPATIBLE_GROUPS_ANALYZED",
+            "BLOCKED_BY_MISSING_BUILD_METADATA",
+            "NO_COMPATIBLE_CROSS_TU_GROUP",
+            "INTEGRATED_CROSS_TU_POINTER_EFFECTS",
+            "BUILD_COMPATIBILITY_READY_NO_CROSS_TU_CALLS",
+            "NO_TRANSLATION_UNITS"
+          ]
+        },
+        "scope": {
+          "type": "string"
+        },
+        "translationUnits": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "eligibleTranslationUnits": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "blockedTranslationUnits": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "compatibleBuildGroups": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "buildGroups": {
+          "type": "array"
+        },
+        "summariesComputed": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "summaries": {
+          "type": "array"
+        },
+        "crossTuResolvedCalls": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "crossTuEffectsPropagated": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "incompleteSummaries": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "scanStateApplied": {
+          "type": "boolean"
+        },
+        "memorySsaIntegrated": {
+          "type": "boolean"
+        },
+        "limitations": {
+          "type": "array"
+        },
+        "memorySsaModel": {
+          "type": "string"
+        },
+        "memoryDefs": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "memoryUses": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "memoryPhis": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "cfgJoinModel": {
+          "type": "string"
+        }
+      }
+    },
+    "engineExecution": {
+      "type": "object",
+      "required": [
+        "state"
+      ],
+      "properties": {
+        "state": {
+          "enum": [
+            "NOT_INTEGRATED",
+            "ANALYZED",
+            "PARTIAL_WITH_WARNINGS",
+            "PARTIAL_WITH_ERRORS",
+            "NO_ANALYZABLE_IR",
+            "NO_ANALYSIS"
+          ]
+        },
+        "crossTuTransfer": {
+          "enum": [
+            "NOT_INTEGRATED",
+            "CROSS_TU_MEMORY_EFFECTS_INTEGRATED_WITH_FAIL_CLOSED_GATES"
+          ]
+        },
+        "analyzedIrModules": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "findingsProduced": {
+          "type": "integer",
+          "minimum": 0
+        }
+      }
+    },
+    "coverage": {
+      "type": "object",
+      "required": [
+        "coverageStatus",
+        "filesAnalyzed",
+        "findingsProduced"
+      ],
+      "properties": {
+        "coverageStatus": {
+          "enum": [
+            "DISCOVERY_ONLY",
+            "ANALYZED",
+            "PARTIAL_WITH_WARNINGS",
+            "PARTIAL_WITH_ERRORS",
+            "NO_ANALYZABLE_IR",
+            "NO_ANALYSIS"
+          ]
+        },
+        "filesAnalyzed": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "findingsProduced": {
+          "type": "integer",
+          "minimum": 0
+        }
+      }
+    },
+    "cveEvaluation": {
+      "type": "object",
+      "required": [
+        "state",
+        "admissionPolicy"
+      ],
+      "properties": {
+        "state": {
+          "const": "INTAKE_ONLY"
+        },
+        "admissionPolicy": {
+          "type": "string",
+          "minLength": 1
+        }
+      }
+    },
+    "crossTuMemorySummaries": {
+      "type": "object",
+      "required": [
+        "state",
+        "scanStateApplied",
+        "crossTuEffectsPropagated"
+      ],
+      "properties": {
+        "state": {
+          "enum": [
+            "NOT_RUN_PLAN_ONLY",
+            "NOT_RUN_NO_ANALYZABLE_IR",
+            "COMPATIBLE_GROUPS_ANALYZED",
+            "BLOCKED_BY_MISSING_BUILD_METADATA",
+            "NO_COMPATIBLE_CROSS_TU_GROUP",
+            "INTEGRATED_CROSS_TU_POINTER_EFFECTS",
+            "BUILD_COMPATIBILITY_READY_NO_CROSS_TU_CALLS",
+            "NO_TRANSLATION_UNITS"
+          ]
+        },
+        "scope": {
+          "type": "string"
+        },
+        "translationUnits": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "eligibleTranslationUnits": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "blockedTranslationUnits": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "compatibleBuildGroups": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "buildGroups": {
+          "type": "array"
+        },
+        "summariesComputed": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "summaries": {
+          "type": "array"
+        },
+        "crossTuResolvedCalls": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "crossTuEffectsPropagated": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "incompleteSummaries": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "scanStateApplied": {
+          "type": "boolean"
+        },
+        "memorySsaIntegrated": {
+          "type": "boolean"
+        },
+        "limitations": {
+          "type": "array"
+        },
+        "memorySsaModel": {
+          "type": "string"
+        },
+        "memoryDefs": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "memoryUses": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "memoryPhis": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "cfgJoinModel": {
+          "type": "string"
+        }
+      }
+    }
+  }
+}

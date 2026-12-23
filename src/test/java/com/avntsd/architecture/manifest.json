@@ -1,0 +1,25 @@
+{
+  "schema": "avntsd-directory-manifest/1",
+  "id": "avntsd.src.test.java.com.avntsd.architecture",
+  "directory": "src/test/java/com/avntsd/architecture",
+  "kind": "managed-directory",
+  "ownership": "avntSD-maintained",
+  "contracts": [],
+  "documentation": [],
+  "cli_commands": [],
+  "dependencies": [],
+  "change_policy": {
+    "update_manifest_with_structure_changes": true,
+    "unlisted_files_allowed": false,
+    "unlisted_directories_allowed": false
+  },
+  "inventory": {
+    "files": [
+      "ArchitectureContract.java",
+      "ArchitectureRules.java",
+      "ArchitectureRulesSelfCheck.java",
+      "ArchitectureTest.java"
+    ],
+    "directories": []
+  }
+}

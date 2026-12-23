@@ -1,0 +1,24 @@
+{
+  "module": "interprocedural_demo",
+  "source": "interprocedural-demo.cpp",
+  "functions": [
+    {
+      "name": "increment",
+      "params": ["x"],
+      "entry": "i0",
+      "line": 1,
+      "blocks": [
+        {"id":"i0","stmts":[{"op":"assign","var":"next","expr":"x + 1","line":2}],"term":{"kind":"return","expr":"next","line":3}}
+      ]
+    },
+    {
+      "name": "caller",
+      "params": ["input"],
+      "entry": "c0",
+      "line": 5,
+      "blocks": [
+        {"id":"c0","stmts":[{"op":"call","var":"output","callee":"increment","args":["input"],"line":6}],"term":{"kind":"return","expr":"output","line":7}}
+      ]
+    }
+  ]
+}

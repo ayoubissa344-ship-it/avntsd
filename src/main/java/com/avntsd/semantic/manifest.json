@@ -1,0 +1,30 @@
+{
+  "schema": "avntsd-directory-manifest/1",
+  "id": "avntsd.src.main.java.com.avntsd.semantic",
+  "directory": "src/main/java/com/avntsd/semantic",
+  "kind": "semantic-analysis",
+  "ownership": "avntSD-maintained",
+  "inventory": {
+    "files": [
+      "AbstractHeap.java",
+      "SemanticCore.java",
+      "TypedSmtLib.java"
+    ],
+    "directories": []
+  },
+  "contracts": [
+    "analysis.abstract-heap-contract",
+    "analysis.memory-path-contract"
+  ],
+  "documentation": [
+    "docs/specification/ABSTRACT_HEAP.md",
+    "docs/specification/SEMANTIC_MATHEMATICS.md"
+  ],
+  "cli_commands": [],
+  "dependencies": [],
+  "change_policy": {
+    "update_manifest_with_structure_changes": true,
+    "unlisted_files_allowed": false,
+    "unlisted_directories_allowed": false
+  }
+}

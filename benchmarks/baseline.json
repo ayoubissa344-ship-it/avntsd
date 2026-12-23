@@ -1,0 +1,18 @@
+{
+  "schema": "avntsd-benchmark/1",
+  "name": "avntSD curated baseline",
+  "description": "A deterministic smoke benchmark over the bundled demo project. This is a regression fixture, not an independently labelled external benchmark.",
+  "project": "examples/demo",
+  "rules": "examples/demo/rules/demo.rule",
+  "expected": {
+    "AbsNonNegative": "VERIFIED",
+    "BuggyAbsNonNegative": "VIOLATION",
+    "BranchyPositiveUnderPrecondition": "VERIFIED",
+    "BranchyPositiveNoPrecondition": "VIOLATION",
+    "NodeRepresentationConsistency": "VIOLATION",
+    "GradeInRange": "VERIFIED",
+    "SensorNonNegative": "INCONCLUSIVE",
+    "SquareNonNegative": "POTENTIAL",
+    "CountUpNonNegative": "VERIFIED"
+  }
+}

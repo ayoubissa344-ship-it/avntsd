@@ -1,0 +1,415 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>avntSD control room</title>
+<meta name="description" content="Local avntSD Control Room for C and C++ project analysis, verification, source inspection, call graphs, and evidence reports.">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<style>
+:root{--bg:#e8eef3;--pane:#f4f7f9;--ink:#0c2a47;--mute:#4d6b86;--rule:#9ab3c8;--red:#c23b1c;--amber:#8a5d00;--grey:#53708a;--hit:#f3d5cc;--g:rgba(12,42,71,.07);--term:#0a2540;--tx:#d3e6f5;--tm:#7fa3c0;
+box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px);color-scheme:light}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#0d2a47;--pane:#103558;--ink:#e6f0f8;--mute:#8fb1cd;--rule:#2f6190;--red:#ff7f5e;--amber:#f2c14e;--grey:#9db5c7;--hit:rgba(255,127,94,.2);--g:rgba(150,200,240,.07);--term:#071c32;color-scheme:dark}}
+:root[data-theme="dark"]{--bg:#0d2a47;--pane:#103558;--ink:#e6f0f8;--mute:#8fb1cd;--rule:#2f6190;--red:#ff7f5e;--amber:#f2c14e;--grey:#9db5c7;--hit:rgba(255,127,94,.2);--g:rgba(150,200,240,.07);--term:#071c32;color-scheme:dark}
+*,*::before,*::after{box-sizing:inherit}
+html,body{height:100%}
+body{margin:0;padding:10px;color:var(--ink);font:14px/1.45 "IBM Plex Sans","IBM Plex Sans Arabic",system-ui,sans-serif;font-weight:500;background:var(--bg) repeating-linear-gradient(0deg,var(--g) 0 1px,transparent 1px 24px),repeating-linear-gradient(90deg,var(--g) 0 1px,transparent 1px 24px)}
+.sheet{height:100%;border:2px solid var(--ink);outline:1px solid var(--ink);outline-offset:3px;display:flex;flex-direction:column;background:color-mix(in srgb,var(--bg) 82%,transparent)}
+button{font:inherit;color:inherit;cursor:pointer}
+:focus-visible{outline:2px solid var(--red);outline-offset:-2px}
+.mono{font-family:"IBM Plex Mono",ui-monospace,monospace;font-weight:400}
+header{display:flex;align-items:flex-end;gap:22px;padding:8px 16px;border-bottom:2px solid var(--ink);flex:none}
+header h1{margin:0;font-size:38px;line-height:.9;font-weight:700;letter-spacing:.02em}
+header p{margin:0;font-size:16px;color:var(--mute);flex:1}
+.pipe{display:flex;gap:0;font-size:15px}
+.pipe span{padding:2px 12px;border:1px solid var(--rule);margin-left:-1px;color:var(--mute)}
+.pipe span.d{background:var(--ink);color:var(--bg);border-color:var(--ink)}.pipe span.a{border-color:var(--red);color:var(--red)}
+.bar{display:flex;height:34px;border-bottom:2px solid var(--ink);flex:none}
+.seg{display:flex;align-items:center;gap:8px;padding:0 14px;border:0;border-right:1px solid var(--ink);white-space:nowrap;font-size:17px;font-weight:600;overflow:hidden;min-width:0}
+.seg[aria-pressed="false"]{opacity:.35}
+.st-verified{background:var(--red);color:var(--bg)}
+.st-confirmed{background:var(--pane);color:var(--red);box-shadow:inset 0 0 0 2px var(--red)}
+.st-potential{color:var(--amber);background:repeating-linear-gradient(135deg,transparent 0 5px,color-mix(in srgb,var(--amber) 38%,transparent) 5px 7px);box-shadow:inset 0 0 0 1px var(--amber)}
+.st-inconclusive{color:var(--grey);box-shadow:inset 0 0 0 1px var(--grey);background:var(--pane)}
+.tag{display:inline-block;padding:0 8px;font-size:13px;font-weight:700;letter-spacing:.06em}
+main{flex:1;min-height:0;display:grid;grid-template-columns:190px minmax(0,1fr) 350px;grid-template-rows:minmax(0,1fr) 230px;grid-template-areas:"files center right" "term term right"}
+h2{margin:0;padding:6px 12px;font-size:16px;font-weight:600;color:var(--mute);border-bottom:1px solid var(--rule);letter-spacing:.04em}
+.files{grid-area:files;border-right:2px solid var(--ink);overflow:auto}
+.f{display:block;width:100%;border:0;border-bottom:1px solid var(--rule);background:none;padding:8px 12px;text-align:left;font-size:12px}
+.f[aria-current="true"]{background:var(--ink);color:var(--bg)}
+.hm{display:flex;gap:2px;margin-top:6px;height:7px}.hm i{flex:1;background:currentColor;opacity:.2}.hm i.r{background:var(--red);opacity:1}.hm i.t{background:var(--amber);opacity:1}
+.center{grid-area:center;display:flex;flex-direction:column;min-height:0;border-bottom:2px solid var(--ink);background:var(--pane)}
+.tabs{display:flex;border-bottom:1px solid var(--rule);flex:none}
+.tabs button{border:0;background:none;padding:6px 18px;font-size:17px;font-weight:600;border-right:1px solid var(--rule)}
+.tabs button[aria-selected="true"]{background:var(--ink);color:var(--bg)}
+.tabs .pth{margin-left:auto;padding:9px 14px;font-size:12px;color:var(--mute)}
+.view{flex:1;overflow:auto;min-height:0}
+.ln{display:grid;grid-template-columns:44px 20px 1fr;font-size:13px;line-height:1.9;min-width:max-content}
+.ln .n{text-align:right;padding-right:10px;color:var(--mute);opacity:.7}
+.ln .m{color:var(--red);font-weight:700;text-align:center}
+.ln pre{margin:0;padding-right:24px;font:inherit}
+.ln.hit{background:var(--hit)}.ln.tr{background:color-mix(in srgb,var(--hit) 40%,transparent)}
+.k{color:var(--red)}.fn{color:var(--amber)}.nm{color:var(--grey)}
+.an{margin:2px 0 6px 64px;padding:6px 12px;border-left:3px solid var(--red);background:var(--pane);font-size:17px;max-width:560px}
+svg text{font:12px "IBM Plex Mono",monospace;fill:var(--ink)}
+.nd{cursor:pointer}.nd rect{fill:var(--pane);stroke:var(--ink);stroke-width:1.5}.nd.fl rect{stroke:var(--red);stroke-width:2.5}
+table{border-collapse:collapse;width:100%}td,th{border-bottom:1px solid var(--rule);padding:5px 10px;text-align:left;font-weight:500;font-size:16px}th{color:var(--mute)}
+tr.cl{cursor:pointer}tr.cl:hover{background:var(--hit)}
+.right{grid-area:right;border-left:2px solid var(--ink);overflow:auto;display:flex;flex-direction:column}
+.it{display:grid;grid-template-columns:auto 1fr;gap:0 10px;width:100%;text-align:left;border:0;border-bottom:1px solid var(--rule);background:none;padding:7px 12px}
+.it[aria-current="true"]{background:var(--pane);box-shadow:inset 5px 0 0 var(--red)}
+.it b{font-size:17px;font-weight:600}.it .loc{grid-column:2;font-size:11px;color:var(--mute)}
+.lad{grid-column:1/3;display:flex;gap:3px;margin-top:5px}.lad i{flex:1;height:4px;background:var(--rule)}.lad i.o{background:var(--ink)}
+.body{padding:8px 12px}.body h3{margin:6px 0 2px;font-size:24px;font-weight:700;line-height:1.1}
+.ev{list-style:none;padding:0;margin:8px 0}.ev li{display:flex;gap:10px;padding:3px 0;border-bottom:1px dotted var(--rule);font-size:16px}
+.ev .no{color:var(--mute)}.ev .y{font-weight:700;color:var(--red)}
+.tr2{margin:6px 0;padding:0;list-style:none;border-left:2px solid var(--ink)}.tr2 li{padding:2px 0 2px 10px;font-size:15px}
+.tr2 button{border:0;background:none;padding:0;text-decoration:underline;text-underline-offset:3px;font-size:11px}
+.tb{margin-top:auto;border-top:2px solid var(--ink)}.tb table td{font-size:15px;padding:3px 10px}.tb td:first-child{color:var(--mute);width:80px;border-right:1px solid var(--rule)}
+.term{grid-area:term;background:var(--term);color:var(--tx);display:flex;flex-direction:column;min-height:0}
+.term .hd{padding:4px 12px;border-bottom:1px solid #1d4a73;font-size:15px;color:var(--tm);flex:none}
+#out{flex:1;overflow:auto;padding:6px 12px;font-size:12px;line-height:1.6;white-space:pre-wrap;word-break:break-word}
+.inl{display:flex;gap:8px;padding:6px 12px;border-top:1px solid #1d4a73;flex:none;font-size:12px}.inl span{color:#f2c14e}
+#cmd{flex:1;background:none;border:0;color:inherit;font:inherit;outline:0}
+.o-r{color:#ff8a6b;font-weight:500}.o-a{color:#f2c14e}.o-g{color:#7fa3c0}.o-b{color:#fff;font-weight:500}.o-ok{color:#8fe0a8}
+.prog{height:3px;flex:none}.prog i{display:block;height:100%;width:0;background:var(--red)}
+@media (max-width:1000px){body{height:auto;padding:4px}.sheet{height:auto}main{display:flex;flex-direction:column}.files{display:flex;overflow-x:auto;border-right:0}.f{width:auto;white-space:nowrap}.center{height:430px}.right{border-left:0}.term{height:300px}.pipe{display:none}header h1{font-size:30px}.seg{padding:0 6px;font-size:14px}}
+@media (prefers-reduced-motion:reduce){*{transition:none!important}}
+
+html:root:root{--bg:#111316;--pane:#171a1e;--ink:#d6d9de;--mute:#838a94;--rule:#272b31;--red:#e0787c;--amber:#c9a66b;--grey:#8c96a3;--hit:rgba(224,120,124,.11);--term:#0e1013;--tx:#c5cad1;--tm:#79818c;--ac:#8fb4d9;color-scheme:dark}
+body{padding:0;background:var(--bg);font-family:"IBM Plex Sans","IBM Plex Sans Arabic",system-ui,sans-serif;font-weight:400;font-size:13px}
+.sheet{border:0;outline:0;background:none}
+header,.bar,.files,.center,.right,.term,.tb{border-width:0;border-color:var(--rule)!important}
+header{align-items:center;flex-wrap:wrap;padding:14px 20px;border-bottom-width:1px}
+header h1{font-size:20px;font-weight:600;letter-spacing:0}header p{font-size:13px}
+.pipe{gap:14px;font-size:12px}.pipe span,.pipe span.d{border:0;padding:0;margin:0;background:none;color:var(--mute)}.pipe span.a{color:var(--ac)}
+.bar{height:38px;border-bottom-width:1px;padding:0 8px}
+.bar .seg{flex:none!important;border:0;background:none;box-shadow:none;font-size:12px;font-weight:500;padding:0 12px;text-transform:lowercase}
+.tag{background:none!important;box-shadow:none!important;padding:0;font-size:11px;font-weight:500;letter-spacing:0;text-transform:lowercase}
+.st-verified,.st-confirmed{color:var(--red)}
+.files{border-right-width:1px}.right{border-left-width:1px}.center{border-bottom-width:1px;background:var(--pane)}.tb{border-top-width:1px}
+h2{font-size:12px;font-weight:500;padding:12px 14px 8px;border:0;letter-spacing:0}
+.f,.it{border:0;padding:10px 14px}.f[aria-current=true],.it[aria-current=true]{background:#1f2329;color:var(--ink);box-shadow:inset 2px 0 0 var(--ac)}
+.it b{font-size:13px;font-weight:500}.hm{height:2px}.lad i{height:2px}.lad i.o{background:var(--ac)}
+.tabs button{border:0;font-size:13px;font-weight:500;padding:10px 16px;color:var(--mute)}.tabs button[aria-selected=true]{background:none;color:var(--ink);box-shadow:inset 0 -2px 0 var(--ac)}
+.an{border-left-width:2px;font-size:13px;background:none}.body h3{font-size:16px;font-weight:600}
+td,th,.ev li,.tr2 li{font-size:12px}.ev .y{color:var(--ac)}.k{color:#b6a0d6}.fn{color:var(--ac)}.nm{color:var(--amber)}
+:focus-visible{outline:1px solid var(--ac)}
+.btn{background:none;border:1px solid var(--rule);border-radius:6px;padding:5px 12px}.btn:hover{background:#1f2329}
+dialog{width:min(520px,94vw);max-height:76vh;padding:0;background:var(--pane);color:var(--ink);border:1px solid #363c44;border-radius:10px;box-shadow:0 24px 70px rgba(0,0,0,.55)}
+dialog::backdrop{background:rgba(8,9,11,.65)}
+.dh{display:flex;justify-content:space-between;align-items:center;padding:10px 16px;border-bottom:1px solid var(--rule);position:sticky;top:0;background:var(--pane)}
+.dh .btn{border:0;color:var(--mute)}
+#view{padding:8px 16px 16px}.grid{display:flex;flex-direction:column}
+.grid .btn{border:0;border-radius:6px;text-align:start;padding:8px 10px}
+#view>.btn{margin:4px 0 4px 4px}
+#view pre{direction:ltr;white-space:pre-wrap;word-break:break-word;background:var(--term);padding:12px;border-radius:6px;font:12px/1.7 "IBM Plex Mono",monospace}
+#view input,#view textarea{width:100%;background:var(--term);color:inherit;border:1px solid var(--rule);border-radius:6px;padding:9px;font:inherit}
+body.focus .files,body.focus .right{display:none}body.focus main{grid-template-columns:1fr;grid-template-areas:"center" "term"}
+#hd,#acts{display:flex;flex-wrap:wrap;gap:2px}#acts{padding:0 8px}
+#hd .btn,#acts .btn,.feat .btn{border:0;font-size:12px;color:var(--mute);padding:5px 8px}
+.feat{display:flex;overflow-x:auto;flex:none;white-space:nowrap;border-bottom:1px solid var(--rule);padding:3px 6px}
+.feat .btn[aria-selected=true]{color:var(--ink);background:#252a31}
+.lock{position:fixed;inset:0;z-index:9;display:grid;place-items:center;background:#111316}
+button:active{transform:translateY(1px);filter:brightness(1.5)}
+
+#brand{width:118px;height:42px;object-fit:contain;object-position:left center;flex:none}
+header p{min-width:210px}
+.seg{cursor:pointer}
+.filemeta,.empty,.muted{color:var(--mute);font-size:12px;padding:10px 14px}
+.finding-meta{font-size:11px;color:var(--mute);grid-column:2;overflow-wrap:anywhere}
+.tag.st-violation{color:var(--red);background:color-mix(in srgb,var(--red) 12%,transparent)}
+.tag.st-potential{color:var(--amber)}.tag.st-inconclusive{color:var(--grey)}.tag.st-verified{color:#8fb4d9}
+#view pre.source{margin:0;padding:10px 16px;font:12px/1.75 "IBM Plex Mono",ui-monospace,monospace;white-space:pre;overflow:auto;color:var(--ink)}
+.source-line{display:grid;grid-template-columns:52px minmax(0,1fr);min-width:max-content;padding:0 10px}
+.source-line .number{text-align:right;padding-right:14px;color:var(--mute);user-select:none}
+.source-line.hit{background:var(--hit)}
+#view .panel{padding:14px;display:grid;gap:10px}
+#view .kv{display:grid;grid-template-columns:minmax(110px,180px) minmax(0,1fr);gap:8px;border-bottom:1px solid var(--rule);padding:7px 0;font-size:12px}
+#view .kv b{color:var(--mute);font-weight:500}#view .kv span{overflow-wrap:anywhere}
+.btn{background:none;border:1px solid var(--rule);border-radius:6px;padding:5px 10px;color:var(--ink);font:inherit;font-size:12px}
+.btn:hover{background:#1f2329}
+#hd{display:flex;gap:5px;flex-wrap:wrap}
+#feat{min-height:34px;align-items:center}
+#acts{padding:6px 10px}
+#st{overflow-wrap:anywhere}
+#cmd{min-width:0}
+@media(max-width:1000px){#brand{width:104px;height:36px}header{align-items:flex-start}header p{flex:1}.tabs{overflow-x:auto}.tabs button{white-space:nowrap}}
+</style>
+</head>
+<body>
+
+<div class="sheet">
+<header><img id="brand" src="/assets/avntSD-logo.svg" alt="avntSD logo"><p>Automated Software Verification and Invariant Detection</p><div class="pipe" id="pipe"></div><span class="mono" id="clk"></span><nav id="hd" aria-label="Control room actions"></nav></header>
+<div class="prog" aria-hidden="true"><i id="pg"></i></div>
+<div class="bar" id="bar" role="group" aria-label="Filter findings by status"></div>
+<main>
+ <aside class="files"><h2>Sources</h2><div id="files"></div></aside>
+ <section class="center">
+  <div class="tabs" role="tablist"><button role="tab" id="t-src">Source</button><button role="tab" id="t-cg">Call graph</button><button role="tab" id="t-inv">Semantic model</button><button role="tab" id="t-cap">Capabilities</button><button role="tab" id="t-cat">Registry</button><button role="tab" id="t-math">Mathematical model</button><span class="pth mono" id="path"></span></div>
+  <div class="feat" id="feat"></div><div class="view" id="view"></div>
+ </section>
+ <aside class="right">
+  <h2>Findings</h2><div id="list"></div>
+  <h2>Evidence</h2><div id="acts"></div><div class="body" id="det"></div>
+  <h2>Abstract state</h2><div class="body" id="st"></div>
+  <div class="tb mono" id="tb"></div>
+ </aside>
+ <section class="term mono" aria-label="Terminal">
+  <div class="hd">Local CLI bridge · help · status · files · open &lt;path&gt; · scan · verify · semantic · inspect · dataflow · interprocedural</div>
+  <div id="out" aria-live="polite"></div>
+  <label class="inl"><span>avntsd ›</span><input id="cmd" autocomplete="off" spellcheck="false" aria-label="Command"></label>
+ </section>
+</main>
+</div>
+<script>
+'use strict';
+const $ = selector => document.querySelector(selector);
+const state = {
+  health:null, project:null, capabilities:null, catalog:null, doctor:null,
+  findings:[], selectedFinding:null, selectedFile:null, sourceText:'',
+  reports:{}, activeTab:'src', statusFilter:new Set(['VIOLATION','POTENTIAL','VERIFIED','INCONCLUSIVE']),
+  lastAction:null, busy:false
+};
+const STATUS_ORDER=['VIOLATION','POTENTIAL','VERIFIED','INCONCLUSIVE'];
+const API={
+  async get(path){const response=await fetch(path,{headers:{'Accept':'application/json'},cache:'no-store'});const body=await response.json().catch(()=>({error:'Invalid JSON response'}));if(!response.ok)throw new Error(body.error||('HTTP '+response.status));return body;},
+  async post(path,data){const response=await fetch(path,{method:'POST',headers:{'Content-Type':'application/json','Accept':'application/json'},body:JSON.stringify(data),cache:'no-store'});const body=await response.json().catch(()=>({error:'Invalid JSON response'}));if(!response.ok)throw new Error(body.error||('HTTP '+response.status));return body;}
+};
+function node(tag,cls,text){const item=document.createElement(tag);if(cls)item.className=cls;if(text!==undefined&&text!==null)item.textContent=String(text);return item;}
+function safeText(value){return value===undefined||value===null?'':String(value);}
+function log(text,kind='g'){const line=node('div','o-'+kind,text);$('#out').append(line);$('#out').scrollTop=$('#out').scrollHeight;}
+function clearLog(){$('#out').replaceChildren();}
+function setBusy(value){state.busy=value;document.querySelectorAll('[data-action]').forEach(button=>button.disabled=value);}
+function renderHeader(){
+  const health=state.health;
+  $('#pipe').replaceChildren();
+  const entries=[['bridge',health?'connected':'offline'],['engine',health?.version||'unavailable'],['project',health?'selected':'none']];
+  entries.forEach(([label,value],index)=>{const span=node('span',index===0&&health?'d':index===0?'a':'',label+' · '+value);$('#pipe').append(span);});
+  $('#clk').textContent=new Date().toLocaleTimeString([], {hour:'2-digit',minute:'2-digit',second:'2-digit'});
+  const nav=$('#hd');nav.replaceChildren();
+  [['Run scan','scan'],['Verify','verify'],['Export SARIF','sarif'],['Refresh','refresh']].forEach(([label,action])=>{const button=node('button','btn',label);button.dataset.action=action;button.onclick=()=>action==='refresh'?refresh():action==='sarif'?exportSarif():runAction(action);nav.append(button);});
+}
+function renderPipeline(label='idle'){
+  const bar=$('#bar');bar.replaceChildren();
+  const items=['project','frontend','IR','analysis','evidence','report'];
+  items.forEach((step,index)=>{const button=node('div','seg',step);button.style.flex='1 1 0';if(index===items.length-1&&state.lastAction)button.classList.add('st-confirmed');if(label==='running'&&index===3)button.classList.add('st-potential');if(label==='failed'&&index===3)button.classList.add('st-inconclusive');bar.append(button);});
+}
+function renderFiles(){
+  const target=$('#files');target.replaceChildren();
+  if(!state.project){target.append(node('div','empty','Connect to a project through the CLI: avntsd ui <project>'));return;}
+  target.append(node('div','filemeta',`${state.project.sourceFiles} source files${state.project.truncated?' · list truncated':''}`));
+  for(const entry of state.project.files){const button=node('button','f mono',entry.path);button.setAttribute('aria-current',entry.path===state.selectedFile?'true':'false');button.onclick=()=>openFile(entry.path);target.append(button);}
+  if(!state.project.files.length)target.append(node('div','empty','No supported C/C++ source files were found.'));
+}
+function currentFinding(){return state.findings.find(item=>item.id===state.selectedFinding)||null;}
+function relativeFile(path){
+  const candidate=safeText(path).replaceAll('\\','/');
+  if(!candidate)return null;
+  const root=safeText(state.project?.root).replaceAll('\\','/').replace(/\/$/,'');
+  const rooted=root&&candidate.startsWith(root+'/')?candidate.slice(root.length+1):candidate;
+  const exact=state.project?.files?.find(entry=>rooted===entry.path);
+  if(exact)return exact.path;
+  const suffix=state.project?.files?.filter(entry=>rooted===entry.path||rooted.endsWith('/'+entry.path));
+  return suffix?.length===1?suffix[0].path:null;
+}
+function normalizeFinding(raw,index){
+  const loc=raw.location||{};
+  const file=raw.file||loc.file||raw.artifact||'';
+  const line=Number(raw.line||loc.line||loc.startLine||0);
+  const id=safeText(raw.ruleId||raw.id||('finding-'+(index+1)));
+  return {
+    id:id+'#'+(index+1), ruleId:id,
+    status:safeText(raw.status||'INCONCLUSIVE').toUpperCase(),
+    severity:safeText(raw.ruleSeverity||raw.severity||'UNKNOWN').toUpperCase(),
+    confidence:safeText(raw.confidence||''), classification:safeText(raw.classification||''),
+    function:safeText(raw.function||''), file, relativeFile:relativeFile(file), line,
+    column:Number(raw.column||loc.column||0), message:safeText(raw.message||raw.description||'No message supplied by the engine.'),
+    snippet:safeText(raw.sourceLine||raw.snippet||''), path:Array.isArray(raw.path)?raw.path:[],
+    abstractState:raw.abstractState||raw.analysisStats||null, assumptions:raw.assumptions||[],
+    solverStatus:safeText(raw.solverStatus||''), solverTimeMs:raw.solverTimeMs??null,
+    pathsChecked:raw.pathsChecked??null, explorationComplete:raw.explorationComplete??null,
+    counterexampleModel:raw.counterexampleModel||null, smtQuery:raw.smtQuery||null,
+    sourceSha256:raw.sourceSha256||raw.reproducibility?.sourceSha256||'', ruleSha256:raw.ruleSha256||raw.reproducibility?.ruleSha256||'', irSha256:raw.irSha256||raw.reproducibility?.irSha256||'',
+    reproducibility:raw.reproducibility||{}, raw
+  };
+}
+function extractFindings(report){
+  if(!report||typeof report!=='object')return [];
+  const list=Array.isArray(report.findings)?report.findings:[];
+  return list.map(normalizeFinding);
+}
+function renderFindingFilters(){
+  const bar=$('#bar');bar.replaceChildren();
+  const totals=Object.fromEntries(STATUS_ORDER.map(status=>[status,state.findings.filter(item=>item.status===status).length]));
+  for(const status of STATUS_ORDER){const button=node('button','seg st-'+status.toLowerCase());button.append(node('span','',status.toLowerCase()),node('span','mono',totals[status]));button.setAttribute('aria-pressed',state.statusFilter.has(status));button.onclick=()=>{state.statusFilter.has(status)?state.statusFilter.delete(status):state.statusFilter.add(status);renderFindingFilters();renderFindings();};bar.append(button);}
+}
+function renderFindings(){
+  const list=$('#list');list.replaceChildren();
+  const items=state.findings.filter(item=>state.statusFilter.has(item.status));
+  if(!items.length){list.append(node('div','empty',state.findings.length?'No findings match the selected statuses.':'Run a scan or verification to populate findings.'));return;}
+  for(const finding of items){
+    const button=node('button','it');button.setAttribute('aria-current',finding.id===state.selectedFinding?'true':'false');
+    button.append(node('span','tag st-'+finding.status.toLowerCase(),finding.status.toLowerCase()),node('b','',finding.ruleId));
+    button.append(node('span','finding-meta mono',(finding.relativeFile||finding.file||'unknown')+(finding.line?':'+finding.line:'')));
+    button.append(node('span','finding-meta',finding.message));
+    button.onclick=()=>selectFinding(finding.id);list.append(button);
+  }
+}
+function selectFinding(id){state.selectedFinding=id;const finding=currentFinding();if(finding?.relativeFile)openFile(finding.relativeFile,false).catch(error=>log(error.message,'r'));renderFindings();renderDetails();}
+function renderDetails(){
+  const detail=$('#det'),abstract=$('#st');detail.replaceChildren();abstract.replaceChildren();
+  const finding=currentFinding();
+  if(!finding){detail.append(node('div','empty','Select a finding to inspect its engine-provided evidence.'));abstract.append(node('div','empty','No abstract state selected.'));return;}
+  detail.append(node('span','tag st-'+finding.status.toLowerCase(),finding.status));
+  detail.append(node('h3','',finding.ruleId));detail.append(node('div','',finding.message));
+  const metadata=node('ul','ev');
+  [['Function',finding.function],['Severity',finding.severity],['Confidence',finding.confidence],['Location',(finding.relativeFile||finding.file||'unknown')+':'+finding.line+':'+finding.column],['Classification',finding.classification]].forEach(([key,value])=>{const li=node('li');li.append(node('span','no',key),node('span','y',value||'not reported'));metadata.append(li);});detail.append(metadata);
+  if(finding.path.length){detail.append(node('h2','', 'Analysis path'));const path=node('ol','tr2');finding.path.forEach(step=>path.append(node('li','',typeof step==='string'?step:JSON.stringify(step))));detail.append(path);}
+  abstract.append(node('h3','', 'Solver and reproduction evidence'));
+  const evidence={solverStatus:finding.solverStatus||'not reported',solverTimeMs:finding.solverTimeMs,
+    pathsChecked:finding.pathsChecked,explorationComplete:finding.explorationComplete,
+    counterexampleModel:finding.counterexampleModel,smtQuery:finding.smtQuery,
+    abstractState:finding.abstractState,assumptions:finding.assumptions,
+    hashes:{source:finding.sourceSha256||null,rule:finding.ruleSha256||null,ir:finding.irSha256||null},
+    reproducibility:finding.reproducibility};
+  abstract.append(node('pre','',JSON.stringify(evidence,null,2)));
+  const actions=$('#acts');actions.replaceChildren();
+  [['Copy finding JSON',()=>copyText(JSON.stringify(finding.raw,null,2))],['Copy source location',()=>copyText(`${finding.file}:${finding.line}:${finding.column}`)],['Export SARIF',()=>exportSarif()]].forEach(([label,fn])=>{const button=node('button','btn',label);button.onclick=fn;actions.append(button);});
+  $('#tb').textContent='';const table=node('table','mono');
+  [['Engine status',finding.status],['Rule',finding.ruleId],['Source hash',finding.sourceSha256||'not supplied'],['Exit code',state.reports[state.lastAction]?.exitCode??'not run']].forEach(([k,v])=>{const tr=node('tr');tr.append(node('td','',k),node('td','',v));table.append(tr);});$('#tb').append(table);
+}
+async function copyText(text){try{await navigator.clipboard.writeText(text);log('copied to clipboard','ok');}catch{log('clipboard permission unavailable; select the rendered text and copy manually','a');}}
+async function openFile(path,rerender=true){
+  const data=await API.get('/api/file?path='+encodeURIComponent(path));state.selectedFile=data.path;state.sourceText=data.content;
+  if(rerender){renderFiles();renderSource();}
+  else{renderFiles();if(state.activeTab==='src')renderSource();}
+  $('#path').textContent=data.path;return data;
+}
+function renderSource(){
+  const view=$('#view');view.replaceChildren();
+  if(!state.selectedFile){view.append(node('div','empty','Select a source file from the project tree.'));return;}
+  const text=state.sourceText.split(/\r?\n/);const finding=currentFinding();
+  text.forEach((line,index)=>{const row=node('div','source-line'+(finding&&finding.relativeFile===state.selectedFile&&finding.line===index+1?' hit':''));row.append(node('span','number',index+1),node('pre','',line));view.append(row);});
+}
+function renderCallGraph(){
+  const view=$('#view');view.replaceChildren();
+  const report=state.reports.interprocedural?.report;const graph=report?.projectCallGraph;
+  if(!graph){view.append(node('div','empty','Run the Interprocedural action to retrieve the project call graph.'));return;}
+  const edges=graph.edges||{};const ids=Object.keys(edges).slice(0,80);if(!ids.length){view.append(node('div','empty','No function nodes were emitted by the frontend.'));return;}
+  const width=900,rowHeight=70,height=Math.max(180,Math.ceil(ids.length/3)*rowHeight);const NS='http://www.w3.org/2000/svg';const svg=document.createElementNS(NS,'svg');svg.setAttribute('viewBox',`0 0 ${width} ${height}`);svg.setAttribute('width','100%');svg.style.minWidth='650px';
+  const positions=new Map();ids.forEach((id,index)=>positions.set(id,{x:150+(index%3)*300,y:48+Math.floor(index/3)*rowHeight}));
+  ids.forEach(source=>{for(const target of (edges[source]||[])){if(!positions.has(target))continue;const a=positions.get(source),b=positions.get(target);const line=document.createElementNS(NS,'line');line.setAttribute('x1',a.x);line.setAttribute('y1',a.y+15);line.setAttribute('x2',b.x);line.setAttribute('y2',b.y-15);line.setAttribute('stroke','var(--rule)');line.setAttribute('stroke-width','1.5');svg.append(line);}});
+  ids.forEach(id=>{const pos=positions.get(id);const group=document.createElementNS(NS,'g');group.setAttribute('tabindex','0');group.setAttribute('role','button');group.setAttribute('aria-label','Open source for '+id);group.style.cursor='pointer';const rect=document.createElementNS(NS,'rect');rect.setAttribute('x',pos.x-128);rect.setAttribute('y',pos.y-18);rect.setAttribute('width','256');rect.setAttribute('height','36');rect.setAttribute('rx','6');rect.setAttribute('fill','var(--pane)');rect.setAttribute('stroke','var(--ac)');const text=document.createElementNS(NS,'text');text.setAttribute('x',pos.x);text.setAttribute('y',pos.y+4);text.setAttribute('text-anchor','middle');const parts=id.split('::');text.textContent=parts[parts.length-1].slice(0,32);group.append(rect,text);const activate=()=>{const file=relativeFile(parts[0]);if(!file){log('source path is not uniquely present in the selected project: '+parts[0],'a');return;}openFile(file).then(()=>selectTab('src')).catch(error=>log(error.message,'r'));};group.addEventListener('click',activate);group.addEventListener('keydown',event=>{if(event.key==='Enter'||event.key===' '){event.preventDefault();activate();}});svg.append(group);});
+  view.append(svg,node('div','muted',`${graph.translationUnits||0} translation unit(s) · ${ids.length} displayed function(s) · direct call edges only`));
+  const problems=[['Unresolved',graph.unresolved],['Ambiguous',graph.ambiguous]];problems.forEach(([title,values])=>{const section=node('section','panel');section.append(node('h3','',title));const entries=Object.entries(values||{}).filter(([,list])=>Array.isArray(list)&&list.length);if(!entries.length)section.append(node('div','muted','None reported.'));else entries.forEach(([fn,list])=>section.append(node('div','kv',fn+' · '+list.join('; '))));view.append(section);});
+}
+function renderSemantic(){
+  const view=$('#view');view.replaceChildren();const report=state.reports.semantic?.report;
+  if(!report){view.append(node('div','empty','Run the Semantic action to inspect the normalized source model.'));return;}
+  const root=node('div','panel');
+  root.append(node('h3','',`Semantic report · ${report.schema||'schema not reported'}`));
+  root.append(node('div','muted',`Modules: ${(report.modules||[]).length} · Diagnostics: ${(report.diagnostics||[]).length}`));
+  for(const module of (report.modules||[])){const functions=module.functions||[];root.append(node('div','kv',`${module.name||module.source||'module'} · ${functions.length} function(s)`));for(const fn of functions){const candidates=fn.loopInvariantCandidates||[];if(candidates.length){root.append(node('h3','',fn.name||'function'));candidates.forEach(candidate=>root.append(node('div','kv',JSON.stringify(candidate))));}}}
+  const diagnosticList=report.diagnostics||[];if(diagnosticList.length){root.append(node('h3','','Frontend diagnostics'));diagnosticList.forEach(item=>root.append(node('div','kv',`${item.code||'diagnostic'} · ${item.message||JSON.stringify(item)}`)));}
+  view.append(root);
+}
+function renderCapabilities(){
+  const view=$('#view');view.replaceChildren();const report=state.capabilities;
+  if(!report){view.append(node('div','empty','Capability matrix is not loaded.'));return;}
+  const root=node('div','panel');root.append(node('h3','',`Capability matrix · ${report.version||'unknown version'}`));
+  const capabilities=report.capabilities||{};
+  Object.entries(capabilities).forEach(([name,description])=>{const row=node('div','kv');row.append(node('b','',name),node('span','',description));root.append(row);});view.append(root);
+}
+
+function renderMathematics(){
+  const view=$('#view');view.replaceChildren();const root=node('div','panel');
+  root.append(node('h3','','Mathematical foundations · avntSD 3.0.0'));
+  root.append(node('div','muted','The equations below describe implemented abstractions only. They are not a claim of complete C/C++ or whole-program memory semantics.'));
+  const sections=[
+    ['Abstract interpretation','For abstract domain D♯, ⊑ is the information order, ⊔ is join, and γ maps abstract states to represented concrete states. A result is authoritative only for the transfer functions and source constructs admitted by the frontend.','docs/specification/SEMANTIC_MATHEMATICS.md'],
+    ['Cross-TU build compatibility','B(u) = (language, standard, ABI, compile fingerprint, compiler, compiler version). Summary composition is admitted only when both build identities are complete and compatible.','docs/specification/CROSS_TU_MEMORY_SSA.md'],
+    ['Pointer alias abstraction','Pt♯ : V → P(L × Path) ∪ {⊤ptr}. ⊤ptr means an unknown target set, not an empty target set; unsupported mappings invalidate precision.','docs/specification/ALIAS_ANALYSIS.md'],
+    ['Memory SSA joins','A represented memory join uses μφ(ℓ) = φ(μ₁(ℓ), …, μₙ(ℓ)) only for admitted memory locations and CFG predecessors. This is not global-memory SSA.','docs/specification/CROSS_TU_MEMORY_SSA.md'],
+    ['Project summaries','Summary effects are composed only for unique canonical direct-call targets with compatible build provenance; incomplete effects trigger conservative invalidation.','docs/specification/CROSS_TU_MEMORY_SSA.md'],
+    ['Symbolic verification','A solver result is bounded by the encoded path condition, supported IR semantics, solver status, and exploration limits. Unsupported paths remain inconclusive.','docs/specification/SYMBOLIC_VERIFICATION.md']
+  ];
+  sections.forEach(([title,formula,path])=>{const section=node('section','panel');section.append(node('h3','',title));const pre=node('pre','mono',formula);pre.style.whiteSpace='pre-wrap';pre.style.overflowWrap='anywhere';section.append(pre,node('div','muted',path));root.append(section);});
+  root.append(node('div','muted','Canonical index: docs/specification/MATHEMATICAL_FOUNDATIONS.md · Formal notation and assumptions are maintained in the linked specifications.'));view.append(root);
+}
+
+function renderCatalog(){
+  const view=$('#view');view.replaceChildren();const data=state.catalog;
+  if(!data){view.append(node('div','empty','Product registry is unavailable.'));return;}
+  const root=node('div','panel');const integrity=data.integrity||{};
+  root.append(node('h3','',`Product registry · ${integrity.status||'unknown'}`));
+  root.append(node('div','kv',`Manifests ${integrity.manifestCount||0} · Contracts ${integrity.contractCount||0} · Tracked files ${integrity.trackedFiles||0}`));
+  const corpora=data.corpora||{};const cve=corpora.realWorldCandidates||{};const synthetic=corpora.internalSynthetic||{};
+  root.append(node('h3','','Corpus intake'));root.append(node('div','kv',`CVE records ${cve.records||0} · fixing pins ${cve.fixedRevisionPins||0} · vulnerable pins ${cve.vulnerableRevisionPins||0} · fixtures ${cve.fixtures||0} · independent reviews ${cve.independentReviews||0} · benchmark eligible ${cve.eligibleCases||0}`));
+  root.append(node('div','kv',`Synthetic cases ${synthetic.cases||0} · fixtures present ${synthetic.fixturesPresent||0} · independent ${!!synthetic.independent}`));
+  root.append(node('h3','','Modules and contracts'));
+  for(const module of (data.modules||[])){const row=node('div','kv',`${module.id} · ${module.directory} · ${module.kind} · ${module.contracts} contract(s)`);root.append(row);}
+  root.append(node('h3','','Benchmark and SBOM'));
+  root.append(node('div','kv',`Baseline ${data.benchmark?.name||'unavailable'} · ${data.benchmark?.caseCount||0} cases · SBOM ${data.sbom?.format||'unavailable'} ${data.sbom?.specVersion||''} · ${data.sbom?.components||0} components`));
+  const errors=integrity.errors||[];if(errors.length){root.append(node('h3','','Registry integrity errors'));errors.forEach(error=>root.append(node('div','kv',error)));}
+  view.append(root);
+}
+function selectTab(tab){state.activeTab=tab;['src','cg','inv','cap','cat','math'].forEach(name=>$('#t-'+name).setAttribute('aria-selected',String(tab===name)));if(tab==='src')renderSource();else if(tab==='cg')renderCallGraph();else if(tab==='inv')renderSemantic();else if(tab==='cat')renderCatalog();else if(tab==='math')renderMathematics();else renderCapabilities();}
+async function runAction(action,options={}){
+  if(state.busy)return;setBusy(true);renderPipeline('running');log(`${action}: invoking local avntSD CLI`,'a');
+  try{
+    const result=await API.post('/api/run',{action,format:options.format||'json',timeoutMs:options.timeoutMs||10000,strict:!!options.strict});
+    state.reports[action]=result;state.lastAction=action;
+    if(action==='scan'||action==='verify'){
+      state.findings=extractFindings(result.report);state.selectedFinding=state.findings[0]?.id||null;
+      if(state.findings[0]?.relativeFile){try{await openFile(state.findings[0].relativeFile,false);}catch{}}
+      renderFindingFilters();renderFindings();renderDetails();
+    }
+    if(action==='interprocedural'&&state.activeTab==='cg')renderCallGraph();
+    if(action==='semantic'&&state.activeTab==='inv')renderSemantic();
+    renderPipeline(result.exitCode>=2?'failed':'complete');
+    log(`${action}: exit ${result.exitCode} · ${result.durationMs} ms` ,result.exitCode>=2?'r':result.exitCode===1?'a':'ok');
+    if(result.stderr)log(result.stderr,'a');
+    if(result.format==='json'&&result.report){const summary=result.report.summary||{};if(Object.keys(summary).length)log('summary '+JSON.stringify(summary),'b');}
+    if(!result.stdout&&!result.report)log('The CLI returned no report text. See diagnostics above.','a');
+    if(['inspect','dataflow','interprocedural','semantic'].includes(action)){const box=$('#view');if(action==='interprocedural'){selectTab('cg');}else if(action==='semantic'){selectTab('inv');}else showRawReport(action,result);}
+  }catch(error){renderPipeline('failed');log(`${action}: ${error.message}`,'r');}
+  finally{setBusy(false);renderHeader();}
+}
+function showRawReport(action,result){const view=$('#view');view.replaceChildren();const root=node('div','panel');root.append(node('h3','',`${action} report`));root.append(node('pre','',result.stdout||JSON.stringify(result.report,null,2)));view.append(root);}
+async function exportSarif(){
+  if(state.busy)return;setBusy(true);
+  try{const result=await API.post('/api/run',{action:'scan',format:'sarif'});if(!result.stdout)throw new Error(result.stderr||'CLI produced no SARIF output');const blob=new Blob([result.stdout],{type:'application/sarif+json'});const link=document.createElement('a');link.href=URL.createObjectURL(blob);link.download='avntsd-scan.sarif';link.click();URL.revokeObjectURL(link.href);log('SARIF report exported from the CLI result','ok');}catch(error){log('SARIF export failed: '+error.message,'r');}finally{setBusy(false);renderHeader();}}
+async function refresh(){
+  try{state.health=await API.get('/api/health');state.project=await API.get('/api/project');state.capabilities=(await API.get('/api/capabilities')).report;try{state.catalog=await API.get('/api/catalog');}catch(error){state.catalog=null;log('product catalog unavailable: '+error.message,'a');}renderHeader();renderFiles();renderFindingFilters();renderFindings();renderDetails();if(state.activeTab==='src')renderSource();else if(state.activeTab==='cg')renderCallGraph();else if(state.activeTab==='inv')renderSemantic();else if(state.activeTab==='cat')renderCatalog();else if(state.activeTab==='math')renderMathematics();else renderCapabilities();renderPipeline();log(`connected to avntSD ${state.health.version}`,'ok');}
+  catch(error){state.health=null;renderHeader();renderFiles();log('Local CLI bridge unavailable: '+error.message,'r');}
+}
+async function openCommand(path){if(!path){log('usage: open <project-relative-source-path>','a');return;}try{await openFile(path);selectTab('src');log('opened '+path,'ok');}catch(error){log('open failed: '+error.message,'r');}}
+async function runTerminal(line){const raw=line.trim();if(!raw)return;log('avntsd › '+raw,'b');const [command,...args]=raw.split(/\s+/);
+  switch(command){
+    case 'help':log('Commands: status, version, doctor, capabilities, catalog, files, open <path>, scan, verify, semantic, inspect, dataflow, interprocedural, mathematics, clear','g');break;
+    case 'clear':clearLog();break;
+    case 'status':if(state.health)log(JSON.stringify(state.health,null,2),'g');else log('not connected','r');break;
+    case 'version':log('avntSD '+(state.health?.version||'unknown'),'g');break;
+    case 'mathematics':selectTab('math');log('Opened the mathematical model index.','g');break;
+    case 'doctor':try{state.doctor=await API.get('/api/doctor');showRawReport('doctor',state.doctor);log(state.doctor.stdout||'doctor completed','g');}catch(error){log(error.message,'r');}break;
+    case 'capabilities':selectTab('cap');break;
+    case 'catalog':selectTab('cat');if(state.catalog)log(JSON.stringify(state.catalog.integrity),'g');break;
+    case 'files':(state.project?.files||[]).forEach(file=>log(file.path,'g'));break;
+    case 'open':await openCommand(args.join(' '));break;
+    case 'scan':case 'verify':case 'semantic':case 'inspect':case 'dataflow':case 'interprocedural':await runAction(command);break;
+    default:log('command not in the UI allowlist; type help','r');
+  }
+}
+function setup(){
+  [['src','Source'],['cg','Call graph'],['inv','Semantic model'],['cap','Capabilities'],['cat','Registry'],['math','Mathematical model']].forEach(([tab])=>$('#t-'+tab).onclick=()=>selectTab(tab));
+  const actions=$('#feat');actions.replaceChildren();
+  [['Semantic','semantic'],['IR inspect','inspect'],['Dataflow','dataflow'],['Interprocedural','interprocedural']].forEach(([label,action])=>{const button=node('button','btn',label);button.dataset.action=action;button.onclick=()=>runAction(action);actions.append(button);});
+  $('#cmd').addEventListener('keydown',event=>{if(event.key==='Enter'){const value=$('#cmd').value;$('#cmd').value='';runTerminal(value);}});
+  document.addEventListener('keydown',event=>{if(event.target===$('#cmd')||/INPUT|TEXTAREA/.test(event.target.tagName))return;if(event.key==='/'||event.key==='`'){event.preventDefault();$('#cmd').focus();}});
+  $('#clk').textContent='--:--:--';selectTab('src');refresh();
+  setInterval(()=>{$('#clk').textContent=new Date().toLocaleTimeString([], {hour:'2-digit',minute:'2-digit',second:'2-digit'});},1000);
+}
+setup();
+</script>
+</body>
+</html>

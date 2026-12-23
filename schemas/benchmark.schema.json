@@ -1,0 +1,16 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://avntsd.invalid/schemas/benchmark.schema.json",
+  "title": "avntSD Curated Benchmark Baseline",
+  "type": "object",
+  "required": ["schema", "name", "description", "project", "rules", "expected"],
+  "properties": {
+    "schema": {"const": "avntsd-benchmark/1"},
+    "name": {"type": "string"},
+    "description": {"type": "string"},
+    "project": {"type": "string"},
+    "rules": {"type": "string"},
+    "expected": {"type": "object", "minProperties": 1, "additionalProperties": {"enum": ["VERIFIED", "VIOLATION", "POTENTIAL", "INCONCLUSIVE"]}}
+  },
+  "additionalProperties": true
+}

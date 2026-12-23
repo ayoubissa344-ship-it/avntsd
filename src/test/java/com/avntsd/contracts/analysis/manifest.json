@@ -1,0 +1,31 @@
+{
+  "schema": "avntsd-directory-manifest/1",
+  "id": "avntsd.src.test.java.com.avntsd.contracts.analysis",
+  "directory": "src/test/java/com/avntsd/contracts/analysis",
+  "kind": "analysis-contracts",
+  "ownership": "avntSD-maintained",
+  "inventory": {
+    "files": [
+      "AbstractInterpretationMemoryContract.java",
+      "ClangTypedConversionContract.java",
+      "ConcurrencyModelContract.java",
+      "ControlEffectsContract.java",
+      "CppIntegerConversionMatrixContract.java",
+      "FunctionSymbolResolutionContract.java",
+      "InterproceduralMemoryEffectsContract.java",
+      "InterproceduralMemoryTransferContract.java",
+      "LoopInvariantInferenceContract.java",
+      "ProjectSummaryContract.java"
+    ],
+    "directories": []
+  },
+  "contracts": [],
+  "documentation": [],
+  "cli_commands": [],
+  "dependencies": [],
+  "change_policy": {
+    "update_manifest_with_structure_changes": true,
+    "unlisted_files_allowed": false,
+    "unlisted_directories_allowed": false
+  }
+}

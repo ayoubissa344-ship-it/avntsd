@@ -1,0 +1,25 @@
+{
+  "schema": "avntsd-directory-manifest/1",
+  "id": "avntsd.src.main.java.com.avntsd.util",
+  "directory": "src/main/java/com/avntsd/util",
+  "kind": "utilities",
+  "ownership": "avntSD-maintained",
+  "inventory": {
+    "files": [
+      "Hashing.java",
+      "NativeSha256.java",
+      "ProductInfo.java",
+      "TextFiles.java"
+    ],
+    "directories": []
+  },
+  "contracts": [],
+  "documentation": [],
+  "cli_commands": [],
+  "dependencies": [],
+  "change_policy": {
+    "update_manifest_with_structure_changes": true,
+    "unlisted_files_allowed": false,
+    "unlisted_directories_allowed": false
+  }
+}

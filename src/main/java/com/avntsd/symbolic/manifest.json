@@ -1,0 +1,27 @@
+{
+  "schema": "avntsd-directory-manifest/1",
+  "id": "avntsd.src.main.java.com.avntsd.symbolic",
+  "directory": "src/main/java/com/avntsd/symbolic",
+  "kind": "symbolic-verification",
+  "ownership": "avntSD-maintained",
+  "inventory": {
+    "files": [
+      "SymbolicVerifier.java"
+    ],
+    "directories": []
+  },
+  "contracts": [
+    "analysis.smt-encoding-contract",
+    "analysis.counterexample-contract"
+  ],
+  "documentation": [
+    "docs/specification/SYMBOLIC_VERIFICATION.md"
+  ],
+  "cli_commands": [],
+  "dependencies": [],
+  "change_policy": {
+    "update_manifest_with_structure_changes": true,
+    "unlisted_files_allowed": false,
+    "unlisted_directories_allowed": false
+  }
+}

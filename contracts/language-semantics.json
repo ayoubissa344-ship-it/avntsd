@@ -1,0 +1,618 @@
+{
+  "schema": "avntsd-language-semantics-registry/1",
+  "description": "Canonical feature and AST-lowering registry for source-language coverage. Clang parsing, AVIR lowering, and analyzer semantics are separate states.",
+  "frontend_profiles": [
+    {
+      "id": "C17",
+      "language": "C",
+      "standard": "C17",
+      "frontend": "ENABLED",
+      "analysis": "PARTIAL"
+    },
+    {
+      "id": "C23",
+      "language": "C",
+      "standard": "C23",
+      "frontend": "NOT_ENABLED",
+      "analysis": "NOT_ENABLED"
+    },
+    {
+      "id": "CPP17",
+      "language": "C++",
+      "standard": "C++17",
+      "frontend": "ENABLED",
+      "analysis": "PARTIAL"
+    },
+    {
+      "id": "CPP20",
+      "language": "C++",
+      "standard": "C++20",
+      "frontend": "NOT_ENABLED",
+      "analysis": "NOT_ENABLED"
+    },
+    {
+      "id": "CPP23",
+      "language": "C++",
+      "standard": "C++23",
+      "frontend": "NOT_ENABLED",
+      "analysis": "NOT_ENABLED"
+    }
+  ],
+  "feature_statuses": [
+    "PARTIAL",
+    "CLANG_PARSE",
+    "FRONTEND_GATED",
+    "NOT_LOWERED",
+    "NOT_ENABLED"
+  ],
+  "analysis_statuses": [
+    "PARTIAL",
+    "NOT_INTEGRATED",
+    "NOT_ENABLED"
+  ],
+  "features": [
+    {
+      "id": "LANG-TU-001",
+      "name": "Translation-unit parsing",
+      "family": "CORE",
+      "clang_ast_kinds": [
+        "TranslationUnitDecl"
+      ],
+      "lowering_status": "CLANG_PARSE",
+      "analysis_status": "PARTIAL",
+      "tests": [
+        "scripts/smoke-c-frontend.sh"
+      ],
+      "notes": "Clang parses selected C17/C++17 input; AST lowering remains subset-bounded."
+    },
+    {
+      "id": "LANG-PP-001",
+      "name": "Preprocessor and macro-expanded AST",
+      "family": "CORE",
+      "clang_ast_kinds": [
+        "PreprocessingRecord"
+      ],
+      "lowering_status": "CLANG_PARSE",
+      "analysis_status": "PARTIAL",
+      "tests": [
+        "scripts/smoke-compilation-database.sh"
+      ],
+      "notes": "Analysis sees Clang’s post-preprocessing AST; macro spelling provenance is not fully retained."
+    },
+    {
+      "id": "LANG-DECL-001",
+      "name": "Function declarations and definitions",
+      "family": "CORE",
+      "clang_ast_kinds": [
+        "FunctionDecl"
+      ],
+      "lowering_status": "PARTIAL",
+      "analysis_status": "PARTIAL",
+      "tests": [
+        "scripts/smoke-c-frontend.sh"
+      ],
+      "notes": "Free-function definitions with supported parameter and return types."
+    },
+    {
+      "id": "LANG-DECL-002",
+      "name": "Local scalar declarations",
+      "family": "CORE",
+      "clang_ast_kinds": [
+        "VarDecl"
+      ],
+      "lowering_status": "PARTIAL",
+      "analysis_status": "PARTIAL",
+      "tests": [
+        "scripts/smoke-c-frontend.sh"
+      ],
+      "notes": "Supported integral local declarations; initializer coverage is expression-specific."
+    },
+    {
+      "id": "LANG-DECL-003",
+      "name": "Static and external object declarations",
+      "family": "CORE",
+      "clang_ast_kinds": [
+        "VarDecl"
+      ],
+      "lowering_status": "NOT_LOWERED",
+      "analysis_status": "NOT_INTEGRATED",
+      "tests": [],
+      "notes": "No source-derived global object identity or external global effects."
+    },
+    {
+      "id": "LANG-EXPR-001",
+      "name": "Integer literals and identifiers",
+      "family": "CORE",
+      "clang_ast_kinds": [
+        "IntegerLiteral"
+      ],
+      "lowering_status": "PARTIAL",
+      "analysis_status": "PARTIAL",
+      "tests": [
+        "scripts/smoke-cpp-integral-conversions.sh"
+      ],
+      "notes": "Literal typing is restricted; unsupported literal forms fail closed."
+    },
+    {
+      "id": "LANG-EXPR-002",
+      "name": "Unary and arithmetic expressions",
+      "family": "CORE",
+      "clang_ast_kinds": [
+        "BinaryOperator"
+      ],
+      "lowering_status": "PARTIAL",
+      "analysis_status": "PARTIAL",
+      "tests": [
+        "scripts/smoke-cpp-integral-conversions.sh"
+      ],
+      "notes": "Only documented integral operators are represented."
+    },
+    {
+      "id": "LANG-EXPR-003",
+      "name": "Comparisons and logical expressions",
+      "family": "CORE",
+      "clang_ast_kinds": [
+        "BinaryOperator"
+      ],
+      "lowering_status": "PARTIAL",
+      "analysis_status": "PARTIAL",
+      "tests": [
+        "scripts/smoke-semantic-core.sh"
+      ],
+      "notes": "Supported comparisons and Boolean composition."
+    },
+    {
+      "id": "LANG-EXPR-004",
+      "name": "Conditional operator",
+      "family": "CORE",
+      "clang_ast_kinds": [
+        "ConditionalOperator"
+      ],
+      "lowering_status": "NOT_LOWERED",
+      "analysis_status": "NOT_INTEGRATED",
+      "tests": [],
+      "notes": "Ternary expression is not yet lowered into AVIR."
+    },
+    {
+      "id": "LANG-EXPR-005",
+      "name": "Shift and bitwise operators",
+      "family": "CORE",
+      "clang_ast_kinds": [
+        "BinaryOperator"
+      ],
+      "lowering_status": "NOT_LOWERED",
+      "analysis_status": "NOT_INTEGRATED",
+      "tests": [],
+      "notes": "Shift counts, promotions and bitwise semantics are not yet fully represented."
+    },
+    {
+      "id": "LANG-EXPR-006",
+      "name": "Division and remainder",
+      "family": "CORE",
+      "clang_ast_kinds": [
+        "BinaryOperator"
+      ],
+      "lowering_status": "NOT_LOWERED",
+      "analysis_status": "NOT_INTEGRATED",
+      "tests": [],
+      "notes": "Zero-divisor and signed division edge semantics are not yet lowered."
+    },
+    {
+      "id": "LANG-INT-001",
+      "name": "Integral promotions and conversions",
+      "family": "INTEGER",
+      "clang_ast_kinds": [
+        "ImplicitCastExpr"
+      ],
+      "lowering_status": "PARTIAL",
+      "analysis_status": "PARTIAL",
+      "tests": [
+        "scripts/smoke-cpp-integral-conversions.sh"
+      ],
+      "notes": "LP64 typed subset; not a complete implementation-defined conversion model."
+    },
+    {
+      "id": "LANG-INT-002",
+      "name": "Signed overflow and unsigned modular arithmetic",
+      "family": "INTEGER",
+      "clang_ast_kinds": [
+        "BinaryOperator"
+      ],
+      "lowering_status": "PARTIAL",
+      "analysis_status": "PARTIAL",
+      "tests": [
+        "scripts/smoke-cpp-integral-conversions.sh"
+      ],
+      "notes": "Typed bit-vector subset only; interval domain uses mathematical integers."
+    },
+    {
+      "id": "LANG-INT-003",
+      "name": "Enums and scoped enums",
+      "family": "INTEGER",
+      "clang_ast_kinds": [
+        "EnumDecl"
+      ],
+      "lowering_status": "NOT_LOWERED",
+      "analysis_status": "NOT_INTEGRATED",
+      "tests": [],
+      "notes": "Enum promotion and underlying-type semantics are not represented."
+    },
+    {
+      "id": "LANG-MEM-001",
+      "name": "Local address-of and pointer copies",
+      "family": "MEMORY",
+      "clang_ast_kinds": [
+        "UnaryOperator"
+      ],
+      "lowering_status": "PARTIAL",
+      "analysis_status": "PARTIAL",
+      "tests": [
+        "scripts/smoke-cpp-memory.sh"
+      ],
+      "notes": "Named local origins and supported pointer copies."
+    },
+    {
+      "id": "LANG-MEM-002",
+      "name": "Pointer dereference loads and stores",
+      "family": "MEMORY",
+      "clang_ast_kinds": [
+        "UnaryOperator"
+      ],
+      "lowering_status": "PARTIAL",
+      "analysis_status": "PARTIAL",
+      "tests": [
+        "scripts/smoke-cpp-memory.sh",
+        "scripts/smoke-interprocedural-memory-transfer.sh"
+      ],
+      "notes": "Restricted local pointer operations plus abstract-heap transfer."
+    },
+    {
+      "id": "LANG-MEM-003",
+      "name": "Pointer arithmetic and provenance",
+      "family": "MEMORY",
+      "clang_ast_kinds": [
+        "BinaryOperator"
+      ],
+      "lowering_status": "NOT_LOWERED",
+      "analysis_status": "NOT_INTEGRATED",
+      "tests": [],
+      "notes": "General pointer arithmetic/provenance is not supported."
+    },
+    {
+      "id": "LANG-MEM-004",
+      "name": "Built-in arrays and constant indices",
+      "family": "MEMORY",
+      "clang_ast_kinds": [
+        "ArraySubscriptExpr"
+      ],
+      "lowering_status": "PARTIAL",
+      "analysis_status": "PARTIAL",
+      "tests": [
+        "scripts/smoke-cpp-memory.sh"
+      ],
+      "notes": "Constant-index precision; wildcard aliasing for symbolic indices."
+    },
+    {
+      "id": "LANG-MEM-005",
+      "name": "Struct and union fields",
+      "family": "MEMORY",
+      "clang_ast_kinds": [
+        "MemberExpr"
+      ],
+      "lowering_status": "PARTIAL",
+      "analysis_status": "PARTIAL",
+      "tests": [
+        "scripts/smoke-cpp-memory.sh"
+      ],
+      "notes": "Direct supported member accesses; union overlap is conservative."
+    },
+    {
+      "id": "LANG-MEM-006",
+      "name": "Bit-fields and flexible array members",
+      "family": "MEMORY",
+      "clang_ast_kinds": [
+        "FieldDecl"
+      ],
+      "lowering_status": "NOT_LOWERED",
+      "analysis_status": "NOT_INTEGRATED",
+      "tests": [],
+      "notes": "Layout-sensitive and flexible-member behavior is not represented."
+    },
+    {
+      "id": "LANG-MEM-007",
+      "name": "Heap allocation and deallocation",
+      "family": "MEMORY",
+      "clang_ast_kinds": [
+        "CXXNewExpr"
+      ],
+      "lowering_status": "PARTIAL",
+      "analysis_status": "PARTIAL",
+      "tests": [
+        "scripts/smoke-symbolic-heap.sh",
+        "scripts/smoke-abstract-memory-analysis.sh"
+      ],
+      "notes": "Supported trivial allocation subset; custom allocators and full object lifetime remain excluded."
+    },
+    {
+      "id": "LANG-MEM-008",
+      "name": "Cross-TU pointer-parameter effects",
+      "family": "MEMORY",
+      "clang_ast_kinds": [
+        "CallExpr"
+      ],
+      "lowering_status": "PARTIAL",
+      "analysis_status": "PARTIAL",
+      "tests": [
+        "scripts/smoke-cross-tu-memory-ssa.sh"
+      ],
+      "notes": "Canonical external direct calls, exact build identity, supported pointer paths and constant writes."
+    },
+    {
+      "id": "LANG-MEM-009",
+      "name": "Cross-TU global memory effects",
+      "family": "MEMORY",
+      "clang_ast_kinds": [
+        "DeclRefExpr"
+      ],
+      "lowering_status": "NOT_LOWERED",
+      "analysis_status": "NOT_INTEGRATED",
+      "tests": [],
+      "notes": "Global read/write memory identity and global alias sets are not yet integrated."
+    },
+    {
+      "id": "LANG-CTRL-001",
+      "name": "If/else control-flow",
+      "family": "CONTROL",
+      "clang_ast_kinds": [
+        "IfStmt"
+      ],
+      "lowering_status": "PARTIAL",
+      "analysis_status": "PARTIAL",
+      "tests": [
+        "scripts/smoke-c-frontend.sh"
+      ],
+      "notes": "Supported structured branches and CFG joins."
+    },
+    {
+      "id": "LANG-CTRL-002",
+      "name": "While and canonical for loops",
+      "family": "CONTROL",
+      "clang_ast_kinds": [
+        "WhileStmt"
+      ],
+      "lowering_status": "PARTIAL",
+      "analysis_status": "PARTIAL",
+      "tests": [
+        "scripts/smoke-loop-frontend.sh",
+        "scripts/smoke-loop-proofs.sh"
+      ],
+      "notes": "CFG and interval fixpoint support; symbolic loop proof remains bounded."
+    },
+    {
+      "id": "LANG-CTRL-003",
+      "name": "Switch, goto, break and continue",
+      "family": "CONTROL",
+      "clang_ast_kinds": [
+        "SwitchStmt"
+      ],
+      "lowering_status": "NOT_LOWERED",
+      "analysis_status": "NOT_INTEGRATED",
+      "tests": [],
+      "notes": "Not lowered into AVIR control-flow edges."
+    },
+    {
+      "id": "LANG-CALL-001",
+      "name": "Direct function calls",
+      "family": "CALLS",
+      "clang_ast_kinds": [
+        "CallExpr"
+      ],
+      "lowering_status": "PARTIAL",
+      "analysis_status": "PARTIAL",
+      "tests": [
+        "scripts/smoke-project-call-graph.sh",
+        "scripts/smoke-cross-tu-memory-ssa.sh"
+      ],
+      "notes": "Direct canonical symbol calls; unknown external calls invalidate heap precision."
+    },
+    {
+      "id": "LANG-CALL-002",
+      "name": "Function pointers and indirect calls",
+      "family": "CALLS",
+      "clang_ast_kinds": [
+        "IndirectCallExpr"
+      ],
+      "lowering_status": "NOT_LOWERED",
+      "analysis_status": "NOT_INTEGRATED",
+      "tests": [],
+      "notes": "No source-derived points-to call-target resolution."
+    },
+    {
+      "id": "LANG-CPP-001",
+      "name": "References and rvalue references",
+      "family": "CPP",
+      "clang_ast_kinds": [
+        "DeclRefExpr"
+      ],
+      "lowering_status": "NOT_LOWERED",
+      "analysis_status": "NOT_INTEGRATED",
+      "tests": [],
+      "notes": "Reference binding and lifetime extension are not represented."
+    },
+    {
+      "id": "LANG-CPP-002",
+      "name": "Constructors, destructors and temporaries",
+      "family": "CPP",
+      "clang_ast_kinds": [
+        "CXXConstructExpr"
+      ],
+      "lowering_status": "NOT_LOWERED",
+      "analysis_status": "NOT_INTEGRATED",
+      "tests": [],
+      "notes": "Non-trivial object lifetime and destructor side effects are unsupported."
+    },
+    {
+      "id": "LANG-CPP-003",
+      "name": "Templates and specializations",
+      "family": "CPP",
+      "clang_ast_kinds": [
+        "ClassTemplateDecl"
+      ],
+      "lowering_status": "NOT_LOWERED",
+      "analysis_status": "NOT_INTEGRATED",
+      "tests": [],
+      "notes": "Template instantiation and dependent-name semantics are not modeled."
+    },
+    {
+      "id": "LANG-CPP-004",
+      "name": "Lambdas and closures",
+      "family": "CPP",
+      "clang_ast_kinds": [
+        "LambdaExpr"
+      ],
+      "lowering_status": "NOT_LOWERED",
+      "analysis_status": "NOT_INTEGRATED",
+      "tests": [],
+      "notes": "Closure object and capture lifetime semantics are not modeled."
+    },
+    {
+      "id": "LANG-CPP-005",
+      "name": "Virtual dispatch and dynamic types",
+      "family": "CPP",
+      "clang_ast_kinds": [
+        "CXXMethodDecl"
+      ],
+      "lowering_status": "NOT_LOWERED",
+      "analysis_status": "NOT_INTEGRATED",
+      "tests": [],
+      "notes": "No complete source-derived virtual-call target set."
+    },
+    {
+      "id": "LANG-CPP-006",
+      "name": "Exceptions and stack unwinding",
+      "family": "CPP",
+      "clang_ast_kinds": [
+        "CXXTryStmt"
+      ],
+      "lowering_status": "FRONTEND_GATED",
+      "analysis_status": "NOT_INTEGRATED",
+      "tests": [
+        "scripts/smoke-source-feature-gate.sh"
+      ],
+      "notes": "Recognized exception syntax is excluded by a fail-closed gate; no exceptional CFG."
+    },
+    {
+      "id": "LANG-CPP-007",
+      "name": "Coroutines",
+      "family": "CPP",
+      "clang_ast_kinds": [
+        "CoroutineBodyStmt"
+      ],
+      "lowering_status": "FRONTEND_GATED",
+      "analysis_status": "NOT_INTEGRATED",
+      "tests": [
+        "scripts/smoke-source-feature-gate.sh"
+      ],
+      "notes": "Recognized coroutine constructs are excluded; no coroutine state machine semantics."
+    },
+    {
+      "id": "LANG-CPP-008",
+      "name": "C++ modules",
+      "family": "CPP",
+      "clang_ast_kinds": [
+        "ModuleDecl"
+      ],
+      "lowering_status": "NOT_ENABLED",
+      "analysis_status": "NOT_INTEGRATED",
+      "tests": [],
+      "notes": "No module build graph or BMI ingestion."
+    },
+    {
+      "id": "LANG-CPP-009",
+      "name": "Concepts and constraints",
+      "family": "CPP",
+      "clang_ast_kinds": [
+        "ConceptDecl"
+      ],
+      "lowering_status": "CLANG_PARSE",
+      "analysis_status": "NOT_INTEGRATED",
+      "tests": [],
+      "notes": "Compiler parse/type-check does not imply analyzer semantic support."
+    },
+    {
+      "id": "LANG-CPP-010",
+      "name": "Constexpr and consteval evaluation",
+      "family": "CPP",
+      "clang_ast_kinds": [
+        "ConstantExpr"
+      ],
+      "lowering_status": "NOT_LOWERED",
+      "analysis_status": "NOT_INTEGRATED",
+      "tests": [],
+      "notes": "No general compile-time evaluator."
+    },
+    {
+      "id": "LANG-CPP-011",
+      "name": "Range-based for and ranges",
+      "family": "CPP",
+      "clang_ast_kinds": [
+        "CXXForRangeStmt"
+      ],
+      "lowering_status": "NOT_LOWERED",
+      "analysis_status": "NOT_INTEGRATED",
+      "tests": [],
+      "notes": "Not lowered to explicit iterator state transitions."
+    },
+    {
+      "id": "LANG-THREAD-001",
+      "name": "Threads, atomics and synchronization",
+      "family": "CONCURRENCY",
+      "clang_ast_kinds": [
+        "CXXAtomicExpr"
+      ],
+      "lowering_status": "FRONTEND_GATED",
+      "analysis_status": "NOT_INTEGRATED",
+      "tests": [
+        "scripts/smoke-source-feature-gate.sh"
+      ],
+      "notes": "Recognized concurrency constructs are excluded; no source-derived happens-before model."
+    },
+    {
+      "id": "LANG-C-001",
+      "name": "setjmp/longjmp nonlocal control transfer",
+      "family": "C",
+      "clang_ast_kinds": [
+        "CallExpr"
+      ],
+      "lowering_status": "FRONTEND_GATED",
+      "analysis_status": "NOT_INTEGRATED",
+      "tests": [
+        "scripts/smoke-source-feature-gate.sh"
+      ],
+      "notes": "Recognized use is excluded; no nonlocal control-flow semantics."
+    },
+    {
+      "id": "LANG-ATTR-001",
+      "name": "Attributes and compiler extensions",
+      "family": "EXTENSIONS",
+      "clang_ast_kinds": [
+        "Attr"
+      ],
+      "lowering_status": "CLANG_PARSE",
+      "analysis_status": "NOT_INTEGRATED",
+      "tests": [],
+      "notes": "Unknown/target-specific attributes are not interpreted as semantic contracts."
+    }
+  ],
+  "policy": {
+    "parse_is_not_lowering": true,
+    "lowering_is_not_semantics": true,
+    "unsupported_constructs_must_not_be_silently_dropped": true,
+    "cross_translation_unit_merge_requires_complete_build_identity": true,
+    "feature_promotion_requires_tests_and_documented_semantics": true,
+    "current_active_profiles": [
+      "C17",
+      "CPP17"
+    ]
+  }
+}

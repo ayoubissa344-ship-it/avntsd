@@ -1,0 +1,22 @@
+{
+  "schema": "avntsd-directory-manifest/1",
+  "id": "avntsd.examples.symbolic_baseline.rules",
+  "directory": "examples/symbolic-baseline/rules",
+  "kind": "managed-directory",
+  "ownership": "avntSD-maintained",
+  "inventory": {
+    "files": [
+      "sample.rule"
+    ],
+    "directories": []
+  },
+  "contracts": [],
+  "documentation": [],
+  "cli_commands": [],
+  "dependencies": [],
+  "change_policy": {
+    "update_manifest_with_structure_changes": true,
+    "unlisted_files_allowed": false,
+    "unlisted_directories_allowed": false
+  }
+}

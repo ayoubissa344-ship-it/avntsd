@@ -1,0 +1,19 @@
+RULE AcyclicTypedScalarCallIsSubstituted
+FUNCTION: affine_caller
+AT: return
+WHEN: input > -100 && input < 100
+REQUIRE: result == input + 2
+VIOLATION: TypedCallSummaryMismatch
+SEVERITY: HIGH
+CWE: CWE-682
+DESCRIPTION: A supported acyclic scalar callee preserves its parameter and return conversions.
+RECOMMENDATION: Keep same-module typed call summaries consistent with C++ integer conversions.
+
+RULE BranchingTypedCalleeIsNotSummarized
+FUNCTION: branching_caller
+AT: return
+REQUIRE: result >= 0
+VIOLATION: UnsupportedBranchingCall
+SEVERITY: MEDIUM
+DESCRIPTION: A branching callee is outside the typed summary subset and must remain inconclusive.
+RECOMMENDATION: Extend the summary model only when all return paths and conversions are represented.

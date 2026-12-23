@@ -1,0 +1,84 @@
+{
+  "bomFormat": "CycloneDX",
+  "components": [
+    {
+      "bom-ref": "pkg:maven/com.avntsd/avntsd@3.2.3",
+      "description": "Automated Software Verification and Invariant Detection",
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "278edfe8cd96be94478fe4655d95827ef8fb2016cf74d0c6b2f6eb9277fedc51"
+        }
+      ],
+      "name": "avntSD",
+      "type": "application",
+      "version": "3.2.3"
+    },
+    {
+      "bom-ref": "pkg:generic/openjdk@21",
+      "description": "required tool dependency; provisioned by the deployment environment.",
+      "name": "Java",
+      "type": "application",
+      "version": "21+"
+    },
+    {
+      "bom-ref": "pkg:generic/clang",
+      "description": "required tool dependency; provisioned by the deployment environment.",
+      "name": "Clang",
+      "type": "application",
+      "version": "external"
+    },
+    {
+      "bom-ref": "pkg:generic/z3",
+      "description": "optional-for-scan tool dependency; provisioned by the deployment environment.",
+      "name": "Z3",
+      "type": "application",
+      "version": "external"
+    },
+    {
+      "bom-ref": "pkg:generic/python",
+      "description": "required-for-helper tool dependency; provisioned by the deployment environment.",
+      "name": "Python",
+      "type": "application",
+      "version": "3+"
+    },
+    {
+      "bom-ref": "pkg:maven/org.junit.jupiter/junit-jupiter@${junit.version}",
+      "group": "org.junit.jupiter",
+      "name": "junit-jupiter",
+      "scope": "excluded",
+      "type": "library",
+      "version": "${junit.version}"
+    }
+  ],
+  "dependencies": [
+    {
+      "dependsOn": [
+        "pkg:generic/openjdk@21",
+        "pkg:generic/clang",
+        "pkg:generic/z3",
+        "pkg:generic/python",
+        "pkg:maven/org.junit.jupiter/junit-jupiter@${junit.version}"
+      ],
+      "ref": "pkg:maven/com.avntsd/avntsd@3.2.3"
+    }
+  ],
+  "metadata": {
+    "component": {
+      "bom-ref": "pkg:maven/com.avntsd/avntsd@3.2.3",
+      "name": "avntSD",
+      "type": "application",
+      "version": "3.2.3"
+    },
+    "timestamp": "1980-01-01T00:00:00Z",
+    "tools": [
+      {
+        "name": "scripts/sbom.sh",
+        "vendor": "avntSD project",
+        "version": "1"
+      }
+    ]
+  },
+  "specVersion": "1.5",
+  "version": 1
+}

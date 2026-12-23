@@ -1,0 +1,33 @@
+{
+  "schema": "avntsd-directory-manifest/1",
+  "id": "avntsd.contracts",
+  "directory": "contracts",
+  "kind": "managed-directory",
+  "ownership": "avntSD-maintained",
+  "contracts": [
+    "analysis.cross-tu-memory-ssa",
+    "frontend.language-semantics-registry",
+    "repository.git-partial-scan",
+    "security.targeted-task-registry"
+  ],
+  "documentation": [
+    "docs/reference/LANGUAGE_COVERAGE.md",
+    "docs/reference/SECURITY_TASK_PROFILES.md"
+  ],
+  "cli_commands": [],
+  "dependencies": [],
+  "change_policy": {
+    "update_manifest_with_structure_changes": true,
+    "unlisted_files_allowed": false,
+    "unlisted_directories_allowed": false
+  },
+  "inventory": {
+    "files": [
+      "language-semantics.json",
+      "registry.json",
+      "security-task-registry.json",
+      "v8-security-review-profile.json"
+    ],
+    "directories": []
+  }
+}

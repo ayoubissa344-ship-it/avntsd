@@ -1,0 +1,49 @@
+{
+  "schema": "avntsd-directory-manifest/1",
+  "id": "avntsd.src.main.java.com.avntsd.analysis",
+  "directory": "src/main/java/com/avntsd/analysis",
+  "kind": "analysis-subsystem",
+  "ownership": "avntSD-maintained",
+  "inventory": {
+    "files": [
+      "AbsState.java",
+      "Absint.java",
+      "BitVectorVerification.java",
+      "Concrete.java",
+      "ConcurrencyModel.java",
+      "CounterexampleReplay.java",
+      "CrossTuIdentity.java",
+      "CxxControlEffects.java",
+      "DataFlow.java",
+      "FunctionIndex.java",
+      "InterproceduralAnalysis.java",
+      "InterproceduralMemoryEffects.java",
+      "Interval.java",
+      "LoopInvariantInference.java",
+      "LoopInvariantVerifier.java",
+      "PointsToAnalysis.java",
+      "ProjectCallGraph.java",
+      "ProjectFunctionIndex.java",
+      "ProjectMemorySsa.java"
+    ],
+    "directories": []
+  },
+  "contracts": [
+    "analysis.interprocedural-contract",
+    "analysis.project-call-graph"
+  ],
+  "documentation": [
+    "docs/reference/ANALYSIS_DOMAINS.md",
+    "docs/specification/INTERPROCEDURAL_MEMORY_EFFECTS.md",
+    "docs/specification/CROSS_TU_SYMBOL_RESOLUTION.md",
+    "docs/specification/CROSS_TU_IDENTITY.md",
+    "docs/specification/SEMANTIC_MATHEMATICS.md"
+  ],
+  "cli_commands": [],
+  "dependencies": [],
+  "change_policy": {
+    "update_manifest_with_structure_changes": true,
+    "unlisted_files_allowed": false,
+    "unlisted_directories_allowed": false
+  }
+}

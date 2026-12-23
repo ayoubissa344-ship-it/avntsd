@@ -1,0 +1,38 @@
+{
+  "schema": "avntsd-directory-manifest/1",
+  "id": "avntsd.src.main.java.com.avntsd",
+  "directory": "src/main/java/com/avntsd",
+  "kind": "product-namespace",
+  "ownership": "avntSD-maintained",
+  "inventory": {
+    "files": [],
+    "directories": [
+      "analysis",
+      "cli",
+      "diag",
+      "engine",
+      "expr",
+      "integration",
+      "ir",
+      "json",
+      "lang",
+      "registry",
+      "report",
+      "rules",
+      "semantic",
+      "solver",
+      "symbolic",
+      "util",
+      "web"
+    ]
+  },
+  "contracts": [],
+  "documentation": [],
+  "cli_commands": [],
+  "dependencies": [],
+  "change_policy": {
+    "update_manifest_with_structure_changes": true,
+    "unlisted_files_allowed": false,
+    "unlisted_directories_allowed": false
+  }
+}

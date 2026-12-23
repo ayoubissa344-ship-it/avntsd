@@ -1,0 +1,22 @@
+{
+  "schema": "avntsd-directory-manifest/1",
+  "id": "avntsd.src.main.java.com.avntsd.diag",
+  "directory": "src/main/java/com/avntsd/diag",
+  "kind": "diagnostics",
+  "ownership": "avntSD-maintained",
+  "inventory": {
+    "files": [
+      "Diagnostic.java"
+    ],
+    "directories": []
+  },
+  "contracts": [],
+  "documentation": [],
+  "cli_commands": [],
+  "dependencies": [],
+  "change_policy": {
+    "update_manifest_with_structure_changes": true,
+    "unlisted_files_allowed": false,
+    "unlisted_directories_allowed": false
+  }
+}

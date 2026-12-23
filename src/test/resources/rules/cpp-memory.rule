@@ -1,0 +1,79 @@
+RULE NestedMemberRoundTrip
+FUNCTION: nested_member_round_trip
+AT: return
+REQUIRE: result == input
+VIOLATION: NestedMemberRoundTrip
+SEVERITY: HIGH
+RULE ArrayOfRecordsRoundTrip
+FUNCTION: array_of_records_round_trip
+AT: return
+REQUIRE: result == input
+VIOLATION: ArrayOfRecordsRoundTrip
+SEVERITY: HIGH
+RULE FieldRoundTrip
+FUNCTION: field_round_trip
+AT: return
+REQUIRE: result == input
+VIOLATION: FieldRoundTrip
+SEVERITY: HIGH
+RULE ArrayRoundTrip
+FUNCTION: array_round_trip
+AT: return
+REQUIRE: result == input
+VIOLATION: ArrayRoundTrip
+SEVERITY: HIGH
+RULE AllocationRoundTrip
+FUNCTION: allocation_round_trip
+AT: return
+REQUIRE: result == input
+VIOLATION: AllocationRoundTrip
+SEVERITY: HIGH
+RULE UseAfterFree
+FUNCTION: use_after_free
+AT: return
+REQUIRE: result == input
+VIOLATION: UseAfterFree
+SEVERITY: HIGH
+RULE AliasUseAfterFree
+FUNCTION: alias_use_after_free
+AT: return
+REQUIRE: result == input
+VIOLATION: AliasUseAfterFree
+SEVERITY: HIGH
+RULE DoubleFree
+FUNCTION: double_free
+AT: return
+REQUIRE: result == input
+VIOLATION: DoubleFree
+SEVERITY: HIGH
+RULE WildcardIndex
+FUNCTION: wildcard_index
+AT: return
+REQUIRE: result == input
+VIOLATION: WildcardIndex
+SEVERITY: HIGH
+RULE UnionMember
+FUNCTION: union_member
+AT: return
+REQUIRE: result == input
+VIOLATION: UnionMember
+SEVERITY: HIGH
+
+RULE PointerIndexWithoutExtent
+FUNCTION: pointer_index_without_extent
+AT: return
+REQUIRE: result >= 0
+VIOLATION: PointerIndexWithoutExtent
+SEVERITY: HIGH
+RULE DeleteStackPointer
+FUNCTION: delete_stack_pointer_unsupported
+AT: return
+REQUIRE: result == input
+VIOLATION: DeleteStackPointer
+SEVERITY: HIGH
+RULE FinalRecordDeleteRoundTrip
+FUNCTION: final_record_delete_round_trip
+AT: return
+REQUIRE: result == input
+VIOLATION: FinalRecordDeleteRoundTrip
+SEVERITY: HIGH

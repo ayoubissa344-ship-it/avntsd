@@ -1,0 +1,21 @@
+RULE ClampNonnegative
+FUNCTION: clamp_nonnegative
+AT: return
+REQUIRE: result >= 0
+VIOLATION: NegativeClampResult
+EVIDENCE: source_location path conflicting_values
+
+RULE BrokenDecrement
+FUNCTION: broken_decrement
+AT: return
+REQUIRE: result >= 0
+VIOLATION: NegativeDecrementResult
+EVIDENCE: source_location path conflicting_values
+
+RULE GuardedDecrement
+FUNCTION: guarded_decrement
+AT: return
+WHEN: x >= 1
+REQUIRE: result >= 0
+VIOLATION: NegativeGuardedResult
+EVIDENCE: source_location path conflicting_values

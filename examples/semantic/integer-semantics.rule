@@ -1,0 +1,32 @@
+RULE SafeSignedIncrement
+FUNCTION: safe_increment
+AT: return
+WHEN: input < 2147483647
+REQUIRE: result == input + 1
+VIOLATION: IncrementContract
+SEVERITY: HIGH
+CWE: CWE-682
+DESCRIPTION: Safe signed increment respects the defined integer range.
+RECOMMENDATION: Preserve fixed-width signed arithmetic constraints.
+
+RULE SignedOverflowIsDetected
+FUNCTION: signed_overflow
+AT: return
+WHEN: input == 2147483647
+REQUIRE: result >= 0
+VIOLATION: SignedOverflow
+SEVERITY: HIGH
+CWE: CWE-190
+DESCRIPTION: Signed addition exceeds the representable int range.
+RECOMMENDATION: Validate arithmetic bounds before addition.
+
+RULE NarrowUnsignedConversion
+FUNCTION: narrow_wrap
+AT: return
+WHEN: input == 255
+REQUIRE: result == 0
+VIOLATION: UnsignedConversion
+SEVERITY: MEDIUM
+CWE: CWE-681
+DESCRIPTION: Narrowing an unsigned char after integer promotion follows the target conversion semantics.
+RECOMMENDATION: Preserve the destination type conversion.

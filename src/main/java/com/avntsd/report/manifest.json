@@ -1,0 +1,30 @@
+{
+  "schema": "avntsd-directory-manifest/1",
+  "id": "avntsd.src.main.java.com.avntsd.report",
+  "directory": "src/main/java/com/avntsd/report",
+  "kind": "reporting",
+  "ownership": "avntSD-maintained",
+  "inventory": {
+    "files": [
+      "Report.java",
+      "ReportFormat.java",
+      "ReportFormats.java",
+      "SarifReport.java"
+    ],
+    "directories": []
+  },
+  "contracts": [
+    "report.json-contract",
+    "report.sarif-contract"
+  ],
+  "documentation": [
+    "docs/reference/CLI.md"
+  ],
+  "cli_commands": [],
+  "dependencies": [],
+  "change_policy": {
+    "update_manifest_with_structure_changes": true,
+    "unlisted_files_allowed": false,
+    "unlisted_directories_allowed": false
+  }
+}

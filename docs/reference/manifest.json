@@ -1,0 +1,33 @@
+{
+  "schema": "avntsd-directory-manifest/1",
+  "id": "avntsd.docs.reference",
+  "directory": "docs/reference",
+  "kind": "managed-directory",
+  "ownership": "avntSD-maintained",
+  "contracts": [],
+  "documentation": [],
+  "cli_commands": [],
+  "dependencies": [],
+  "change_policy": {
+    "update_manifest_with_structure_changes": true,
+    "unlisted_files_allowed": false,
+    "unlisted_directories_allowed": false
+  },
+  "inventory": {
+    "files": [
+      "ANALYSIS_DOMAINS.md",
+      "BUILD_DATABASE.md",
+      "CLI.md",
+      "CPP_LANGUAGE_PROFILE.md",
+      "GIT_SCANNING.md",
+      "IR_FORMAT.md",
+      "JSON_CATALOG.md",
+      "LANGUAGE_COVERAGE.md",
+      "RULE_LANGUAGE.md",
+      "SECURITY_TASK_PROFILES.md",
+      "V8_REVIEW_PROFILE.md",
+      "VULNERABILITY_EVIDENCE.md"
+    ],
+    "directories": []
+  }
+}

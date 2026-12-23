@@ -1,0 +1,14 @@
+RULE PublicEntryGuardedNonnegative
+FUNCTION: public_entry
+AT: return
+WHEN: value >= 1
+REQUIRE: result >= 0
+VIOLATION: GuardedEntryReturnedNegative
+EVIDENCE: source_location path conflicting_values
+
+RULE PublicEntryAlwaysNonnegative
+FUNCTION: public_entry
+AT: return
+REQUIRE: result >= 0
+VIOLATION: EntryReturnedNegative
+EVIDENCE: source_location path conflicting_values
