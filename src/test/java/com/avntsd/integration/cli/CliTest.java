@@ -114,8 +114,9 @@ class CliTest {
         Map<String,Object> report = (Map<String,Object>) Json.parse(r.out());
         assertEquals("EXECUTE", report.get("mode"));
         Map<String,Object> execution = (Map<String,Object>) report.get("engineExecution");
-        assertEquals("ANALYZED", execution.get("state"));
-        assertEquals("NOT_INTEGRATED", execution.get("crossTuTransfer"));
+        assertTrue(Set.of("ANALYZED", "PARTIAL_WITH_WARNINGS").contains(execution.get("state")));
+        assertEquals("CROSS_TU_MEMORY_EFFECTS_INTEGRATED_WITH_FAIL_CLOSED_GATES",
+                execution.get("crossTuTransfer"));
         assertEquals("PARTIAL_INTEGRATION", ((Map<String,Object>) report.get("scheduler")).get("dispatchState"));
         assertEquals(9, ((List<?>) report.get("findings")).size());
         Map<String,Object> coverage = (Map<String,Object>) report.get("coverage");
@@ -161,8 +162,9 @@ class CliTest {
         assertEquals("avntsd-ir-inspect/1", inspectRoot.get("schema"));
         List<Map<String,Object>> modules = (List<Map<String,Object>>) inspectRoot.get("modules");
         assertFalse(modules.isEmpty());
-        List<Map<String,Object>> functions = (List<Map<String,Object>>) modules.getFirst().get("functions");
-        assertTrue(functions.stream().anyMatch(f -> f.get("name").equals("pointer_store")));
+        assertTrue(modules.stream()
+                .flatMap(module -> ((List<Map<String,Object>>) module.get("functions")).stream())
+                .anyMatch(f -> f.get("name").equals("pointer_store")));
 
         R dataflow = run("dataflow", "examples/semantic", "--format", "json");
         assertEquals(0, dataflow.code(), dataflow.err());

@@ -69,7 +69,12 @@ class ClangFrontendTest {
         Assumptions.assumeTrue(probe.waitFor() == 0, "Clang is not available");
         Path cpp = temp.resolve("unsupported-effects.cpp");
         Files.writeString(cpp, """
-            #include <thread>
+            namespace std {
+                class thread {
+                public:
+                    void join();
+                };
+            }
             int exceptional(int x) { try { if (x) throw x; return 0; } catch (int) { return -1; } }
             int concurrent(std::thread& worker) { worker.join(); return 1; }
             int supported(int x) { return x + 1; }
