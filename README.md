@@ -13,7 +13,7 @@
 **Automated Software Verification and Invariant Detection**  
 **Purpose:** Static analysis and bounded verification of explicitly supported C/C++ and AVIR properties.  
 **Scope:** Feature-gated C17/C++17 subsets, shared analysis core, bounded Cross-TU pointer effects, compilation-database workflows, and partial Git intake.  
-**Current version:** `3.2.4` · **CLI:** `avntsd` · **Java:** 21+ · **C/C++ frontend:** Clang · **SMT:** Z3 · **Reports:** text, JSON, SARIF 2.1.0
+**Current version:** `3.2.5` · **CLI:** `avntsd` · **Java:** 21+ · **C/C++ frontend:** Clang · **SMT:** Z3 · **Reports:** text, JSON, SARIF 2.1.0
 
 avntSD is a static-analysis and bounded symbolic-verification tool for documented subsets of C17 and C++17 and their normalized intermediate representation. It uses one shared analysis core across local source, authored IR and partial Git intake. Its architecture connects Clang-derived source types, a typed IR, selected local-memory and alias effects, CFG analysis, fixed-width integer semantics, SMT queries, and auditable counterexample evidence.
 
