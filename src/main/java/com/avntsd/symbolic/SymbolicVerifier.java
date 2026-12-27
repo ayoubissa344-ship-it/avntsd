@@ -116,7 +116,7 @@ public final class SymbolicVerifier {
             Set<String> bad = new TreeSet<>(Expr.vars(rule.require())); bad.removeAll(params);
             if (!bad.isEmpty()) return inconclusive(function, rule,
                 "Entry property references values not available at function entry: " + bad,
-                "NOT_RUN", List.of("entry"), null, 0, true, 0, "unavailable", 0);
+                "NOT_RUN", List.of("entry"), null, 0, true, 0, "unavailable", 0, solverQueries);
             Expr pre = rule.when() == null ? new Expr.Num(1) : rule.when();
             Expr req = SmtLib.asBoolean(rule.require());
             return checkSingle(function, rule, solver,
@@ -133,7 +133,7 @@ public final class SymbolicVerifier {
         if (ex.returns.isEmpty())
             return inconclusive(function, rule,
                 ex.incompleteReason == null ? "No return path could be analyzed." : ex.incompleteReason,
-                "NOT_RUN", List.of(), null, 0, ex.complete, 0, "unavailable", 0);
+                "NOT_RUN", List.of(), null, 0, ex.complete, 0, "unavailable", 0, solverQueries);
 
         long time = priorSolverTime; String solverVersion = priorSolverVersion;
         boolean allProved = ex.complete; String firstUnknown = null; String firstUnknownStatus = "PARTIAL_OR_UNKNOWN";
@@ -203,6 +203,8 @@ public final class SymbolicVerifier {
                                       SolverBackend solver) {
         long timeoutMs = solver.timeoutMs();
         Set<String> params = new TreeSet<>(function.params());
+        // Declared outside the try block so that every return, including a late encoding rejection, reports it.
+        List<SolverQuery> queries = new ArrayList<>();
         try {
             if (function.returnType().kind() != Ir.TypeKind.INTEGER)
                 return inconclusive(function, rule, "typed verification requires a supported integral return type", "NOT_RUN", List.of("entry"), null, 0, true, 0, "unavailable", 0);
@@ -220,10 +222,11 @@ public final class SymbolicVerifier {
                     return inconclusive(function, rule, "WHEN expression may itself have signed overflow; constrain the precondition to defined expressions", "NOT_RUN", List.of("entry"), null, 0, true, 0, "unavailable", 0);
                 String smt = preContext.script(List.of(pre), false, timeoutMs, false);
                 SolverResult feasibility = solver.checkScript(smt);
+                queries.add(new SolverQuery("WHEN_FEASIBILITY", "entry", feasibility.status().name(), smt));
                 if (feasibility.status() == SolverStatus.UNSAT)
-                    return new Result(Status.INCONCLUSIVE, "UNSAT_PRECONDITION", "INCOMPLETE_ANALYSIS", "WHEN precondition is unsatisfiable; verification would be vacuous.", function.name(), rule.id(), function.loc().line(), List.of("entry"), null, smt, 0, true, feasibility.elapsedMs(), feasibility.solverVersion(), ASSUMPTIONS, List.of(new SolverQuery("WHEN_FEASIBILITY", "entry", feasibility.status().name(), smt)));
+                    return new Result(Status.INCONCLUSIVE, "UNSAT_PRECONDITION", "INCOMPLETE_ANALYSIS", "WHEN precondition is unsatisfiable; verification would be vacuous.", function.name(), rule.id(), function.loc().line(), List.of("entry"), null, smt, 0, true, feasibility.elapsedMs(), feasibility.solverVersion(), ASSUMPTIONS, List.copyOf(queries));
                 if (feasibility.status() != SolverStatus.SAT)
-                    return inconclusive(function, rule, "could not establish typed WHEN feasibility: " + feasibility.status(), feasibility.status().name(), List.of("entry"), null, 0, true, feasibility.elapsedMs(), feasibility.solverVersion(), 0);
+                    return inconclusive(function, rule, "could not establish typed WHEN feasibility: " + feasibility.status(), feasibility.status().name(), List.of("entry"), null, 0, true, feasibility.elapsedMs(), feasibility.solverVersion(), 0, queries);
             }
             if (rule.at().equals("entry")) {
                 TypedSmtLib.Context context = new TypedSmtLib.Context(function.variableTypes(), function.returnType());
@@ -233,7 +236,7 @@ public final class SymbolicVerifier {
                 assertions.add("(not " + property + ")");
                 String smt = context.script(assertions, true, timeoutMs, true);
                 SolverResult sr = solver.checkScript(smt);
-                return typedSingleResult(function, rule, sr, smt, "ENTRY_PROPERTY", List.of("entry"));
+                return typedSingleResult(function, rule, sr, smt, "ENTRY_PROPERTY", List.of("entry"), queries);
             }
             Map<String, Expr> initial = new TreeMap<>();
             for (String variable : function.variables()) initial.put(variable, new Expr.Var(variable));
@@ -244,9 +247,8 @@ public final class SymbolicVerifier {
             Map<String, TypedSummary> typedSummaries = buildTypedSummaries(module);
             walk(function, start, exploration, rule, Map.of(), typedSummaries);
             if (exploration.returns.isEmpty())
-                return inconclusive(function, rule, exploration.incompleteReason == null ? "no return path could be analyzed" : exploration.incompleteReason, "NOT_RUN", List.of(), null, 0, exploration.complete, 0, "unavailable", 0);
+                return inconclusive(function, rule, exploration.incompleteReason == null ? "no return path could be analyzed" : exploration.incompleteReason, "NOT_RUN", List.of(), null, 0, exploration.complete, 0, "unavailable", 0, queries);
 
-            List<SolverQuery> queries = new ArrayList<>();
             long totalTime = 0; String solverVersion = "unavailable"; boolean allProved = exploration.complete;
             String unknown = null; String lastSmt = null; List<String> evidence = new ArrayList<>(); int feasible = 0;
             for (ReturnPath path : exploration.returns) {
@@ -293,14 +295,16 @@ public final class SymbolicVerifier {
                 return new Result(Status.VERIFIED, "UNSAT_ALL_PATHS", "SMT_PROOF", "The property holds on every explored feasible return path under the documented LP64 integer model.", function.name(), rule.id(), function.loc().line(), evidence, null, null, exploration.returns.size(), true, totalTime, solverVersion, ASSUMPTIONS, List.copyOf(queries));
             return new Result(Status.INCONCLUSIVE, "PARTIAL_OR_UNKNOWN", "INCOMPLETE_ANALYSIS", unknown == null ? "not every return path was proved" : unknown, function.name(), rule.id(), function.loc().line(), evidence, null, lastSmt, exploration.returns.size(), exploration.complete, totalTime, solverVersion, ASSUMPTIONS, List.copyOf(queries));
         } catch (IllegalArgumentException | IllegalStateException unsupported) {
-            return inconclusive(function, rule, "typed semantic encoding is unsupported for this path: " + unsupported.getMessage(), "NOT_RUN", List.of("entry"), null, 0, true, 0, "unavailable", 0);
+            return inconclusive(function, rule, "typed semantic encoding is unsupported for this path: " + unsupported.getMessage(), "NOT_RUN", List.of("entry"), null, 0, true, 0, "unavailable", 0, queries);
         }
     }
 
-    private static Result typedSingleResult(Ir.Function f, Rule r, SolverResult sr, String smt, String phase, List<String> path) {
+    private static Result typedSingleResult(Ir.Function f, Rule r, SolverResult sr, String smt, String phase, List<String> path, List<SolverQuery> priorQueries) {
+        List<SolverQuery> queries = new ArrayList<>(priorQueries);
+        queries.add(new SolverQuery(phase, String.join(" -> ", path), sr.status().name(), smt));
         Status status = sr.status() == SolverStatus.SAT ? Status.VIOLATION : sr.status() == SolverStatus.UNSAT ? Status.VERIFIED : Status.INCONCLUSIVE;
         String classification = sr.status() == SolverStatus.SAT ? "SMT_COUNTEREXAMPLE" : sr.status() == SolverStatus.UNSAT ? "SMT_PROOF" : "INCOMPLETE_ANALYSIS";
-        return new Result(status, sr.status().name(), classification, "Typed entry-property query completed under the LP64 model.", f.name(), r.id(), f.loc().line(), path, sr.model(), smt, 1, true, sr.elapsedMs(), sr.solverVersion(), ASSUMPTIONS, List.of(new SolverQuery(phase, String.join(" -> ", path), sr.status().name(), smt)));
+        return new Result(status, sr.status().name(), classification, "Typed entry-property query completed under the LP64 model.", f.name(), r.id(), f.loc().line(), path, sr.model(), smt, 1, true, sr.elapsedMs(), sr.solverVersion(), ASSUMPTIONS, List.copyOf(queries));
     }
 
     private static Result checkSingle(Ir.Function f, Rule r, SolverBackend solver,
@@ -695,7 +699,11 @@ public final class SymbolicVerifier {
     private static Expr and(List<Expr> xs){if(xs.isEmpty())return new Expr.Bin("==",new Expr.Num(1),new Expr.Num(1));Expr r=xs.get(0);for(int i=1;i<xs.size();i++)r=new Expr.Bin("&&",r,xs.get(i));return SmtLib.asBoolean(r);}
     private static Result inconclusive(Ir.Function f,Rule r,String msg,String solver,List<String>path,String model,int checked,
                                        boolean complete,long time,String version,int paths){
+        return inconclusive(f,r,msg,solver,path,model,checked,complete,time,version,paths,List.of());
+    }
+    private static Result inconclusive(Ir.Function f,Rule r,String msg,String solver,List<String>path,String model,int checked,
+                                       boolean complete,long time,String version,int paths,List<SolverQuery>queries){
         return new Result(Status.INCONCLUSIVE,solver,"INCOMPLETE_ANALYSIS",msg,f.name(),r.id(),f.loc().line(),path,model,null,
-                checked,complete,time,version,ASSUMPTIONS,List.of());
+                checked,complete,time,version,ASSUMPTIONS,List.copyOf(queries));
     }
 }

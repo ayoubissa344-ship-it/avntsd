@@ -40,7 +40,7 @@ The legacy untyped-IR verifier may substitute complete acyclic scalar summaries 
 
 ## Evidence, model and replay
 
-Each query is tagged with a phase such as precondition feasibility, path feasibility, signed-overflow check or property counterexample. The report records the exact SMT text, path, solver version, model, IR hash, source hash, rule hash and semantic assumptions. For typed models, BitVector values are decoded with the source parameter's width and signedness before replay.
+Each query is tagged with a phase such as precondition feasibility, path feasibility, signed-overflow check or property counterexample. The `solverQueries` ledger lists every query sent to the solver in execution order, including the precondition query and queries that ran before an early `INCONCLUSIVE` result. The report records the exact SMT text, path, solver version, model, IR hash, source hash, rule hash and semantic assumptions. For typed models, BitVector values are decoded with the source parameter's width and signedness before replay.
 
 `verify --replay --unsafe-allow-native-execution` compiles a temporary harness and uses UBSan. This can corroborate a scalar counterexample or reveal native undefined behavior. It is not a sandbox, and it does not recreate arbitrary memory state or all compiler build flags. Only replay trusted code inside a separate OS/container isolation boundary.
 

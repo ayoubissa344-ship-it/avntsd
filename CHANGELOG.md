@@ -2,6 +2,12 @@
 
 All notable changes to avntSD are documented in this file. The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) and the project uses [Semantic Versioning](https://semver.org/). Shipped-feature summaries by version are also kept in [`docs/project/RELEASE_NOTES.md`](docs/project/RELEASE_NOTES.md).
 
+## [Unreleased]
+
+### Fixed
+
+- The `solverQueries` ledger of `verify` now lists every query sent to the solver. Precondition (`WHEN`) feasibility queries were missing when the precondition was satisfiable or undecided on the Clang-typed path, and earlier queries were missing when verification ended before a return path was checked or at a late encoding rejection. Verdicts, SMT queries and other report fields are unchanged.
+
 ## [3.2.3] - 2026-12-20
 
 ### Fixed

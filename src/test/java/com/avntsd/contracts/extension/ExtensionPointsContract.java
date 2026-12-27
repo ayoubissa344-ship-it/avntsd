@@ -23,6 +23,9 @@ import java.io.ByteArrayOutputStream;
 import java.io.PrintStream;
 import java.nio.charset.StandardCharsets;
 import java.nio.file.Path;
+import java.util.ArrayDeque;
+import java.util.ArrayList;
+import java.util.Deque;
 import java.util.List;
 import java.util.Map;
 import java.util.Set;
@@ -51,6 +54,62 @@ public final class ExtensionPointsContract {
         Ir.Function f = new Ir.Function("identity", List.of("x"), "b0",
             Map.of("b0", new Ir.Block("b0", List.of(), new Ir.Return(new Expr.Var("x"), new Ir.Loc(2, 3)))), new Ir.Loc(1, 1));
         return new Ir.Module("sample", "sample.cpp", List.of(f), "sample.avir.json", "abc");
+    }
+
+    /** A backend that answers from a script and records each query as {@code STATUS text}. */
+    private record ScriptedBackend(Deque<SolverStatus> answers, List<String> received) implements SolverBackend {
+        @Override public String id() { return "scripted"; }
+        @Override public long timeoutMs() { return 1000; }
+        @Override public SolverResult check(Set<String> vars, String assertion, boolean fetchModel) { return checkScript(assertion); }
+        @Override public SolverResult checkScript(String script) {
+            SolverStatus answer = answers.remove();
+            received.add(answer + " " + script);
+            return new SolverResult(answer, answer == SolverStatus.SAT ? "(model)" : null, "", 0, "scripted-1.0");
+        }
+    }
+
+    /** The reported query ledger lists exactly the queries the backend received, in order, whichever way verification ends. */
+    private static void requireCompleteLedger(String name, boolean typed, Ir.Term term, String at, Expr require,
+                                              SymbolicVerifier.Status verdict, List<String> phases, SolverStatus... answers) {
+        Ir.ValueType type = Ir.ValueType.integer("int", 32, true);
+        Map<String, Ir.Block> blocks = Map.of("b0", new Ir.Block("b0", List.of(), term));
+        Ir.Function function = typed
+            ? new Ir.Function("f", List.of("x"), "b0", blocks, new Ir.Loc(1, 1), Map.of("x", type), type)
+            : new Ir.Function("f", List.of("x"), "b0", blocks, new Ir.Loc(1, 1));
+        Rule rule = new Rule("Ledger", "f", at, new Expr.Bin(">=", new Expr.Var("x"), new Expr.Num(0)), require,
+            "LedgerViolation", List.of("path"), "rules.rule", 1);
+        ScriptedBackend backend = new ScriptedBackend(new ArrayDeque<>(List.of(answers)), new ArrayList<>());
+        SymbolicVerifier.Result result = SymbolicVerifier.verify(
+            new Ir.Module("m", "m.cpp", List.of(function), "m.avir.json", "abc"), function, rule, backend);
+        require(result.status() == verdict && backend.answers().isEmpty(), name + ": unexpected verdict or query count: " + result.status());
+        require(result.solverQueries().stream().map(q -> q.status() + " " + q.smt()).toList().equals(backend.received()),
+            name + ": the ledger must equal the queries received; received " + backend.received().size()
+                + ", reported " + result.solverQueries().stream().map(SymbolicVerifier.SolverQuery::phase).toList());
+        require(result.solverQueries().stream().map(SymbolicVerifier.SolverQuery::phase).toList().equals(phases), name + ": phases");
+    }
+
+    private static void queryLedgerContract() {
+        SolverStatus sat = SolverStatus.SAT, unsat = SolverStatus.UNSAT;
+        SymbolicVerifier.Status verified = SymbolicVerifier.Status.VERIFIED, violation = SymbolicVerifier.Status.VIOLATION,
+            open = SymbolicVerifier.Status.INCONCLUSIVE;
+        String when = "WHEN_FEASIBILITY", path = "PATH_FEASIBILITY", overflow = "SIGNED_OVERFLOW",
+            property = "PROPERTY_COUNTEREXAMPLE", entry = "ENTRY_PROPERTY";
+        Ir.Loc loc = new Ir.Loc(2, 3);
+        Ir.Term successor = new Ir.Return(new Expr.Bin("+", new Expr.Var("x"), new Expr.Num(1)), loc), cycle = new Ir.Goto("b0", loc);
+        Expr positive = new Expr.Bin(">", new Expr.Var("result"), new Expr.Num(0));
+        Expr parameter = new Expr.Bin(">=", new Expr.Var("x"), new Expr.Num(0)), unavailable = new Expr.Bin(">=", new Expr.Var("y"), new Expr.Num(0));
+        Expr unencodable = new Expr.Bin("<", new Expr.Var("result"), new Expr.Num(3_000_000_000L));
+        requireCompleteLedger("proof", true, successor, "return", positive, verified, List.of(when, path, overflow, property), sat, sat, unsat, unsat);
+        requireCompleteLedger("violation", true, successor, "return", positive, violation, List.of(when, path, overflow, property), sat, sat, unsat, sat);
+        requireCompleteLedger("signed overflow", true, successor, "return", positive, violation, List.of(when, path, overflow), sat, sat, sat);
+        requireCompleteLedger("vacuous WHEN", true, successor, "return", positive, open, List.of(when), unsat);
+        requireCompleteLedger("unknown WHEN", true, successor, "return", positive, open, List.of(when), SolverStatus.UNKNOWN);
+        requireCompleteLedger("timed-out WHEN", true, successor, "return", positive, open, List.of(when), SolverStatus.TIMEOUT);
+        requireCompleteLedger("entry property", true, successor, "entry", parameter, verified, List.of(when, entry), sat, unsat);
+        requireCompleteLedger("no return path", true, cycle, "return", positive, open, List.of(when), sat);
+        requireCompleteLedger("late encoding rejection", true, successor, "return", unencodable, open, List.of(when, path, overflow), sat, sat, unsat);
+        requireCompleteLedger("untyped entry state", false, successor, "entry", unavailable, open, List.of(when), sat);
+        requireCompleteLedger("untyped no return path", false, cycle, "return", positive, open, List.of(when), sat);
     }
 
     public static void main(String[] args) throws Exception {
@@ -88,6 +147,7 @@ public final class ExtensionPointsContract {
         SymbolicVerifier.Result missing = SymbolicVerifier.verify(module, function, rule, "avntsd-no-such-z3", 100);
         require(missing.status() == SymbolicVerifier.Status.INCONCLUSIVE && missing.solverStatus().equals("UNAVAILABLE"),
             "a missing solver executable stays INCONCLUSIVE");
+        queryLedgerContract();
 
         // --- frontends -------------------------------------------------------------------------
         require(FrontendRegistry.ids().contains("clang"), "clang is the built-in frontend");

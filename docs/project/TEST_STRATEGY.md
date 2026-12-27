@@ -106,7 +106,7 @@ Execution-specific outcomes are generated artifacts, never design content. A gen
 ## Subsystem contracts
 
 - `scripts/test-architecture.sh` checks the package layer model: no dependency against the layer direction, no package cycle, no direct use of an implementation that must be reached through its interface, and size limits. Its self-check proves that every rule detects its violation. See [Layering](../architecture/LAYERING.md).
-- `scripts/test-extension-points.sh` checks that solver backends, frontends and commands can be registered and used without Z3 or Clang, that duplicate and malformed identifiers are rejected, and that an undecided solver answer can never produce `VERIFIED` or `VIOLATION`. See [Extension points](../architecture/EXTENSION_POINTS.md).
+- `scripts/test-extension-points.sh` checks that solver backends, frontends and commands can be registered and used without Z3 or Clang, that duplicate and malformed identifiers are rejected, that an undecided solver answer can never produce `VERIFIED` or `VIOLATION`, and that the reported query ledger equals the queries a backend received on every kind of return. See [Extension points](../architecture/EXTENSION_POINTS.md).
 
 - `smoke-project-call-graph.sh` checks unique canonical resolution, duplicate-definition ambiguity, overload-specific identity, and translation-unit-local internal linkage.
 - `smoke-project-summaries.sh` checks supported cross-translation-unit scalar substitution and pointer write-effect propagation, plus contract-level ambiguity behavior, including an `UNKNOWN` may-effect rather than a guessed pointer effect for an ambiguous target.
